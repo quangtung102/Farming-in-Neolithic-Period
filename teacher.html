@@ -3,1148 +3,1210 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teacher Dashboard — Farming Changes the World</title>
+  <title>Admin Panel — Farming Changes the World</title>
   <style>
     :root {
-      --green: #2e7d5b;
-      --green-soft: #e6f4ec;
-      --orange: #d96b27;
-      --orange-soft: #fff1e6;
-      --blue: #2b6cb0;
-      --blue-soft: #e8f2fc;
-      --purple: #6b46c1;
-      --purple-soft: #f2ebfe;
-      --yellow: #b7791f;
-      --yellow-soft: #fef9e7;
-      --danger: #c53030;
-      --danger-soft: #fff5f5;
-      --bg: #f4f7f6;
-      --card: #ffffff;
-      --text: #1f2933;
-      --muted: #52606d;
-      --border: #d9e2ec;
-      --radius: 12px;
-      --shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      --green: #2e7d5b; --green-soft: #e6f4ec;
+      --orange: #d96b27; --orange-soft: #fff1e6;
+      --blue: #2b6cb0; --blue-soft: #e8f2fc;
+      --purple: #6b46c1; --purple-soft: #f2ebfe;
+      --yellow: #b7791f; --yellow-soft: #fef9e7;
+      --danger: #c53030; --danger-soft: #fff5f5;
+      --bg: #f1f5f9; --card: #ffffff; --sidebar: #1e293b;
+      --text: #1f2933; --muted: #64748b; --border: #cbd5e1;
+      --radius: 12px; --shadow: 0 2px 10px rgba(15,23,42,0.06);
     }
-
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 48px;
-    }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
 
-    /* Header */
+    /* Login */
+    .login-wrap { max-width: 420px; margin: 72px auto; background: #fff; padding: 26px; border-radius: 14px; box-shadow: var(--shadow); }
+
+    /* Admin Shell */
+    .admin-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 240px; background: var(--sidebar); color: #e2e8f0;
+      display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+    .sidebar-brand { padding: 18px 16px; border-bottom: 1px solid #334155; }
+    .sidebar-brand h2 { margin: 0; font-size: 16px; color: #fff; }
+    .sidebar-brand small { color: #94a3b8; font-size: 12px; }
+    .nav-item {
+      background: none; border: none; color: #cbd5e1; text-align: left;
+      padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; border-left: 4px solid transparent;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-item.active { background: rgba(46,125,91,0.28); color: #fff; border-left-color: #34d399; }
+    .sidebar-foot { margin-top: auto; padding: 14px; border-top: 1px solid #334155; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
-      background: linear-gradient(135deg, #1f5c42, var(--blue));
-      color: #fff;
-      padding: 12px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      background: #fff; border-bottom: 1px solid var(--border); padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 40;
     }
-    .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .topbar h1 { margin: 0; font-size: 18px; }
-    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .content-pad { padding: 18px; max-width: 1320px; width: 100%; }
 
-    .container {
-      max-width: 1200px;
-      margin: 20px auto;
-      padding: 0 16px;
+    @media (max-width: 860px) {
+      .admin-shell { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
+      .sidebar-brand, .sidebar-foot { width: 100%; }
     }
 
-    /* Cards & Grid */
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid #e6edf3;
-      margin-bottom: 18px;
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .kpi {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      border-left: 5px solid var(--green);
-    }
-    .kpi.orange { border-left-color: var(--orange); }
+    /* Cards, KPIs, Grids */
+    .card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); border: 1px solid #e2e8f0; margin-bottom: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #fff; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); border-left: 5px solid var(--green); }
     .kpi.blue { border-left-color: var(--blue); }
+    .kpi.orange { border-left-color: var(--orange); }
     .kpi.danger { border-left-color: var(--danger); }
-    .kpi .num { font-size: 26px; font-weight: 800; line-height: 1.2; }
+    .kpi .num { font-size: 25px; font-weight: 800; line-height: 1.2; }
     .kpi .lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
-
-    /* Buttons & Inputs */
+    /* Buttons & Form Controls */
     .btn {
-      border: none;
-      border-radius: 9px;
-      padding: 9px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: none; border-radius: 8px; padding: 8px 13px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
     .btn-primary { background: var(--green); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-orange { background: var(--orange); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+    .btn-sm { padding: 5px 9px; font-size: 12.5px; }
 
-    input[type="text"], input[type="password"], input[type="number"], select, textarea {
-      padding: 9px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
+    input[type="text"], input[type="password"], input[type="number"], input[type="url"], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 13.5px; font-family: inherit; background: #fff; color: var(--text);
     }
+    label.lbl { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 
-    /* Tables */
+    /* Tables & Pills */
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-    th, td {
-      padding: 10px 10px;
-      border-bottom: 1px solid #e6edf3;
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: #334155;
-      white-space: nowrap;
-    }
-    tr:hover td { background: #f9fbfb; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; white-space: nowrap; }
     tr.alert-row td { background: var(--danger-soft); }
-
-    /* Badges */
-    .pill {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .pill.ok { background: var(--green-soft); color: var(--green); }
     .pill.warn { background: var(--yellow-soft); color: var(--yellow); }
     .pill.err { background: var(--danger-soft); color: var(--danger); }
     .pill.info { background: var(--blue-soft); color: var(--blue); }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+    /* Content Editor Split */
+    .ce-grid { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .ce-grid { grid-template-columns: 1fr; } }
+    .tree-stage { border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 10px; background: #fff; overflow: hidden; }
+    .tree-stage-head {
+      background: #f8fafc; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-weight: 700; font-size: 13.5px; border-bottom: 1px solid #e2e8f0;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 14px;
-      max-width: 920px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    .tree-task {
+      padding: 7px 10px 7px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
+    .tree-task:hover { background: #f8fafc; }
+    .tree-task.active { background: var(--green-soft); color: var(--green); font-weight: 700; }
+    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .subtab { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .subtab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    .task-grade-card {
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: #fafcfc;
-    }
-    .ans-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      margin: 8px 0;
-      font-size: 13.5px;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 6px 0;
-    }
-    .quick-chip {
-      background: var(--purple-soft);
-      color: var(--purple);
-      border: 1px solid #d6bcfa;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    /* Hotspot Visual Editor */
+    .hs-canvas-wrap { position: relative; display: inline-block; width: 100%; border: 2px solid var(--blue); border-radius: 10px; overflow: hidden; cursor: crosshair; }
+    .hs-canvas-wrap img { width: 100%; display: block; pointer-events: none; }
+    .hs-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 120; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 14px; max-width: 960px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+    .quick-chip { background: var(--purple-soft); color: var(--purple); border: 1px solid #d6bcfa; border-radius: 999px; padding: 3px 9px; font-size: 12px; cursor: pointer; font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <h1>👩‍🏫 Teacher Dashboard — Farming Changes the World</h1>
-      <div class="topbar-actions" id="topActions" style="display:none;">
-        <select id="globalClassFilter" onchange="renderAllViews()">
-          <option value="">All Classes</option>
-        </select>
-        <button type="button" class="btn btn-outline btn-sm" onclick="loadDashboardData()">🔄 Refresh</button>
-        <button type="button" class="btn btn-orange btn-sm" onclick="exportCsv()">📥 Export CSV</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="logout()">Lock</button>
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" class="login-wrap">
+    <h2 style="margin-top:0;">👩‍🏫 Teacher Admin Login</h2>
+    <p style="font-size:13.5px; color:var(--muted);">Sign in with your teacher passcode (default: <code>TEACHER2026</code>). Passcode is hashed in Script Properties and rate-limited.</p>
+    <form onsubmit="handleLogin(event)">
+      <div style="margin-bottom:12px;">
+        <input type="password" id="passcodeInput" placeholder="Teacher passcode" required />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Sign In</button>
+      <div id="loginError" style="color:var(--danger); font-size:13px; margin-top:10px;"></div>
+    </form>
+  </section>
+
+  <!-- ADMIN SHELL -->
+  <div id="adminShell" class="admin-shell" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>🌾 FCW Admin Panel</h2>
+        <small>Farming Changes the World</small>
+      </div>
+      <button type="button" class="nav-item active" data-sec="dashboard" onclick="switchSection('dashboard')">📊 Dashboard</button>
+      <button type="button" class="nav-item" data-sec="content" onclick="switchSection('content')">✏️ Content Editor</button>
+      <button type="button" class="nav-item" data-sec="students" onclick="switchSection('students')">👥 Students</button>
+      <button type="button" class="nav-item" data-sec="submissions" onclick="switchSection('submissions')">📥 Submissions & Feedback</button>
+      <button type="button" class="nav-item" data-sec="pairs" onclick="switchSection('pairs')">🤝 Pairs & Groups</button>
+      <button type="button" class="nav-item" data-sec="settings" onclick="switchSection('settings')">⚙️ Settings</button>
+      <button type="button" class="nav-item" data-sec="backup" onclick="switchSection('backup')">💾 Backup</button>
+      <div class="sidebar-foot">
+        <button type="button" class="btn btn-outline btn-sm" style="width:100%; justify-content:center;" onclick="logout()">🔒 Log Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <strong id="sectionTitle">Dashboard & Class Analytics</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="globalClassFilter" style="width:auto;" onchange="renderActiveSection()">
+            <option value="">All Classes</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" onclick="loadDashboard()">🔄 Refresh</button>
+          <button type="button" class="btn btn-orange btn-sm" onclick="exportCsv('students')">📥 Export Students CSV</button>
+          <button type="button" class="btn btn-purple btn-sm" onclick="exportCsv('design_rationale')">📋 Export Design Rationale CSV</button>
+        </div>
+      </header>
+
+      <div class="content-pad">
+        <!-- 1. DASHBOARD -->
+        <section id="sec_dashboard">
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-top:0; color:var(--danger);">⚠️ Inactive (3+ days) or Stuck Students</h3>
+              <div id="stuckList"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0; color:var(--orange);">📉 Most Missed Tasks</h3>
+              <div id="missedList"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Task Performance & Common Wrong Answers</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Task ID</th><th>Attempts</th><th>Avg Score</th><th>Waiting Review</th><th>Common Wrong Samples</th></tr></thead>
+                <tbody id="analyticsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CONTENT EDITOR -->
+        <section id="sec_content" style="display:none;">
+          <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <strong>Unit Content Editor</strong>
+              <span id="ceVersionBadge" class="pill info" style="margin-left:6px;">Draft</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:7px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="previewAsStudent()">👁️ Preview as Student</button>
+              <button type="button" class="btn btn-blue btn-sm" onclick="saveContentDraft()">💾 Save Draft</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="validateAndPublish()">🚀 Validate & Publish</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportContentJson()">⬇ Export JSON</button>
+              <label class="btn btn-outline btn-sm" style="margin:0;">⬆ Import JSON<input type="file" accept=".json" style="display:none;" onchange="importContentJson(event)" /></label>
+            </div>
+          </div>
+          <div id="ceStatusMsg" style="margin-bottom:10px; font-size:13.5px;"></div>
+
+          <div class="subtabs">
+            <button type="button" class="subtab active" data-cetab="tasks" onclick="switchCeTab('tasks')">Stages & Tasks</button>
+            <button type="button" class="subtab" data-cetab="glossary" onclick="switchCeTab('glossary')">📖 Glossary Editor</button>
+            <button type="button" class="subtab" data-cetab="reading" onclick="switchCeTab('reading')">📄 Reading Text Editor</button>
+            <button type="button" class="subtab" data-cetab="versions" onclick="switchCeTab('versions')">🕒 Versions & Rollback</button>
+          </div>
+
+          <div id="cetab_tasks" class="ce-grid">
+            <div class="card" style="padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong>Stages → Tasks</strong>
+                <button type="button" class="btn btn-primary btn-sm" onclick="addStage()">+ Stage</button>
+              </div>
+              <div id="stageTree"></div>
+            </div>
+            <div class="card" id="taskEditorPane">
+              <p style="color:var(--muted);">Select a stage or task on the left to edit.</p>
+            </div>
+          </div>
+
+          <div id="cetab_glossary" class="card" style="display:none;"></div>
+          <div id="cetab_reading" class="card" style="display:none;"></div>
+          <div id="cetab_versions" class="card" style="display:none;"></div>
+        </section>
+
+        <!-- 3. STUDENTS -->
+        <section id="sec_students" style="display:none;">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <input type="text" id="studentSearch" placeholder="Search name, ID or email..." style="max-width:260px;" oninput="renderStudents()" />
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <select id="bulkItemSelect" style="width:auto;"></select>
+                <button type="button" class="btn btn-orange btn-sm" onclick="bulkUnlockClass('unlock')">🔓 Unlock for Class</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="bulkUnlockClass('reset')">♻ Reset for Class</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>Class</th><th>Progress</th><th>Score</th><th>Attempts</th><th>Time</th><th>Glossary (Opens/Words)</th><th>Last Active</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="studentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. SUBMISSIONS & FEEDBACK QUEUE -->
+        <section id="sec_submissions" style="display:none;">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <h3 style="margin:0;">Review Queue (Open & Semi-Open Responses)</h3>
+              <select id="subStatusFilter" style="width:auto;" onchange="renderSubmissionsQueue()">
+                <option value="pending">Waiting / Needs Review</option>
+                <option value="all">All Submissions</option>
+              </select>
+            </div>
+            <div id="submissionsQueue"></div>
+          </div>
+        </section>
+
+        <!-- 5. PAIRS & GROUPS -->
+        <section id="sec_pairs" style="display:none;">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0;">🤝 Stage 5B Asynchronous Pairs</h3>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" id="newPairClass" placeholder="Class (e.g. 11A1)" style="width:110px;" />
+                <input type="text" id="newPairCode" placeholder="Pair code (e.g. P05)" style="width:130px;" />
+                <button type="button" class="btn btn-blue btn-sm" onclick="createPairCode()">+ Create Pair</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Class</th><th>Pair</th><th>Student A</th><th>Student B</th><th>R1 Audio</th><th>R2 Audio</th><th>Peer FB</th><th>Status</th></tr></thead>
+                <tbody id="pairsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">🎬 Stage 6 Group Projects & Rubric Grading</h3>
+            <div id="groupsList"></div>
+          </div>
+        </section>
+
+        <!-- 6. SETTINGS -->
+        <section id="sec_settings" style="display:none;">
+          <div class="card">
+            <h3 style="margin-top:0;">🔓 Global Stage Unlock Controls</h3>
+            <div id="stageLocksBox" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px;"></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveStageLocks()">Save Stage Locks</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">🏫 Class Codes</h3>
+            <div id="classCodesBox"></div>
+            <div style="display:flex; gap:8px; margin-top:8px; max-width:340px;">
+              <input type="text" id="newClassCode" placeholder="e.g. 11A4" />
+              <button type="button" class="btn btn-blue btn-sm" onclick="addClassCode()">+ Add</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">⚙️ Defaults & Teacher Passcode</h3>
+            <div class="grid-3">
+              <div><label class="lbl">Default Attempt Limit</label><input type="number" id="setAttemptLimit" min="1" max="20" /></div>
+              <div><label class="lbl">Default Unlock Min %</label><input type="number" id="setUnlockMinPct" min="0" max="100" /></div>
+              <div><label class="lbl">Default TTS Voice</label>
+                <select id="setVoiceLang"><option value="en-GB">en-GB (British)</option><option value="en-US">en-US (American)</option></select>
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <label class="lbl">Quick-Feedback Templates (one per line)</label>
+              <textarea id="setQuickTemplates" rows="4"></textarea>
+            </div>
+            <div style="margin-top:12px; max-width:340px;">
+              <label class="lbl">Change Teacher Passcode (leave blank to keep)</label>
+              <input type="password" id="setNewPasscode" placeholder="Min 4 characters" />
+            </div>
+            <div style="margin-top:12px;">
+              <button type="button" class="btn btn-primary" onclick="saveAllSettings()">💾 Save Settings</button>
+              <span id="settingsMsg" style="margin-left:10px; font-size:13px; color:var(--green);"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. BACKUP -->
+        <section id="sec_backup" style="display:none;">
+          <div class="card">
+            <h3 style="margin-top:0;">💾 Full Backup & Restore</h3>
+            <p style="font-size:13.5px; color:var(--muted);">Export all Google Sheet tabs (Students, Attempts, Submissions, Feedback, Pairs, Groups, Content, Settings) as a single JSON backup file.</p>
+            <button type="button" class="btn btn-primary" onclick="downloadFullBackup()">⬇ Download Full Backup JSON</button>
+            <span id="backupMsg" style="margin-left:10px; font-size:13px;"></span>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">🕒 Restore a Content Version</h3>
+            <div id="backupVersionsList"></div>
+          </div>
+        </section>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <!-- LOGIN SCREEN -->
-    <section id="loginScreen" class="card" style="max-width:440px; margin:48px auto;">
-      <h2 style="margin-top:0;">Teacher Login</h2>
-      <p style="color:var(--muted); font-size:14px;">Enter the teacher passcode set in your Google Sheet <code>Settings</code> tab (default: <code>TEACHER2026</code>).</p>
-      <form onsubmit="handleLogin(event)">
-        <div style="margin-bottom:12px;">
-          <input type="password" id="passcodeInput" placeholder="Teacher passcode" required style="width:100%;" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Unlock Dashboard</button>
-        <div id="loginError" style="color:var(--danger); font-size:13.5px; margin-top:10px;"></div>
-      </form>
-    </section>
-
-    <!-- DASHBOARD SHELL -->
-    <section id="dashboardShell" style="display:none;">
-      <div class="kpi-grid" id="kpiGrid"></div>
-
-      <!-- STAGE CONTROL -->
-      <div class="card" style="margin-bottom:16px; padding:14px; border:1px solid #ddd; border-radius:10px;">
-        <h3 style="margin-top:0;">🔓 Stage Control (Mở khóa Stage cho học sinh)</h3>
-        <div id="stage_lock_controls" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
-          <label><input type="checkbox" value="stage0" checked> Stage 0</label>
-          <label><input type="checkbox" value="stage1"> Stage 1</label>
-          <label><input type="checkbox" value="stage2"> Stage 2</label>
-          <label><input type="checkbox" value="stage3"> Stage 3</label>
-          <label><input type="checkbox" value="stage4"> Stage 4</label>
-          <label><input type="checkbox" value="stage5"> Stage 5</label>
-          <label><input type="checkbox" value="stage6"> Stage 6</label>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="saveStageLocks()">💾 Lưu cài đặt mở khóa</button>
-        <span id="lock_save_msg" style="margin-left:10px; font-size:13px; color:green;"></span>
-      </div>
-
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">👥 Students Overview</button>
-        <button type="button" class="tab-btn" data-tab="analytics" onclick="switchTab('analytics')">📊 Class Analytics</button>
-        <button type="button" class="tab-btn" data-tab="projects" onclick="switchTab('projects')">🎬 Stage 6 Projects</button>
-        <button type="button" class="tab-btn" data-tab="answerkey" onclick="switchTab('answerkey')">🔑 Answer Key</button>
-        <button type="button" class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ Class Codes & Settings</button>
-      </div>
-
-      <!-- TAB 1: STUDENTS OVERVIEW -->
-      <div id="tab_overview" class="card">
-        <div class="toolbar">
-          <h3 style="margin:0;">Student Progress & Scores</h3>
-          <input type="text" id="studentSearch" placeholder="Search student name or ID..." oninput="renderOverview()" style="min-width:220px;" />
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Class</th>
-                <th>Progress</th>
-                <th>Stages</th>
-                <th>Total Score</th>
-                <th>Last Active</th>
-                <th>Time Spent</th>
-                <th>Attempts</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="overviewBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB 2: CLASS ANALYTICS -->
-      <div id="tab_analytics" class="card" style="display:none;">
-        <h3 style="margin-top:0;">📊 Class Analytics & Alerts</h3>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
-          <div class="card" style="margin:0;">
-            <h4 style="margin-top:0; color:var(--danger);">⚠️ Inactive (3+ days) or Stuck Students</h4>
-            <div id="stuckList"></div>
-          </div>
-          <div class="card" style="margin:0;">
-            <h4 style="margin-top:0; color:var(--orange);">📉 Most Missed Tasks</h4>
-            <div id="missedTasks"></div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:16px;">
-          <h4 style="margin-top:0;">Average Score & Common Wrong Answers by Task</h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Task ID</th>
-                  <th>Submissions</th>
-                  <th>Avg Score</th>
-                  <th>Waiting Review</th>
-                  <th>Common Wrong / Sample Answers</th>
-                </tr>
-              </thead>
-              <tbody id="analyticsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: STAGE 6 PROJECTS -->
-      <div id="tab_projects" class="card" style="display:none;">
-        <h3 style="margin-top:0;">🎬 Stage 6 Group Projects</h3>
-        <div id="projectsList"></div>
-      </div>
-
-      <!-- TAB: ANSWER KEY -->
-      <div id="tab_answerkey" class="card" style="display:none;">
-        <h3 style="margin-top:0;">🔑 Teacher's Answer Key — Farming Changes the World</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:22%;">Task / Mã bài</th>
-                <th>Đáp án mẫu (Theo PDF)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Stage 0 — Warm-up</strong><br/><code>s0_checklist</code>, <code>s0_talk</code></td>
-                <td>
-                  <strong>Picture 1 (1–12):</strong> 1=wheat, 2=a cow, 3=a goat, 4=sheep, 5=a dog, 6=a house, 7=wood, 8=pots, 9=a fire, 10=children, 11=baskets, 12=grain.<br/>
-                  <strong>Possible jobs:</strong> cutting wheat, carrying grain, looking after sheep and goats, making baskets, making pots, cooking, carrying wood.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Stage 1 — Farming words</strong><br/><code>s1_match</code></td>
-                <td><strong>1-b</strong> (farm), <strong>2-a</strong> (crop), <strong>3-f</strong> (grain), <strong>4-c</strong> (domesticate), <strong>5-d</strong> (fertile), <strong>6-e</strong> (plough).</td>
-              </tr>
-              <tr>
-                <td><strong>Stage 3A — Fact file</strong><br/><code>s3_factfile</code></td>
-                <td>
-                  <strong>Where:</strong> Mesopotamia (today: Iraq and Syria).<br/>
-                  <strong>When:</strong> about 11,000 years ago.<br/>
-                  <strong>Good place:</strong> the land near the rivers was flat and fertile and there was a lot of water.<br/>
-                  <strong>Crops:</strong> wheat, barley, peas, lentils, flax.<br/>
-                  <strong>Animals:</strong> sheep, goats, cows, pigs.<br/>
-                  <strong>Food they still collected:</strong> wild animals (hunting), fish, fruit and nuts.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Stage 3B — Timeline</strong><br/><code>s3_timeline</code></td>
-                <td>
-                  <strong>about 11,000 years ago:</strong> farming started in Mesopotamia.<br/>
-                  <strong>about 2,000 years later:</strong> farming reached the south of Europe.<br/>
-                  <strong>about 3200 BCE:</strong> people made the clay pot in Picture 7.<br/>
-                  <strong>today:</strong> some farmers in Vietnam still use terraces and buffaloes (to plough).
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Stage 3C — Mind map</strong><br/><code>s3_mindmap</code></td>
-                <td>
-                  <strong>The land:</strong> cut down trees, cleared land for fields, dug water channels, built dams, made terraces.<br/>
-                  <strong>Food:</strong> grew grain, made flour, bread and porridge, got meat and milk from animals.<br/>
-                  <strong>Tools & technology:</strong> plough, polished stone tools, pottery, textiles (linen, wool).<br/>
-                  <strong>Jobs:</strong> looking after animals, working in the fields, making pots, trading.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Stage 3D — Historian</strong><br/><code>s3_historian</code></td>
-                <td>
-                  <strong>After farming, people:</strong> kept animals, grew crops / grain and made flour and bread.<br/>
-                  <strong>Sentence:</strong> Farming was a turning point because people stopped moving, lived in villages and grew their own food.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Stage 4 — Tasks 1 & 2</strong><br/><code>s4_find_verbs</code>, <code>s4_sort_verbs</code></td>
-                <td>
-                  <strong>Regular (-ed):</strong> hunted-hunt, gathered-gather, moved-move, happened-happen, lived-live, planted-plant, used-use, collected-collect, reached-reach, changed-change, cleared-clear, invented-invent, pulled-pull, polished-polish, learned-learn, shaped-shape, baked-bake, looked (after)-look (after), worked-work, needed-need, traded-trade.<br/>
-                  <strong>Irregular:</strong> was/were-be, had-have, did (not)-do, began-begin, grew-grow, ate-eat, kept-keep, caught-catch, spread-spread, cut-cut, dug-dig, built-build, made-make, ground-grind, gave-give, led-lead, got-get, became-become. <em>(could-can is a modal verb.)</em>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Stage 4 — Task 3 (MCQ)</strong><br/><code>s4_mcq</code></td>
-                <td><strong>1A</strong> • <strong>2B</strong> • <strong>3C</strong> • <strong>4D</strong> • <strong>5B</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Stage 5A — Stone Age farm</strong><br/><code>s5_gapfill</code></td>
-                <td>
-                  1. chose, water • 2. was, fertile • 3. cut, trees • 4. used, plough • 5. planted, wheat, barley • 6. dug, water channels • 7. built, dam • 8. ground, grains • 9. made, wool, linen.<br/>
-                  <strong>Extra word:</strong> reeds.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Stage 5B — Interview</strong><br/><code>s5_speaking</code></td>
-                <td>Where did you live? • What crops did you grow? • What animals did you keep? • What did you eat? • How did you make your clothes? • Did you still hunt? — Yes, I did.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      
-      <!-- TAB 4: SETTINGS & CLASS CODES -->
-      <div id="tab_settings" class="card" style="display:none;">
-        <h3 style="margin-top:0;">⚙️ Class Codes & Dashboard Settings</h3>
-        <p style="font-size:14px; color:var(--muted);">Students see these active classes in the start screen dropdown.</p>
-        <div id="classCodesEditor"></div>
-        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-          <input type="text" id="newClassCode" placeholder="Add class (e.g. 11A4)" />
-          <button type="button" class="btn btn-blue btn-sm" onclick="addClassCode()">+ Add Class</button>
-        </div>
-
-        <hr style="margin:20px 0; border:none; border-top:1px solid var(--border);" />
-        <h4>Change Teacher Passcode (optional)</h4>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <input type="password" id="newPasscodeInput" placeholder="New passcode (min 4 chars)" />
-          <button type="button" class="btn btn-primary" onclick="saveSettings()">Save All Settings</button>
-        </div>
-        <div id="settingsStatus" style="margin-top:10px; font-size:13.5px;"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- STUDENT DETAIL & GRADING MODAL -->
-  <div class="modal-backdrop" id="studentModal" onclick="if(event.target===this) closeStudentModal()">
+  <!-- STUDENT DETAIL MODAL -->
+  <div class="modal-backdrop" id="studentModal" onclick="if(event.target===this) closeModal('studentModal')">
     <div class="modal">
       <div class="modal-head">
         <div>
-          <h3 style="margin:0;" id="modalStudentName">Student Detail</h3>
-          <div style="font-size:13px; color:var(--muted);" id="modalStudentMeta"></div>
+          <h3 style="margin:0;" id="mStudentName">Student Detail</h3>
+          <div style="font-size:12.5px; color:var(--muted);" id="mStudentMeta"></div>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeStudentModal()">Close ✕</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('studentModal')">Close ✕</button>
       </div>
-      <div id="modalStudentBody"></div>
+      <div id="mStudentBody"></div>
     </div>
   </div>
 
   <script>
-    /* =========================================================================
-     * CONFIGURATION — PASTE YOUR DEPLOYED APPS SCRIPT WEB APP URL BELOW
-     * ========================================================================= */
     const API_URL = 'https://script.google.com/macros/s/AKfycbzaX-3AwVIFIo00d8jT-Raw-iohYxJ3yONdl3NVv7EytGWpRxYyvxBaleJkdujx7PW76Q/exec';
-
-    const QUICK_TEMPLATES = [
-      'Great job! Clear and accurate answer.',
-      'Good! Check the past form of this verb.',
-      'Good ideas! Try to stay within the word limit.',
-      'Nice speaking! Speak a little louder and slower next time.',
-      'Please check Part A/B of the reading and try again.'
+    const TASK_TYPES = [
+      'info','video','recall_warmup','hotspot','text_audio','glossary_explore','matching',
+      'reading_passage','fact_file','timeline','mind_map','short_answer',
+      'click_words','classify_verbs','mcq','gap_fill','pair_work','project'
     ];
+    const FEEDBACK_RATIONALES = {
+      immediate: 'Immediate feedback: ideal for low-stakes vocabulary recognition or grammar noticing.',
+      after_task: 'Delayed feedback: learners must reread the text and self-check before seeing the key.',
+      after_attempts: 'After attempts: encourages independent retry before revealing the full key.'
+    };
 
-    let PASSCODE = '';
-    let DATA = { students: [], responses: [], feedback: [], projects: [], classCodes: [] };
-    let ACTIVE_TAB = 'overview';
+    let TOKEN = sessionStorage.getItem('fcw_admin_token') || '';
+    let DATA = {};
+    let DRAFT = null;
+    let ACTIVE_SEC = 'dashboard';
+    let SELECTED_STAGE_IDX = 0;
+    let SELECTED_TASK_IDX = -1;
+    let HS_DRAW_STATE = { itemIdx: 0, mode: 'rect', start: null, polyPts: [] };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (TOKEN) loadDashboard().then(ok => { if (ok) showAdminShell(); });
+    });
 
     /* =========================================================================
-     * AUTH & DATA LOADING
+     * AUTH & API HELPERS
      * ========================================================================= */
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ token: TOKEN }, payload))
+      });
+      return res.json();
+    }
+
     async function handleLogin(e) {
       e.preventDefault();
-      const code = document.getElementById('passcodeInput').value.trim();
-      const errEl = document.getElementById('loginError');
-      errEl.textContent = 'Checking passcode...';
-
-      if (!API_URL || API_URL.includes('PASTE_YOUR')) {
-        errEl.textContent = 'Please paste your deployed Google Apps Script URL into teacher.html (line 336).';
-        return;
-      }
-
-      PASSCODE = code;
-      const ok = await loadDashboardData();
-      if (ok) {
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('dashboardShell').style.display = 'block';
-        document.getElementById('topActions').style.display = 'flex';
-      } else {
-        PASSCODE = '';
-        errEl.textContent = 'Invalid passcode or connection error.';
-      }
-    }
-
-    function logout() {
-      PASSCODE = '';
-      document.getElementById('dashboardShell').style.display = 'none';
-      document.getElementById('topActions').style.display = 'none';
-      document.getElementById('loginScreen').style.display = 'block';
-      document.getElementById('passcodeInput').value = '';
-      document.getElementById('loginError').textContent = '';
-    }
-
-    async function loadDashboardData() {
+      const err = document.getElementById('loginError');
+      err.textContent = 'Signing in...';
       try {
-        const res = await fetch(`${API_URL}?action=getDashboard&passcode=${encodeURIComponent(PASSCODE)}`);
-        const json = await res.json();
-        if (!json.ok) return false;
-        DATA = json;
-        populateClassFilter();
-        renderAllViews();
-        return true;
-      } catch (err) {
-        console.error(err);
-        return false;
+        const res = await fetch(API_URL, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'teacherLogin', passcode: document.getElementById('passcodeInput').value.trim() })
+        });
+        const data = await res.json();
+        if (!data.ok) { err.textContent = data.error || 'Login failed'; return; }
+        TOKEN = data.token;
+        sessionStorage.setItem('fcw_admin_token', TOKEN);
+        const ok = await loadDashboard();
+        if (ok) showAdminShell();
+        else err.textContent = 'Could not load dashboard data.';
+      } catch (ex) { err.textContent = 'Network error: ' + ex.message; }
+    }
+
+    function showAdminShell() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminShell').style.display = 'flex';
+      renderActiveSection();
+    }
+
+    async function logout() {
+      await apiPost({ action: 'teacherLogout' }).catch(() => {});
+      TOKEN = '';
+      sessionStorage.removeItem('fcw_admin_token');
+      location.reload();
+    }
+
+    async function loadDashboard() {
+      const data = await apiPost({ action: 'getDashboard' });
+      if (!data.ok) return false;
+      DATA = data;
+      // Load Draft -> Published -> local content.json fallback
+      if (!DRAFT) {
+        if (data.draftContent) DRAFT = JSON.parse(JSON.stringify(data.draftContent));
+        else if (data.publishedContent) DRAFT = JSON.parse(JSON.stringify(data.publishedContent));
+        else {
+          try { const r = await fetch('./content.json'); DRAFT = await r.json(); } catch (e) {
+            DRAFT = { unitId: 'history-neolithic-farming-v2', title: 'Farming changes the world', subtitle: '', defaults: { attemptLimit: 3, unlockMinPct: 70 }, pictures: {}, glossary: [], reading: { intro: '', sections: [] }, stages: [] };
+          }
+        }
       }
+      populateClassFilter();
+      populateBulkItemSelect();
+      renderActiveSection();
+      return true;
     }
 
     function populateClassFilter() {
       const sel = document.getElementById('globalClassFilter');
-      const current = sel.value;
-      const classes = new Set();
-      (DATA.students || []).forEach(s => { if (s.class) classes.add(String(s.class).toUpperCase()); });
-      (DATA.classCodes || []).forEach(c => { if (c.className) classes.add(String(c.className).toUpperCase()); });
-
-      sel.innerHTML = '<option value="">All Classes</option>' +
-        [...classes].sort().map(c => `<option value="${c}">${c}</option>`).join('');
-      sel.value = current;
+      const cur = sel.value;
+      const set = new Set();
+      (DATA.students || []).forEach(s => { if (s.class) set.add(String(s.class).toUpperCase()); });
+      ((DATA.settings && DATA.settings.classCodes) || []).forEach(c => { if (c.className) set.add(String(c.className).toUpperCase()); });
+      sel.innerHTML = '<option value="">All Classes</option>' + [...set].sort().map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+      sel.value = cur;
     }
 
-    function getFilteredStudents() {
-      const cls = document.getElementById('globalClassFilter').value;
-      return (DATA.students || []).filter(s => !cls || String(s.class).toUpperCase() === cls);
-    }
-
-    function getFilteredResponses() {
-      const cls = document.getElementById('globalClassFilter').value;
-      return (DATA.responses || []).filter(r => !cls || String(r.class).toUpperCase() === cls);
-    }
-
-    function switchTab(tab) {
-      ACTIVE_TAB = tab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      ['overview', 'analytics', 'projects', 'answerkey', 'settings'].forEach(t => {
-        document.getElementById('tab_' + t).style.display = t === tab ? 'block' : 'none';
+    function populateBulkItemSelect() {
+      const sel = document.getElementById('bulkItemSelect');
+      if (!sel || !DRAFT) return;
+      const opts = [];
+      (DRAFT.stages || []).forEach(st => {
+        opts.push(`<option value="stage|${escapeAttr(st.id)}">Stage: ${escapeHtml(st.title)}</option>`);
+        (st.tasks || []).forEach(t => opts.push(`<option value="task|${escapeAttr(t.id)}">Task: ${escapeHtml(t.id)} (${escapeHtml(t.title)})</option>`));
       });
+      sel.innerHTML = opts.join('');
     }
 
-    function renderAllViews() {
-      renderKPIs();
-      renderOverview();
-      renderAnalytics();
-      renderProjects();
-      renderSettings();
+    function switchSection(sec) {
+      ACTIVE_SEC = sec;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+      ['dashboard','content','students','submissions','pairs','settings','backup'].forEach(s => {
+        document.getElementById('sec_' + s).style.display = s === sec ? 'block' : 'none';
+      });
+      const titles = { dashboard: 'Dashboard & Class Analytics', content: 'Content Editor', students: 'Students & Progress', submissions: 'Submissions & Feedback Queue', pairs: 'Pairs & Stage 6 Groups', settings: 'Settings', backup: 'Backup & Restore' };
+      document.getElementById('sectionTitle').textContent = titles[sec] || sec;
+      renderActiveSection();
+    }
+
+    function renderActiveSection() {
+      if (ACTIVE_SEC === 'dashboard') renderDashboard();
+      if (ACTIVE_SEC === 'content') renderContentEditor();
+      if (ACTIVE_SEC === 'students') renderStudents();
+      if (ACTIVE_SEC === 'submissions') renderSubmissionsQueue();
+      if (ACTIVE_SEC === 'pairs') renderPairsAndGroups();
+      if (ACTIVE_SEC === 'settings') renderSettings();
+      if (ACTIVE_SEC === 'backup') renderBackup();
+    }
+
+    function getFiltered(arr, clsField = 'class') {
+      const cls = document.getElementById('globalClassFilter').value;
+      return (arr || []).filter(x => !cls || String(x[clsField] || '').toUpperCase() === cls);
     }
 
     /* =========================================================================
-     * KPIs & OVERVIEW
+     * 1. DASHBOARD & ANALYTICS
      * ========================================================================= */
-    function isInactive3Days(iso) {
-      if (!iso) return false;
-      const diffMs = Date.now() - new Date(iso).getTime();
-      return diffMs > 3 * 24 * 60 * 60 * 1000;
-    }
+    function isInactive3d(iso) { return iso && (Date.now() - new Date(iso).getTime()) > 3 * 86400000; }
 
-    function formatTime(sec) {
-      const m = Math.round((Number(sec || 0) / 60) * 10) / 10;
-      return m + ' min';
-    }
-
-    function formatDate(iso) {
-      if (!iso) return '—';
-      const d = new Date(iso);
-      return isNaN(d.getTime()) ? String(iso) : d.toLocaleString();
-    }
-
-    function renderKPIs() {
-      const students = getFilteredStudents();
-      const responses = getFilteredResponses();
-      const avgProg = students.length
-        ? Math.round(students.reduce((a, s) => a + Number(s.progressPct || 0), 0) / students.length) : 0;
-      const waitingReview = responses.filter(r =>
-        r.status === 'Waiting for teacher' || r.status === 'Needs teacher review'
-      ).length;
-      const inactiveCount = students.filter(s => isInactive3Days(s.lastActive) && Number(s.progressPct || 0) < 100).length;
+    function renderDashboard() {
+      const students = getFiltered(DATA.students);
+      const subs = getFiltered(DATA.submissions);
+      const attempts = getFiltered(DATA.attempts);
+      const avgProg = students.length ? Math.round(students.reduce((a, s) => a + Number(s.progressPct || 0), 0) / students.length) : 0;
+      const pending = subs.filter(s => ['Waiting for teacher','Needs teacher review','Submitted'].includes(s.status)).length;
+      const inactive = students.filter(s => isInactive3d(s.lastActive) && Number(s.progressPct || 0) < 100);
 
       document.getElementById('kpiGrid').innerHTML = `
-        <div class="kpi"><div class="num">${students.length}</div><div class="lbl">Active Students</div></div>
-        <div class="kpi blue"><div class="num">${avgProg}%</div><div class="lbl">Average Progress</div></div>
-        <div class="kpi orange"><div class="num">${waitingReview}</div><div class="lbl">Items Waiting Review</div></div>
-        <div class="kpi danger"><div class="num">${inactiveCount}</div><div class="lbl">Inactive 3+ Days</div></div>
-      `;
+        <div class="kpi"><div class="num">${students.length}</div><div class="lbl">Students</div></div>
+        <div class="kpi blue"><div class="num">${avgProg}%</div><div class="lbl">Avg Progress</div></div>
+        <div class="kpi orange"><div class="num">${pending}</div><div class="lbl">Pending Review</div></div>
+        <div class="kpi danger"><div class="num">${inactive.length}</div><div class="lbl">Inactive 3+ Days</div></div>`;
+
+      const stuckHtml = inactive.map(s => `<div><strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)})</strong> — Inactive 3+ days (${s.progressPct}%)</div>`);
+      subs.forEach(s => {
+        if (s.status === 'Locked' || (Number(s.latestAttempt) >= 3 && s.status === 'Incorrect')) {
+          stuckHtml.push(`<div><strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)})</strong> — ${escapeHtml(s.status)} on <code>${escapeHtml(s.taskId)}</code></div>`);
+        }
+      });
+      document.getElementById('stuckList').innerHTML = stuckHtml.length ? stuckHtml.join('') : '<p style="color:var(--muted);">No alerts.</p>';
+
+      const stats = {};
+      attempts.forEach(a => {
+        if (!stats[a.taskId]) stats[a.taskId] = { count: 0, sc: 0, mx: 0, wait: 0, wrong: [] };
+        const st = stats[a.taskId]; st.count++;
+        if (a.score !== '' && Number(a.maxScore) > 0) { st.sc += Number(a.score); st.mx += Number(a.maxScore); }
+        if (['Waiting for teacher','Needs teacher review'].includes(a.status)) st.wait++;
+        if (a.status === 'Incorrect' && st.wrong.length < 3) st.wrong.push(String(a.answerJson || '').slice(0, 55));
+      });
+      const entries = Object.entries(stats).map(([tid, s]) => ({ tid, ...s, avg: s.mx > 0 ? Math.round((s.sc / s.mx) * 100) : null }));
+      const missed = entries.filter(e => e.avg !== null).sort((a, b) => a.avg - b.avg).slice(0, 5);
+      document.getElementById('missedList').innerHTML = missed.length
+        ? missed.map(m => `<div><code>${escapeHtml(m.tid)}</code> — Avg <strong>${m.avg}%</strong> (${m.count} attempts)</div>`).join('')
+        : '<p style="color:var(--muted);">Not enough data yet.</p>';
+
+      document.getElementById('analyticsBody').innerHTML = entries.map(e => `
+        <tr><td><code>${escapeHtml(e.tid)}</code></td><td>${e.count}</td><td>${e.avg !== null ? e.avg + '%' : 'Open'}</td><td>${e.wait}</td><td style="font-size:12px; color:var(--muted);">${e.wrong.map(escapeHtml).join(' | ') || '—'}</td></tr>
+      `).join('') || '<tr><td colspan="5">No attempts yet.</td></tr>';
     }
 
-    function renderOverview() {
-      const q = (document.getElementById('studentSearch').value || '').toLowerCase().trim();
-      const students = getFilteredStudents().filter(s =>
-        !q || String(s.studentName).toLowerCase().includes(q) || String(s.studentId || '').toLowerCase().includes(q)
-      );
+    /* =========================================================================
+     * 2. CONTENT EDITOR (STAGES, TASKS, HOTSPOT VISUAL EDITOR, GLOSSARY, READING)
+     * ========================================================================= */
+    function switchCeTab(tab) {
+      document.querySelectorAll('.subtab').forEach(b => b.classList.toggle('active', b.dataset.cetab === tab));
+      ['tasks','glossary','reading','versions'].forEach(t => document.getElementById('cetab_' + t).style.display = t === tab ? (t === 'tasks' ? 'grid' : 'block') : 'none');
+      if (tab === 'glossary') renderGlossaryEditor();
+      if (tab === 'reading') renderReadingEditor();
+      if (tab === 'versions') renderVersionsEditor('cetab_versions');
+    }
 
-      const body = document.getElementById('overviewBody');
-      if (!students.length) {
-        body.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--muted);">No students found yet.</td></tr>';
+    function renderContentEditor() {
+      const pubVer = (DATA.contentVersions || []).find(v => v.status === 'published');
+      document.getElementById('ceVersionBadge').textContent = pubVer ? `Published v${pubVer.version}` : 'Not published yet';
+      renderStageTree();
+      renderTaskEditorPane();
+    }
+
+    function renderStageTree() {
+      const stages = DRAFT.stages || [];
+      document.getElementById('stageTree').innerHTML = stages.map((st, sIdx) => `
+        <div class="tree-stage">
+          <div class="tree-stage-head" onclick="SELECTED_STAGE_IDX=${sIdx}; SELECTED_TASK_IDX=-1; renderContentEditor()">
+            <span>${escapeHtml(st.shortLabel || st.title)}</span>
+            <span style="display:flex; gap:3px;" onclick="event.stopPropagation()">
+              <button type="button" class="btn btn-outline btn-sm" style="padding:2px 5px;" onclick="moveStage(${sIdx},-1)">↑</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:2px 5px;" onclick="moveStage(${sIdx},1)">↓</button>
+              <button type="button" class="btn btn-primary btn-sm" style="padding:2px 6px;" onclick="addTask(${sIdx})">+</button>
+            </span>
+          </div>
+          ${(st.tasks || []).map((t, tIdx) => `
+            <div class="tree-task ${SELECTED_STAGE_IDX === sIdx && SELECTED_TASK_IDX === tIdx ? 'active' : ''}"
+                 draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${sIdx},${tIdx}')"
+                 ondragover="event.preventDefault()" ondrop="dropTask(event,${sIdx},${tIdx})"
+                 onclick="SELECTED_STAGE_IDX=${sIdx}; SELECTED_TASK_IDX=${tIdx}; renderContentEditor()">
+              <span>${escapeHtml(t.title)} <small style="color:var(--muted);">(${t.type})</small></span>
+            </div>`).join('')}
+        </div>`).join('');
+    }
+
+    function moveStage(idx, dir) {
+      const arr = DRAFT.stages; const to = idx + dir;
+      if (to < 0 || to >= arr.length) return;
+      [arr[idx], arr[to]] = [arr[to], arr[idx]];
+      SELECTED_STAGE_IDX = to; renderContentEditor();
+    }
+    function dropTask(e, targetS, targetT) {
+      e.preventDefault();
+      const [fromS, fromT] = e.dataTransfer.getData('text/plain').split(',').map(Number);
+      if (isNaN(fromS) || isNaN(fromT)) return;
+      const [moved] = DRAFT.stages[fromS].tasks.splice(fromT, 1);
+      DRAFT.stages[targetS].tasks.splice(targetT, 0, moved);
+      SELECTED_STAGE_IDX = targetS; SELECTED_TASK_IDX = targetT;
+      renderContentEditor();
+    }
+    function addStage() {
+      const n = DRAFT.stages.length;
+      DRAFT.stages.push({ id: 'stage' + n, order: n, title: 'Stage ' + n, shortLabel: n + '. New', subtitle: '', color: '#2e7d5b', unlockRule: { type: 'prev_stage', minPct: 70, allowIfAttemptsExhausted: true }, tasks: [] });
+      SELECTED_STAGE_IDX = n; SELECTED_TASK_IDX = -1; renderContentEditor();
+    }
+    function addTask(sIdx) {
+      const st = DRAFT.stages[sIdx];
+      const id = st.id + '_t' + (st.tasks.length + 1) + '_' + Math.random().toString(36).slice(2, 5);
+      st.tasks.push({
+        id, type: 'mcq', title: 'New Task', purpose: 'In this task you...', instructionEn: '', instructionVi: '',
+        suggestedTimeMin: 5, timer: { enabled: false, minutes: 5, autoSubmit: false }, instructionVideoUrl: '',
+        feedbackPolicy: 'immediate', feedbackRationale: FEEDBACK_RATIONALES.immediate, attemptLimit: 3, scoringWeight: 5,
+        requiredForUnlock: true, deliveryMode: 'Digital',
+        designRationale: { learningPurpose: '', studentAchieves: '', samrLevel: 'Augmentation', whyDigital: '', feedbackTypeReason: '' },
+        config: { questions: [] }
+      });
+      SELECTED_STAGE_IDX = sIdx; SELECTED_TASK_IDX = st.tasks.length - 1; renderContentEditor();
+    }
+
+    function renderTaskEditorPane() {
+      const pane = document.getElementById('taskEditorPane');
+      const st = (DRAFT.stages || [])[SELECTED_STAGE_IDX];
+      if (!st) { pane.innerHTML = '<p>Select a stage.</p>'; return; }
+
+      if (SELECTED_TASK_IDX < 0) {
+        const rule = st.unlockRule || { type: 'prev_stage', minPct: 70, allowIfAttemptsExhausted: true };
+        pane.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Stage Settings: ${escapeHtml(st.title)}</h3>
+            <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete stage?')){DRAFT.stages.splice(${SELECTED_STAGE_IDX},1); SELECTED_STAGE_IDX=0; renderContentEditor();}">Delete Stage</button>
+          </div>
+          <div class="grid-2">
+            <div><label class="lbl">Stage ID</label><input type="text" value="${escapeAttr(st.id)}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].id=this.value" /></div>
+            <div><label class="lbl">Short Tab Label</label><input type="text" value="${escapeAttr(st.shortLabel || '')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].shortLabel=this.value; renderStageTree()" /></div>
+            <div><label class="lbl">Title</label><input type="text" value="${escapeAttr(st.title)}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].title=this.value; renderStageTree()" /></div>
+            <div><label class="lbl">Banner Color (Hex)</label><input type="text" value="${escapeAttr(st.color || '#2e7d5b')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].color=this.value" /></div>
+          </div>
+          <div style="margin-top:10px;"><label class="lbl">Subtitle</label><input type="text" value="${escapeAttr(st.subtitle || '')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].subtitle=this.value" /></div>
+          <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+          <h4>Stage Unlock Rule</h4>
+          <div class="grid-3">
+            <div><label class="lbl">Unlock Mode</label>
+              <select onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].unlockRule.type=this.value">
+                <option value="always" ${rule.type === 'always' ? 'selected' : ''}>Always unlocked</option>
+                <option value="prev_stage" ${rule.type !== 'always' ? 'selected' : ''}>After previous stage</option>
+              </select>
+            </div>
+            <div><label class="lbl">Min Score % on Previous Stage</label><input type="number" min="0" max="100" value="${rule.minPct ?? 70}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].unlockRule.minPct=Number(this.value)" /></div>
+            <div><label class="lbl">Unlock if Attempts Exhausted?</label>
+              <select onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].unlockRule.allowIfAttemptsExhausted=(this.value==='true')">
+                <option value="true" ${rule.allowIfAttemptsExhausted !== false ? 'selected' : ''}>Yes</option>
+                <option value="false" ${rule.allowIfAttemptsExhausted === false ? 'selected' : ''}>No</option>
+              </select>
+            </div>
+          </div>`;
         return;
       }
 
-      body.innerHTML = students.map(s => {
-        const inactive = isInactive3Days(s.lastActive) && Number(s.progressPct || 0) < 100;
-        return `
-          <tr class="${inactive ? 'alert-row' : ''}">
-            <td><strong>${escapeHtml(s.studentName)}</strong>${s.studentId ? `<br/><span style="font-size:11.5px; color:var(--muted);">#${escapeHtml(s.studentId)}</span>` : ''}</td>
-            <td>${escapeHtml(s.class)}</td>
-            <td><strong>${s.progressPct || 0}%</strong></td>
-            <td>${s.stagesCompleted || 0} / 7</td>
-            <td><strong>${s.totalScore || 0}</strong> / ${s.maxScore || 0}</td>
-            <td>${formatDate(s.lastActive)}</td>
-            <td>${formatTime(s.totalTimeSec)}</td>
-            <td>${s.attemptCount || 0}</td>
-            <td>${inactive ? '<span class="pill err">Inactive 3+d</span>' : '<span class="pill ok">Active</span>'}</td>
-            <td><button type="button" class="btn btn-blue btn-sm" onclick="openStudentDetail('${escapeAttr(s.studentKey)}')">Inspect / Grade</button></td>
-          </tr>`;
+      const t = st.tasks[SELECTED_TASK_IDX];
+      const dr = t.designRationale || (t.designRationale = {});
+      const tm = t.timer || (t.timer = { enabled: false, minutes: 5, autoSubmit: false });
+      const path = `DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}]`;
+
+      pane.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Task Editor: ${escapeHtml(t.title)}</h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="duplicateTask()">Duplicate</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete task?')){DRAFT.stages[${SELECTED_STAGE_IDX}].tasks.splice(${SELECTED_TASK_IDX},1); SELECTED_TASK_IDX=-1; renderContentEditor();}">Delete</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div><label class="lbl">Task ID</label><input type="text" value="${escapeAttr(t.id)}" onchange="${path}.id=this.value" /></div>
+          <div><label class="lbl">Task Type</label>
+            <select onchange="${path}.type=this.value; renderContentEditor()">
+              ${TASK_TYPES.map(tp => `<option value="${tp}" ${t.type === tp ? 'selected' : ''}>${tp}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="lbl">Delivery Mode</label>
+            <select onchange="${path}.deliveryMode=this.value">
+              ${['Digital','Hybrid','Offline'].map(m => `<option value="${m}" ${(t.deliveryMode || 'Digital') === m ? 'selected' : ''}>${m}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div><label class="lbl">Title</label><input type="text" value="${escapeAttr(t.title)}" onchange="${path}.title=this.value; renderStageTree()" /></div>
+          <div><label class="lbl">Purpose ("In this task you...")</label><input type="text" value="${escapeAttr(t.purpose || '')}" onchange="${path}.purpose=this.value" /></div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div><label class="lbl">Instruction (English)</label><textarea rows="2" onchange="${path}.instructionEn=this.value">${escapeHtml(t.instructionEn || '')}</textarea></div>
+          <div><label class="lbl">Instruction (Vietnamese)</label><textarea rows="2" onchange="${path}.instructionVi=this.value">${escapeHtml(t.instructionVi || '')}</textarea></div>
+        </div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div><label class="lbl">Feedback Policy</label>
+            <select onchange="${path}.feedbackPolicy=this.value; ${path}.feedbackRationale=FEEDBACK_RATIONALES[this.value]||''; renderTaskEditorPane()">
+              <option value="immediate" ${t.feedbackPolicy === 'immediate' ? 'selected' : ''}>Immediate</option>
+              <option value="after_task" ${t.feedbackPolicy === 'after_task' ? 'selected' : ''}>After task (Delayed)</option>
+              <option value="after_attempts" ${t.feedbackPolicy === 'after_attempts' ? 'selected' : ''}>After attempts</option>
+            </select>
+            <small style="color:var(--muted);">${escapeHtml(t.feedbackRationale || FEEDBACK_RATIONALES[t.feedbackPolicy] || '')}</small>
+          </div>
+          <div><label class="lbl">Attempt Limit</label><input type="number" min="1" max="20" value="${t.attemptLimit ?? 3}" onchange="${path}.attemptLimit=Number(this.value)" /></div>
+          <div><label class="lbl">Scoring Weight</label><input type="number" min="0" value="${t.scoringWeight ?? 5}" onchange="${path}.scoringWeight=Number(this.value)" /></div>
+        </div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div><label class="lbl">Suggested Time (min)</label><input type="number" min="1" value="${t.suggestedTimeMin ?? 5}" onchange="${path}.suggestedTimeMin=Number(this.value)" /></div>
+          <div><label class="lbl">Countdown Timer</label>
+            <label style="font-size:13px;"><input type="checkbox" ${tm.enabled ? 'checked' : ''} onchange="${path}.timer.enabled=this.checked" /> Enable (${tm.minutes || 5} min)</label>
+            <label style="font-size:12px; display:block;"><input type="checkbox" ${tm.autoSubmit ? 'checked' : ''} onchange="${path}.timer.autoSubmit=this.checked" /> Auto-submit on 0</label>
+          </div>
+          <div><label class="lbl">Instruction Video URL (YouTube/Drive)</label><input type="url" value="${escapeAttr(t.instructionVideoUrl || '')}" placeholder="https://..." onchange="${path}.instructionVideoUrl=this.value" /></div>
+        </div>
+
+        <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+        <h4>Task Content & Answer Key (${escapeHtml(t.type)})</h4>
+        ${t.type === 'hotspot' ? renderHotspotVisualEditor(t) : `
+          <p style="font-size:12.5px; color:var(--muted); margin-top:0;">Edit task-specific items, answer keys, accepted variants, or upload media to Drive below.</p>
+          <div style="margin-bottom:8px;">
+            <label class="btn btn-outline btn-sm" style="margin:0;">☁️ Upload Image / MP3 to Drive<input type="file" accept="image/*,audio/*" style="display:none;" onchange="uploadTeacherMedia(event)" /></label>
+            <span id="mediaUploadUrl" style="font-size:12.5px; margin-left:8px; color:var(--blue);"></span>
+          </div>
+          <textarea rows="10" style="font-family:monospace; font-size:12.5px;" onchange="updateTaskConfigJson(this)">${escapeHtml(JSON.stringify(t.config || {}, null, 2))}</textarea>
+        `}
+
+        <details style="margin-top:14px;">
+          <summary style="cursor:pointer; font-weight:700; color:var(--purple);">📋 Teacher-Only Design Rationale (Exportable to CSV)</summary>
+          <div class="grid-2" style="margin-top:8px;">
+            <div><label class="lbl">Learning Purpose</label><input type="text" value="${escapeAttr(dr.learningPurpose || '')}" onchange="${path}.designRationale.learningPurpose=this.value" /></div>
+            <div><label class="lbl">What Student Achieves</label><input type="text" value="${escapeAttr(dr.studentAchieves || '')}" onchange="${path}.designRationale.studentAchieves=this.value" /></div>
+            <div><label class="lbl">SAMR Level</label>
+              <select onchange="${path}.designRationale.samrLevel=this.value">
+                ${['Substitution','Augmentation','Modification','Redefinition'].map(lv => `<option value="${lv}" ${dr.samrLevel === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="lbl">Why Digital?</label><input type="text" value="${escapeAttr(dr.whyDigital || '')}" onchange="${path}.designRationale.whyDigital=this.value" /></div>
+          </div>
+        </details>`;
+    }
+
+    function duplicateTask() {
+      const st = DRAFT.stages[SELECTED_STAGE_IDX];
+      const copy = JSON.parse(JSON.stringify(st.tasks[SELECTED_TASK_IDX]));
+      copy.id += '_copy'; copy.title += ' (Copy)';
+      st.tasks.splice(SELECTED_TASK_IDX + 1, 0, copy);
+      SELECTED_TASK_IDX++; renderContentEditor();
+    }
+
+    function updateTaskConfigJson(ta) {
+      try {
+        DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config = JSON.parse(ta.value);
+        ta.style.borderColor = 'var(--green)';
+      } catch (e) { ta.style.borderColor = 'var(--danger)'; alert('Invalid JSON: ' + e.message); }
+    }
+
+    async function uploadTeacherMedia(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const out = document.getElementById('mediaUploadUrl');
+      out.textContent = 'Uploading to Drive...';
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const res = await apiPost({ action: 'uploadMedia', fileName: file.name, mimeType: file.type, base64Data: reader.result });
+        out.innerHTML = res.ok ? `Uploaded! URL: <code>${escapeHtml(res.directUrl)}</code>` : ('Error: ' + res.error);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* --- VISUAL HOTSPOT EDITOR (RECTANGLES & POLYGONS, MULTIPLE PER ITEM) --- */
+    function renderHotspotVisualEditor(task) {
+      const cfg = task.config || (task.config = { pictureId: 'pic1', maxWrongStreak: 3, penaltyMode: 'lock', items: [] });
+      const pic = (DRAFT.pictures || {})[cfg.pictureId] || { file: 'Images/pic1.jpg.jpg' };
+      const items = cfg.items || [];
+      if (HS_DRAW_STATE.itemIdx >= items.length) HS_DRAW_STATE.itemIdx = 0;
+
+      const svgShapes = items.map((it, idx) => {
+        const col = idx === HS_DRAW_STATE.itemIdx ? '#22c55e' : '#3b82f6';
+        return (it.shapes || []).map(sh => {
+          if (sh.type === 'poly' && Array.isArray(sh.points)) {
+            return `<polygon points="${sh.points.map(p => p.join(',')).join(' ')}" fill="${col}33" stroke="${col}" stroke-width="0.4" />`;
+          }
+          return `<rect x="${sh.x}" y="${sh.y}" width="${sh.w}" height="${sh.h}" fill="${col}33" stroke="${col}" stroke-width="0.4" />`;
+        }).join('');
       }).join('');
+
+      return `
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div><label class="lbl">Max Wrong Clicks in a Row</label><input type="number" value="${cfg.maxWrongStreak || 3}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}].config.maxWrongStreak=Number(this.value)" /></div>
+          <div><label class="lbl">Penalty Mode</label>
+            <select onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}].config.penaltyMode=this.value">
+              <option value="lock" ${cfg.penaltyMode === 'lock' ? 'selected' : ''}>Lock task</option>
+              <option value="points" ${cfg.penaltyMode === 'points' ? 'selected' : ''}>Lose points</option>
+              <option value="both" ${cfg.penaltyMode === 'both' ? 'selected' : ''}>Both</option>
+            </select>
+          </div>
+          <div><label class="lbl">Draw Tool</label>
+            <select onchange="HS_DRAW_STATE.mode=this.value; HS_DRAW_STATE.polyPts=[];">
+              <option value="rect" ${HS_DRAW_STATE.mode === 'rect' ? 'selected' : ''}>Rectangle (click 2 corners)</option>
+              <option value="poly" ${HS_DRAW_STATE.mode === 'poly' ? 'selected' : ''}>Polygon (click points, double-click finish)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          ${items.map((it, i) => `
+            <button type="button" class="btn btn-sm ${i === HS_DRAW_STATE.itemIdx ? 'btn-primary' : 'btn-outline'}" onclick="HS_DRAW_STATE.itemIdx=${i}; renderTaskEditorPane()">
+              ${escapeHtml(it.word)} (${(it.shapes || []).length})
+            </button>`).join('')}
+          <button type="button" class="btn btn-blue btn-sm" onclick="addHotspotItem()">+ Item</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearSelectedHotspotShapes()">Clear Item Shapes</button>
+        </div>
+        <div class="hs-canvas-wrap" onclick="hsCanvasClick(event)" ondblclick="hsFinishPoly()">
+          <img src="${escapeAttr(pic.file)}" alt="Hotspot editor" />
+          <svg class="hs-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${svgShapes}</svg>
+        </div>
+        <small style="color:var(--muted);">Selected item: <strong>${items[HS_DRAW_STATE.itemIdx] ? escapeHtml(items[HS_DRAW_STATE.itemIdx].word) : 'None'}</strong>. Click two corners on the image to add a rectangle (you can add multiple hotspots per item).</small>`;
+    }
+
+    function addHotspotItem() {
+      const w = prompt('Enter English word (e.g. sheep):');
+      if (!w) return;
+      const cfg = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config;
+      cfg.items.push({ word: w.trim(), vi: '', audioUrl: '', shapes: [] });
+      HS_DRAW_STATE.itemIdx = cfg.items.length - 1;
+      renderTaskEditorPane();
+    }
+    function clearSelectedHotspotShapes() {
+      const it = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config.items[HS_DRAW_STATE.itemIdx];
+      if (it) { it.shapes = []; renderTaskEditorPane(); }
+    }
+    function hsCanvasClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10;
+      const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10;
+      const it = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config.items[HS_DRAW_STATE.itemIdx];
+      if (!it) return;
+      if (HS_DRAW_STATE.mode === 'poly') {
+        HS_DRAW_STATE.polyPts.push([x, y]);
+      } else {
+        if (!HS_DRAW_STATE.start) { HS_DRAW_STATE.start = { x, y }; }
+        else {
+          const sx = Math.min(HS_DRAW_STATE.start.x, x), sy = Math.min(HS_DRAW_STATE.start.y, y);
+          const w = Math.max(2, Math.abs(x - HS_DRAW_STATE.start.x)), h = Math.max(2, Math.abs(y - HS_DRAW_STATE.start.y));
+          it.shapes.push({ type: 'rect', x: sx, y: sy, w, h });
+          HS_DRAW_STATE.start = null;
+          renderTaskEditorPane();
+        }
+      }
+    }
+    function hsFinishPoly() {
+      if (HS_DRAW_STATE.mode !== 'poly' || HS_DRAW_STATE.polyPts.length < 3) return;
+      const it = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config.items[HS_DRAW_STATE.itemIdx];
+      if (it) it.shapes.push({ type: 'poly', points: HS_DRAW_STATE.polyPts.slice() });
+      HS_DRAW_STATE.polyPts = [];
+      renderTaskEditorPane();
+    }
+
+    /* --- GLOSSARY & READING EDITORS --- */
+    function renderGlossaryEditor() {
+      const list = DRAFT.glossary || [];
+      document.getElementById('cetab_glossary').innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <h3 style="margin:0;">Glossary (${list.length} words)</h3>
+          <button type="button" class="btn btn-primary btn-sm" onclick="DRAFT.glossary.push({id:'g'+Date.now(),word:'',base:'',meaning:'',vi:'',audioUrl:'',isKey:false}); renderGlossaryEditor()">+ Add Word</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Word</th><th>English Meaning</th><th>Vietnamese</th><th>Audio URL</th><th>Key?</th><th></th></tr></thead>
+          <tbody>
+            ${list.map((g, i) => `<tr>
+              <td><input type="text" value="${escapeAttr(g.word)}" onchange="DRAFT.glossary[${i}].word=this.value; DRAFT.glossary[${i}].base=this.value.replace(/\\s*\\(.*?\\)/g,'').trim()" /></td>
+              <td><input type="text" value="${escapeAttr(g.meaning)}" onchange="DRAFT.glossary[${i}].meaning=this.value" /></td>
+              <td><input type="text" value="${escapeAttr(g.vi)}" onchange="DRAFT.glossary[${i}].vi=this.value" /></td>
+              <td><input type="url" value="${escapeAttr(g.audioUrl || '')}" placeholder="Optional MP3" onchange="DRAFT.glossary[${i}].audioUrl=this.value" /></td>
+              <td><input type="checkbox" ${g.isKey ? 'checked' : ''} onchange="DRAFT.glossary[${i}].isKey=this.checked" /></td>
+              <td><button type="button" class="btn btn-danger btn-sm" onclick="DRAFT.glossary.splice(${i},1); renderGlossaryEditor()">✕</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table></div>`;
+    }
+
+    function renderReadingEditor() {
+      const r = DRAFT.reading || (DRAFT.reading = { intro: '', introAudioUrl: '', sections: [] });
+      document.getElementById('cetab_reading').innerHTML = `
+        <h3 style="margin-top:0;">Reading Passage Editor</h3>
+        <label class="lbl">Intro Paragraph</label>
+        <textarea rows="3" onchange="DRAFT.reading.intro=this.value">${escapeHtml(r.intro || '')}</textarea>
+        <label class="lbl" style="margin-top:8px;">Full Text Audio MP3 URL (optional — falls back to browser TTS)</label>
+        <input type="url" value="${escapeAttr(r.introAudioUrl || '')}" onchange="DRAFT.reading.introAudioUrl=this.value" />
+        <hr style="margin:14px 0;" />
+        ${(r.sections || []).map((s, i) => `
+          <div class="card" style="background:#f8fafc;">
+            <div class="grid-2">
+              <div><label class="lbl">Section Heading</label><input type="text" value="${escapeAttr(s.heading)}" onchange="DRAFT.reading.sections[${i}].heading=this.value" /></div>
+              <div><label class="lbl">Section Audio MP3 URL</label><input type="url" value="${escapeAttr(s.audioUrl || '')}" onchange="DRAFT.reading.sections[${i}].audioUrl=this.value" /></div>
+            </div>
+            <label class="lbl" style="margin-top:6px;">Paragraphs (blank line between paragraphs)</label>
+            <textarea rows="4" onchange="DRAFT.reading.sections[${i}].paragraphs=this.value.split(/\\n\\s*\\n/).filter(Boolean)">${escapeHtml((s.paragraphs || []).join('\n\n'))}</textarea>
+          </div>`).join('')}`;
+    }
+
+    function renderVersionsEditor(targetId) {
+      const vers = DATA.contentVersions || [];
+      document.getElementById(targetId).innerHTML = vers.length ? `
+        <table><thead><tr><th>Version</th><th>Status</th><th>Date</th><th>Notes</th><th>Action</th></tr></thead><tbody>
+          ${vers.map(v => `<tr>
+            <td><strong>v${v.version}</strong></td>
+            <td><span class="pill ${v.status === 'published' ? 'ok' : 'info'}">${escapeHtml(v.status)}</span></td>
+            <td>${formatDate(v.publishedAt)}</td>
+            <td>${escapeHtml(v.notes || '')}</td>
+            <td><button type="button" class="btn btn-outline btn-sm" onclick="rollbackVersion(${v.version})">↩ Restore</button></td>
+          </tr>`).join('')}
+        </tbody></table>` : '<p style="color:var(--muted);">No saved versions in Google Sheets yet. Click "Validate & Publish" to create v1.</p>';
+    }
+
+    /* --- VALIDATION, DRAFT, PUBLISH, PREVIEW, IMPORT/EXPORT --- */
+    function validateDraft() {
+      const errs = [];
+      (DRAFT.stages || []).forEach(st => {
+        (st.tasks || []).forEach(t => {
+          if (!t.title) errs.push(`Task ${t.id} has no title.`);
+          if (t.type !== 'info' && !t.instructionEn) errs.push(`Task ${t.id} is missing English instructions.`);
+          if (t.type === 'hotspot') {
+            (t.config.items || []).forEach(it => { if (!it.shapes || !it.shapes.length) errs.push(`Hotspot "${it.word}" in ${t.id} has no shape drawn.`); });
+          }
+          if (t.type === 'mcq' && !(t.config.questions || []).length) errs.push(`MCQ task ${t.id} has no questions.`);
+        });
+      });
+      return errs;
+    }
+
+    async function saveContentDraft() {
+      const msg = document.getElementById('ceStatusMsg');
+      msg.textContent = 'Saving draft...';
+      const res = await apiPost({ action: 'saveContentDraft', content: DRAFT, notes: 'Draft saved from Admin' });
+      msg.innerHTML = res.ok ? `<span style="color:var(--green);">✅ Draft saved (v${res.version}).</span>` : `<span style="color:var(--danger);">❌ ${escapeHtml(res.error)}</span>`;
+      if (res.ok) loadDashboard();
+    }
+
+    async function validateAndPublish() {
+      const errs = validateDraft();
+      const msg = document.getElementById('ceStatusMsg');
+      if (errs.length && !confirm('Validation warnings:\n- ' + errs.join('\n- ') + '\n\nPublish anyway?')) return;
+      const notes = prompt('Release notes for this version:', 'Updated unit content') || 'Published';
+      msg.textContent = 'Publishing...';
+      const res = await apiPost({ action: 'publishContent', content: DRAFT, notes });
+      msg.innerHTML = res.ok ? `<span style="color:var(--green);">🚀 Published v${res.version}! Students will load this version immediately.</span>` : `<span style="color:var(--danger);">❌ ${escapeHtml(res.error)}</span>`;
+      if (res.ok) loadDashboard();
+    }
+
+    async function rollbackVersion(ver) {
+      if (!confirm('Restore version v' + ver + ' as the live published version?')) return;
+      const res = await apiPost({ action: 'rollbackContent', version: ver });
+      if (res.ok) { DRAFT = null; await loadDashboard(); alert('Restored v' + ver + '!'); }
+      else alert('Error: ' + res.error);
+    }
+
+    function previewAsStudent() {
+      localStorage.setItem('fcw_preview_content', JSON.stringify(DRAFT));
+      window.open('./index.html?preview=1', '_blank');
+    }
+    function exportContentJson() {
+      downloadFile(JSON.stringify(DRAFT, null, 2), 'content.json', 'application/json');
+    }
+    function importContentJson(e) {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { DRAFT = JSON.parse(r.result); renderContentEditor(); alert('Imported! Click "Validate & Publish" to push live.'); } catch (ex) { alert('Invalid JSON'); } };
+      r.readAsText(f);
     }
 
     /* =========================================================================
-     * STUDENT DETAIL & INLINE GRADING
+     * 3. STUDENTS, DETAIL MODAL, UNLOCKS & EDIT
      * ========================================================================= */
-    function openStudentDetail(studentKey) {
-      const student = (DATA.students || []).find(s => s.studentKey === studentKey);
-      if (!student) return;
+    function renderStudents() {
+      const q = (document.getElementById('studentSearch').value || '').toLowerCase().trim();
+      const list = getFiltered(DATA.students).filter(s => !q || String(s.studentName).toLowerCase().includes(q) || String(s.studentId || '').toLowerCase().includes(q));
+      document.getElementById('studentsBody').innerHTML = list.map(s => `
+        <tr class="${isInactive3d(s.lastActive) && Number(s.progressPct) < 100 ? 'alert-row' : ''}">
+          <td><strong>${escapeHtml(s.studentName)}</strong>${s.studentId ? `<br/><small>#${escapeHtml(s.studentId)}</small>` : ''}</td>
+          <td>${escapeHtml(s.class)}</td>
+          <td><strong>${s.progressPct || 0}%</strong> (${s.stagesCompleted || 0}/7)</td>
+          <td>${s.totalScore || 0} / ${s.maxScore || 0}</td>
+          <td>${s.attemptCount || 0}</td>
+          <td>${Math.round((Number(s.totalTimeSec || 0) / 60) * 10) / 10} min</td>
+          <td>${s.glossaryOpens || 0} / ${s.glossaryLookups || 0}</td>
+          <td>${formatDate(s.lastActive)}</td>
+          <td><button type="button" class="btn btn-blue btn-sm" onclick="openStudentModal('${escapeAttr(s.studentKey)}')">Inspect / Grade</button></td>
+        </tr>`).join('') || '<tr><td colspan="9">No students found.</td></tr>';
+    }
 
-      document.getElementById('modalStudentName').textContent = `${student.studentName} (${student.class})`;
-      document.getElementById('modalStudentMeta').textContent =
-        `ID: ${student.studentId || '—'} • Email: ${student.email || '—'} • Progress: ${student.progressPct}% • Time: ${formatTime(student.totalTimeSec)}`;
+    async function bulkUnlockClass(action) {
+      const cls = document.getElementById('globalClassFilter').value;
+      if (!cls) return alert('Select a specific class in the top bar first.');
+      const [itemType, itemId] = document.getElementById('bulkItemSelect').value.split('|');
+      if (!confirm(`${action.toUpperCase()} ${itemType} "${itemId}" for ALL students in ${cls}?`)) return;
+      const res = await apiPost({ action: 'unlockOrReset', scope: 'class', target: cls, itemType, itemId, unlockAction: action });
+      alert(res.ok ? 'Done ✓' : ('Error: ' + res.error));
+    }
 
-      const resps = (DATA.responses || []).filter(r => r.studentKey === studentKey);
+    function openStudentModal(sKey) {
+      const st = (DATA.students || []).find(s => s.studentKey === sKey);
+      if (!st) return;
+      document.getElementById('mStudentName').textContent = `${st.studentName} (${st.class})`;
+      document.getElementById('mStudentMeta').textContent = `ID: ${st.studentId || '—'} • Email: ${st.email || '—'} • Glossary: ${st.glossaryOpens || 0} opens / ${st.glossaryLookups || 0} words`;
+
+      const subs = (DATA.submissions || []).filter(s => s.studentKey === sKey);
       const fbMap = {};
-      (DATA.feedback || []).filter(f => f.studentKey === studentKey).forEach(f => { fbMap[f.taskId] = f; });
+      (DATA.feedback || []).filter(f => f.studentKey === sKey).forEach(f => { fbMap[f.taskId] = f; });
+      const templates = (DATA.settings && DATA.settings.quickTemplates) || [];
 
-      // Group by taskId
-      const byTask = {};
-      resps.forEach(r => {
-        if (!byTask[r.taskId]) byTask[r.taskId] = [];
-        byTask[r.taskId].push(r);
-      });
-
-      const body = document.getElementById('modalStudentBody');
-      const taskIds = Object.keys(byTask);
-      if (!taskIds.length) {
-        body.innerHTML = '<p>No task submissions yet.</p>';
-      } else {
-        body.innerHTML = taskIds.map(tid => {
-          const list = byTask[tid].sort((a, b) => Number(a.attempt) - Number(b.attempt));
-          const latest = list[list.length - 1];
-          const fb = fbMap[tid] || {};
-          const curScore = fb.teacherScore !== undefined && fb.teacherScore !== '' ? fb.teacherScore : (latest.score !== '' ? latest.score : '');
-          const curComment = fb.comment || latest.teacherComment || '';
-          const curStatus = fb.status || latest.status || 'Submitted';
-
-          // Audio player if Drive URL or base64 present
-         let parsedAns = latest.answer;
-          if (typeof parsedAns === 'string') {
-            try { parsedAns = JSON.parse(parsedAns); } catch (e) {}
-          }
-          const isTextAudioObj = parsedAns && typeof parsedAns === 'object' && ('audioUrl' in parsedAns || 'text' in parsedAns);
-          const displayAnswer = isTextAudioObj ? (parsedAns.text || '(Voice recording only)') : latest.answer;
-          const effectiveAudioUrl = latest.audioUrl || (isTextAudioObj ? parsedAns.audioUrl : '');
-
-          let audioHtml = '';
-          if (effectiveAudioUrl) {
-            const url = String(effectiveAudioUrl);
-            if (url.startsWith('data:audio')) {
-              audioHtml = `<audio controls src="${url}" style="width:100%; margin:8px 0;"></audio>`;
-            } else {
-              const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-              const previewUrl = match ? `https://drive.google.com/file/d/${match[1]}/preview` : '';
-              audioHtml = `
-                <div style="margin:10px 0; display:flex; flex-direction:column; gap:8px;">
-                  ${previewUrl ? `<iframe src="${previewUrl}" width="100%" height="60" allow="autoplay" style="border:1px solid #cbd5e1; border-radius:8px; background:#fff;"></iframe>` : ''}
-                  <div>
-                    <a href="${escapeAttr(url)}" target="_blank" rel="noopener"
-                       style="display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#2563eb; color:#fff; border-radius:8px; text-decoration:none; font-size:13.5px; font-weight:600;">
-                      🎧 Mở file ghi âm trên Drive ↗
-                    </a>
-                  </div>
-                </div>`;
-            }
-          }
-
-          return `
-            <div class="task-grade-card">
-              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                <strong>Task: ${escapeHtml(tid)}</strong>
-                <span>Attempts: <strong>${list.length}</strong> • Time: ${formatTime(latest.timeSpentSec)} • ${formatDate(latest.timestamp)}</span>
-              </div>
-              <div class="ans-box">${escapeHtml(formatAnswerDisplay(displayAnswer))}</div>
-              ${audioHtml}
-
-              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;">
-                <label style="font-size:12.5px; font-weight:700;">Score:</label>
-                <input type="number" step="0.5" id="gr_score_${tid}" value="${curScore}" style="width:80px;" />
-                <span style="font-size:12.5px; color:var(--muted);">/ ${latest.maxScore || '?'}</span>
-
-                <select id="gr_status_${tid}">
-                  ${['Auto-correct', 'Graded', 'Needs teacher review', 'Waiting for teacher', 'Incorrect'].map(st =>
-                    `<option value="${st}" ${curStatus === st ? 'selected' : ''}>${st}</option>`
-                  ).join('')}
-                </select>
-              </div>
-
-              <div class="quick-chips">
-                ${QUICK_TEMPLATES.map(tpl => `<span class="quick-chip" onclick="document.getElementById('gr_cmt_${tid}').value='${escapeAttr(tpl)}'">${escapeHtml(tpl)}</span>`).join('')}
-              </div>
-
-              <div style="display:flex; gap:8px; margin-top:6px;">
-                <input type="text" id="gr_cmt_${tid}" value="${escapeAttr(curComment)}" placeholder="Write feedback for student..." style="flex:1;" />
-                <button type="button" class="btn btn-primary btn-sm"
-                  onclick="submitTaskGrade('${escapeAttr(student.studentKey)}','${escapeAttr(student.studentName)}','${escapeAttr(student.class)}','${escapeAttr(tid)}','${latest.maxScore || ''}')">
-                  Save Grade
-                </button>
-                <button type="button" class="btn btn-orange btn-sm"
-                  onclick="unlockStudentTask('${escapeAttr(student.studentKey)}','${escapeAttr(tid)}')">
-                  🔓 Mở khóa làm lại
-                </button>
-              </div>
-              <div id="gr_msg_${tid}" style="font-size:12px; color:var(--green); margin-top:4px;"></div>
-            </div>`;
-        }).join('');
-      }
-
+      document.getElementById('mStudentBody').innerHTML = `
+        <div class="card" style="background:#f8fafc;">
+          <strong>Edit Student Info</strong>
+          <div class="grid-3" style="margin-top:6px;">
+            <input type="text" id="ed_name" value="${escapeAttr(st.studentName)}" placeholder="Full Name" />
+            <input type="text" id="ed_class" value="${escapeAttr(st.class)}" placeholder="Class" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveStudentEdit('${escapeAttr(sKey)}')">Save Info</button>
+          </div>
+        </div>
+        ${subs.map(sub => {
+          const fb = fbMap[sub.taskId] || {};
+          const sc = fb.teacherScore !== undefined && fb.teacherScore !== '' ? fb.teacherScore : sub.bestScore;
+          const cmt = fb.comment || '';
+          const audioLink = sub.audioUrl ? `<div style="margin:6px 0;"><a href="${escapeAttr(sub.audioUrl)}" target="_blank" class="btn btn-blue btn-sm">🎧 Open Audio ↗</a></div>` : '';
+          return `<div class="card">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+              <strong>Task: ${escapeHtml(sub.taskId)}</strong>
+              <span>Attempts: ${sub.latestAttempt} • Status: <span class="pill info">${escapeHtml(fb.status || sub.status)}</span></span>
+            </div>
+            <pre style="background:#f8fafc; padding:8px; border-radius:8px; white-space:pre-wrap; font-size:12.5px;">${escapeHtml(sub.answerJson)}</pre>
+            ${audioLink}
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              ${templates.map(tpl => `<span class="quick-chip" onclick="document.getElementById('gc_${sub.taskId}').value='${escapeAttr(tpl)}'">${escapeHtml(tpl)}</span>`).join('')}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <input type="number" step="0.5" id="gs_${sub.taskId}" value="${sc}" style="width:75px;" /> / ${sub.maxScore || '?'}
+              <input type="text" id="gc_${sub.taskId}" value="${escapeAttr(cmt)}" placeholder="Feedback comment..." style="flex:1; min-width:180px;" />
+              <button type="button" class="btn btn-primary btn-sm" onclick="gradeSubmission('${escapeAttr(sKey)}','${escapeAttr(st.studentName)}','${escapeAttr(st.class)}','${escapeAttr(sub.taskId)}','${sub.maxScore || ''}')">Save Grade</button>
+              <button type="button" class="btn btn-orange btn-sm" onclick="unlockOneStudent('${escapeAttr(sKey)}','${escapeAttr(sub.taskId)}','unlock')">🔓 Unlock</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="unlockOneStudent('${escapeAttr(sKey)}','${escapeAttr(sub.taskId)}','reset')">♻ Reset</button>
+            </div>
+          </div>`;
+        }).join('') || '<p>No submissions yet.</p>'}`;
       document.getElementById('studentModal').classList.add('open');
     }
 
-    function closeStudentModal() {
-      document.getElementById('studentModal').classList.remove('open');
+    async function saveStudentEdit(sKey) {
+      const res = await apiPost({ action: 'updateStudent', studentKey: sKey, studentName: document.getElementById('ed_name').value, class: document.getElementById('ed_class').value });
+      if (res.ok) { await loadDashboard(); closeModal('studentModal'); }
     }
-
-    async function submitTaskGrade(studentKey, studentName, cls, taskId, maxScore) {
-      const score = document.getElementById('gr_score_' + taskId).value;
-      const status = document.getElementById('gr_status_' + taskId).value;
-      const comment = document.getElementById('gr_cmt_' + taskId).value.trim();
-      const msg = document.getElementById('gr_msg_' + taskId);
-      msg.textContent = 'Saving...';
-
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'gradeTask',
-            passcode: PASSCODE,
-            studentKey,
-            studentName,
-            class: cls,
-            taskId,
-            teacherScore: score,
-            maxScore,
-            status,
-            comment
-          })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          msg.textContent = 'Saved ✓ Student will see a feedback badge on next login.';
-          loadDashboardData();
-        } else {
-          msg.textContent = 'Error: ' + data.error;
-        }
-      } catch (err) {
-        msg.textContent = 'Network error.';
-      }
-    }
-
-    async function unlockStudentTask(studentKey, taskId) {
-      if (!confirm('Cho phép học sinh này làm lại bài ' + taskId + '?')) return;
-      const msg = document.getElementById('gr_msg_' + taskId);
-      msg.textContent = 'Đang mở khóa...';
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'unlockTask', passcode: PASSCODE, studentKey, taskId })
+    async function gradeSubmission(sKey, name, cls, tid, maxScore) {
+      const res = await apiPost({
+        action: 'gradeTask', studentKey: sKey, studentName: name, class: cls, taskId: tid,
+        teacherScore: document.getElementById('gs_' + tid).value, maxScore, status: 'Graded',
+        comment: document.getElementById('gc_' + tid).value
       });
-      const data = await res.json();
-      msg.textContent = data.ok ? 'Đã mở khóa ✓ Học sinh tải lại trang sẽ làm được lượt mới.' : ('Lỗi: ' + data.error);
+      if (res.ok) { alert('Grade saved ✓'); loadDashboard(); }
+    }
+    async function unlockOneStudent(sKey, tid, unlockAction) {
+      const res = await apiPost({ action: 'unlockOrReset', scope: 'student', target: sKey, itemType: 'task', itemId: tid, unlockAction });
+      alert(res.ok ? 'Updated ✓' : ('Error: ' + res.error));
     }
 
     /* =========================================================================
-     * CLASS ANALYTICS
+     * 4. SUBMISSIONS QUEUE
      * ========================================================================= */
-    function renderAnalytics() {
-      const students = getFilteredStudents();
-      const responses = getFilteredResponses();
-
-      // 1. Inactive or Stuck (3+ attempts on a task without Auto-correct)
-      const stuckAlerts = [];
-      students.forEach(s => {
-        if (isInactive3Days(s.lastActive) && Number(s.progressPct || 0) < 100) {
-          stuckAlerts.push(`<div><strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)})</strong> — Inactive 3+ days (${s.progressPct}% done)</div>`);
-        }
-      });
-
-      const attemptsByStudentTask = {};
-      responses.forEach(r => {
-        const k = r.studentKey + '||' + r.taskId;
-        if (!attemptsByStudentTask[k] || Number(r.attempt) > attemptsByStudentTask[k].attempt) {
-          attemptsByStudentTask[k] = r;
-        }
-      });
-      Object.values(attemptsByStudentTask).forEach(r => {
-        if (Number(r.attempt) >= 3 && r.status === 'Incorrect') {
-          stuckAlerts.push(`<div><strong>${escapeHtml(r.studentName)} (${escapeHtml(r.class)})</strong> — Stuck on <code>${escapeHtml(r.taskId)}</code> (${r.attempt} attempts)</div>`);
-        }
-      });
-
-      document.getElementById('stuckList').innerHTML = stuckAlerts.length
-        ? stuckAlerts.join('') : '<p style="color:var(--muted);">No inactive or stuck students right now.</p>';
-
-      // 2. Per-task stats
-      const taskStats = {};
-      responses.forEach(r => {
-        if (!taskStats[r.taskId]) {
-          taskStats[r.taskId] = { count: 0, scoreSum: 0, maxSum: 0, waiting: 0, wrongSamples: [] };
-        }
-        const st = taskStats[r.taskId];
-        st.count++;
-        if (r.score !== '' && r.maxScore !== '' && Number(r.maxScore) > 0) {
-          st.scoreSum += Number(r.score);
-          st.maxSum += Number(r.maxScore);
-        }
-        if (r.status === 'Waiting for teacher' || r.status === 'Needs teacher review') st.waiting++;
-        if (r.status === 'Incorrect' && st.wrongSamples.length < 3) {
-          st.wrongSamples.push(String(r.answer).slice(0, 60));
-        }
-      });
-
-      const taskEntries = Object.entries(taskStats).map(([tid, st]) => {
-        const avgPct = st.maxSum > 0 ? Math.round((st.scoreSum / st.maxSum) * 100) : null;
-        return { tid, ...st, avgPct };
-      });
-
-      const missed = taskEntries
-        .filter(t => t.avgPct !== null)
-        .sort((a, b) => a.avgPct - b.avgPct)
-        .slice(0, 5);
-
-      document.getElementById('missedTasks').innerHTML = missed.length
-        ? missed.map(m => `<div><code>${escapeHtml(m.tid)}</code> — Avg: <strong>${m.avgPct}%</strong> (${m.count} attempts)</div>`).join('')
-        : '<p style="color:var(--muted);">Not enough graded attempts yet.</p>';
-
-      document.getElementById('analyticsBody').innerHTML = taskEntries.map(t => `
-        <tr>
-          <td><code>${escapeHtml(t.tid)}</code></td>
-          <td>${t.count}</td>
-          <td>${t.avgPct !== null ? t.avgPct + '%' : 'Open'}</td>
-          <td>${t.waiting}</td>
-          <td style="font-size:12px; color:var(--muted);">${t.wrongSamples.map(escapeHtml).join(' | ') || '—'}</td>
-        </tr>
-      `).join('');
-    }
-
-    /* =========================================================================
-     * STAGE 6 PROJECTS & RUBRIC GRADING
-     * ========================================================================= */
-    function renderProjects() {
-      const cls = document.getElementById('globalClassFilter').value;
-      const list = (DATA.projects || []).filter(p => !cls || String(p.class).toUpperCase() === cls);
-      const el = document.getElementById('projectsList');
-
-      if (!list.length) {
-        el.innerHTML = '<p style="color:var(--muted);">No group projects submitted yet.</p>';
-        return;
-      }
-
-      el.innerHTML = list.map(p => `
-        <div class="task-grade-card">
+    function renderSubmissionsQueue() {
+      const mode = document.getElementById('subStatusFilter').value;
+      const list = getFiltered(DATA.submissions).filter(s => mode === 'all' || ['Waiting for teacher','Needs teacher review','Submitted'].includes(s.status));
+      document.getElementById('submissionsQueue').innerHTML = list.map(s => `
+        <div class="card" style="background:#fafcfc;">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
-            <strong>${escapeHtml(p.groupName)} (${escapeHtml(p.class)})</strong>
-            <span style="font-size:12px; color:var(--muted);">Updated: ${formatDate(p.updatedAt)}</span>
+            <strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)}) — <code>${escapeHtml(s.taskId)}</code></strong>
+            <button type="button" class="btn btn-blue btn-sm" onclick="openStudentModal('${escapeAttr(s.studentKey)}')">Grade / Comment</button>
           </div>
-          <p style="margin:6px 0;"><strong>Members:</strong> ${escapeHtml(p.members)}</p>
-          <p style="margin:6px 0;"><strong>Final Link:</strong> ${p.finalLink ? `<a href="${escapeAttr(p.finalLink)}" target="_blank" rel="noopener">${escapeHtml(p.finalLink)}</a>` : 'Not added yet'}</p>
-          <p style="margin:6px 0;"><strong>Notes:</strong> ${escapeHtml(p.farmNotes || '—')}</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;">
-            <label style="font-size:12.5px; font-weight:700;">Rubric Score (/20):</label>
-            <input type="number" id="pr_score_${p.projectId}" value="${p.teacherScore || ''}" style="width:80px;" />
-            <input type="text" id="pr_cmt_${p.projectId}" value="${escapeAttr(p.teacherComment || '')}" placeholder="Project feedback..." style="flex:1; min-width:220px;" />
-            <button type="button" class="btn btn-primary btn-sm" onclick="gradeProject('${escapeAttr(p.projectId)}')">Save Project Grade</button>
-          </div>
-          <div id="pr_msg_${p.projectId}" style="font-size:12px; color:var(--green); margin-top:4px;"></div>
-        </div>
-      `).join('');
-    }
-
-    async function gradeProject(projectId) {
-      const score = document.getElementById('pr_score_' + projectId).value;
-      const comment = document.getElementById('pr_cmt_' + projectId).value.trim();
-      const msg = document.getElementById('pr_msg_' + projectId);
-      msg.textContent = 'Saving...';
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'gradeProject',
-            passcode: PASSCODE,
-            projectId,
-            teacherScore: score,
-            teacherComment: comment
-          })
-        });
-        const data = await res.json();
-        msg.textContent = data.ok ? 'Saved ✓' : ('Error: ' + data.error);
-        if (data.ok) loadDashboardData();
-      } catch (e) {
-        msg.textContent = 'Network error.';
-      }
+          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Status: ${escapeHtml(s.status)} • Best: ${s.bestScore}/${s.maxScore || '?'} • ${formatDate(s.updatedAt)}</div>
+        </div>`).join('') || '<p style="color:var(--muted);">Queue is empty! 🎉</p>';
     }
 
     /* =========================================================================
-     * SETTINGS & CSV EXPORT
+     * 5. PAIRS & STAGE 6 GROUPS
+     * ========================================================================= */
+    function renderPairsAndGroups() {
+      const pairs = getFiltered(DATA.pairs);
+      document.getElementById('pairsBody').innerHTML = pairs.map(p => {
+        const r = p.recordings || {};
+        const fbCount = Object.keys(p.feedback || {}).length;
+        return `<tr>
+          <td>${escapeHtml(p.class)}</td><td><strong>${escapeHtml(p.pairId)}</strong></td>
+          <td>${escapeHtml(p.studentAName || '—')}</td><td>${escapeHtml(p.studentBName || 'Waiting')}</td>
+          <td>${r.r1_q ? '✅' : '⏳'} / ${r.r1_a ? '✅' : '⏳'}</td>
+          <td>${r.r2_q ? '✅' : '⏳'} / ${r.r2_a ? '✅' : '⏳'}</td>
+          <td>${fbCount}/2</td><td><span class="pill info">${escapeHtml(p.status)}</span></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="8">No pairs yet.</td></tr>';
+
+      const groups = getFiltered(DATA.groups);
+      document.getElementById('groupsList').innerHTML = groups.map(g => `
+        <div class="card" style="background:#fafcfc;">
+          <strong>👥 ${escapeHtml(g.groupName)} (${escapeHtml(g.class)})</strong> — Members: ${escapeHtml(Array.isArray(g.members) ? g.members.join(', ') : g.members)}
+          <div style="margin:6px 0;">
+            ${g.finalLink ? `<a href="${escapeAttr(g.finalLink)}" target="_blank">🔗 Project Link ↗</a> ` : ''}
+            ${g.fileUrl ? `<a href="${escapeAttr(g.fileUrl)}" target="_blank">📎 File ↗</a>` : ''}
+          </div>
+          <div style="font-size:12.5px; color:var(--muted);">Peer feedback received: ${(g.peerFeedback || []).length}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <input type="number" id="gp_sc_${g.projectId}" value="${g.teacherScore || ''}" placeholder="Score /20" style="width:95px;" />
+            <input type="text" id="gp_cm_${g.projectId}" value="${escapeAttr(g.teacherComment || '')}" placeholder="Rubric feedback..." style="flex:1;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveGroupGrade('${escapeAttr(g.projectId)}')">Save Grade</button>
+          </div>
+        </div>`).join('') || '<p style="color:var(--muted);">No group projects submitted yet.</p>';
+    }
+
+    async function createPairCode() {
+      const cls = document.getElementById('newPairClass').value.trim().toUpperCase();
+      const pid = document.getElementById('newPairCode').value.trim().toUpperCase();
+      if (!cls || !pid) return alert('Enter class and pair code.');
+      await apiPost({ action: 'managePair', class: cls, pairId: pid, status: 'Open' });
+      loadDashboard();
+    }
+    async function saveGroupGrade(pid) {
+      const res = await apiPost({ action: 'gradeProject', projectId: pid, teacherScore: document.getElementById('gp_sc_' + pid).value, teacherComment: document.getElementById('gp_cm_' + pid).value });
+      if (res.ok) { alert('Project grade saved ✓'); loadDashboard(); }
+    }
+
+    /* =========================================================================
+     * 6. SETTINGS & 7. BACKUP
      * ========================================================================= */
     function renderSettings() {
-      const editor = document.getElementById('classCodesEditor');
-      const codes = DATA.classCodes || [];
-      editor.innerHTML = codes.map((c, idx) => `
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-          <input type="checkbox" ${c.active !== false ? 'checked' : ''} onchange="DATA.classCodes[${idx}].active=this.checked" />
+      const s = DATA.settings || {};
+      const unlocked = s.unlockedStages || [];
+      document.getElementById('stageLocksBox').innerHTML = (DRAFT.stages || []).map(st => `
+        <label style="font-weight:600; font-size:13.5px;">
+          <input type="checkbox" class="sl-cb" value="${escapeAttr(st.id)}" ${unlocked.includes(st.id) ? 'checked' : ''} /> ${escapeHtml(st.shortLabel || st.title)}
+        </label>`).join('');
+
+      const codes = s.classCodes || [];
+      document.getElementById('classCodesBox').innerHTML = codes.map((c, i) => `
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+          <input type="checkbox" ${c.active !== false ? 'checked' : ''} onchange="DATA.settings.classCodes[${i}].active=this.checked" />
           <strong>${escapeHtml(c.className || c.code)}</strong>
-          <button type="button" class="btn btn-outline btn-sm" onclick="DATA.classCodes.splice(${idx},1); renderSettings()">Remove</button>
-        </div>
-      `).join('');
+          <button type="button" class="btn btn-outline btn-sm" onclick="DATA.settings.classCodes.splice(${i},1); renderSettings()">Remove</button>
+        </div>`).join('');
+
+      document.getElementById('setAttemptLimit').value = (s.attemptDefaults && s.attemptDefaults.defaultLimit) || 3;
+      document.getElementById('setUnlockMinPct').value = (s.unlockDefaults && s.unlockDefaults.minPct) || 70;
+      document.getElementById('setVoiceLang').value = (s.audioDefaults && s.audioDefaults.voiceLang) || 'en-GB';
+      document.getElementById('setQuickTemplates').value = (s.quickTemplates || []).join('\n');
     }
 
     function addClassCode() {
-      const val = document.getElementById('newClassCode').value.trim().toUpperCase();
-      if (!val) return;
-      DATA.classCodes = DATA.classCodes || [];
-      DATA.classCodes.push({ code: val, className: val, active: true });
+      const v = document.getElementById('newClassCode').value.trim().toUpperCase();
+      if (!v) return;
+      DATA.settings.classCodes.push({ code: v, className: v, active: true });
       document.getElementById('newClassCode').value = '';
       renderSettings();
     }
-
-    async function saveSettings() {
-      const newPass = document.getElementById('newPasscodeInput').value.trim();
-      const st = document.getElementById('settingsStatus');
-      st.textContent = 'Saving settings...';
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'updateSettings',
-            passcode: PASSCODE,
-            classCodes: DATA.classCodes,
-            newPasscode: newPass || undefined
-          })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          if (newPass) PASSCODE = newPass;
-          st.textContent = 'Settings saved ✓';
-          document.getElementById('newPasscodeInput').value = '';
-        } else {
-          st.textContent = 'Error: ' + data.error;
-        }
-      } catch (e) {
-        st.textContent = 'Network error.';
-      }
+    async function saveStageLocks() {
+      const unlocked = Array.from(document.querySelectorAll('.sl-cb:checked')).map(c => c.value);
+      const res = await apiPost({ action: 'setStageLocks', unlocked });
+      alert(res.ok ? 'Stage locks updated ✓' : ('Error: ' + res.error));
+    }
+    async function saveAllSettings() {
+      const res = await apiPost({
+        action: 'updateSettings',
+        classCodes: DATA.settings.classCodes,
+        attemptDefaults: { defaultLimit: Number(document.getElementById('setAttemptLimit').value || 3) },
+        unlockDefaults: { minPct: Number(document.getElementById('setUnlockMinPct').value || 70), allowIfAttemptsExhausted: true },
+        audioDefaults: { voiceLang: document.getElementById('setVoiceLang').value, voiceRate: 0.92 },
+        quickTemplates: document.getElementById('setQuickTemplates').value.split('\n').map(x => x.trim()).filter(Boolean),
+        newPasscode: document.getElementById('setNewPasscode').value.trim() || undefined
+      });
+      document.getElementById('settingsMsg').textContent = res.ok ? 'Saved ✓' : ('Error: ' + res.error);
+      document.getElementById('setNewPasscode').value = '';
     }
 
-    function exportCsv() {
+    function renderBackup() { renderVersionsEditor('backupVersionsList'); }
+    async function downloadFullBackup() {
+      const msg = document.getElementById('backupMsg');
+      msg.textContent = 'Generating backup...';
+      const res = await apiPost({ action: 'exportBackup' });
+      if (res.ok) {
+        downloadFile(JSON.stringify(res.backup, null, 2), 'fcw_backup_' + new Date().toISOString().slice(0, 10) + '.json', 'application/json');
+        msg.textContent = 'Downloaded ✓';
+      } else msg.textContent = 'Error: ' + res.error;
+    }
+
+    function exportCsv(type) {
       const cls = document.getElementById('globalClassFilter').value;
-      const url = `${API_URL}?action=exportCsv&passcode=${encodeURIComponent(PASSCODE)}&classFilter=${encodeURIComponent(cls)}`;
-      window.open(url, '_blank');
+      window.open(`${API_URL}?action=exportCsv&token=${encodeURIComponent(TOKEN)}&classFilter=${encodeURIComponent(cls)}&type=${encodeURIComponent(type)}`, '_blank');
     }
-
-    /* =========================================================================
-     * UTILITIES
-     * ========================================================================= */
-    function formatAnswerDisplay(ans) {
-      if (typeof ans === 'string') {
-        try {
-          const parsed = JSON.parse(ans);
-          if (typeof parsed === 'object' && parsed !== null) {
-            return JSON.stringify(parsed, null, 2);
-          }
-        } catch (e) {}
-        return ans;
-      }
-      return JSON.stringify(ans, null, 2);
+    function downloadFile(content, name, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = name; a.click();
     }
-
-    function escapeHtml(s) {
-      return String(s === null || s === undefined ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-    function escapeAttr(s) {
-      return escapeHtml(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    async function loadStageLocks() {
-  try {
-    const res = await fetch(API_URL + '?action=getStageLocks');
-    const data = await res.json();
-    if (data.ok && Array.isArray(data.unlocked)) {
-      document.querySelectorAll('#stage_lock_controls input[type="checkbox"]').forEach(cb => {
-        cb.checked = data.unlocked.includes(cb.value);
-      });
-    }
-  } catch (e) {}
-}
-
-async function saveStageLocks() {
-  const unlocked = Array.from(document.querySelectorAll('#stage_lock_controls input:checked')).map(cb => cb.value);
-  const msg = document.getElementById('lock_save_msg');
-  msg.textContent = 'Đang lưu...';
-  try {
-    await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'setStageLocks', unlocked })
-    });
-    msg.textContent = '✅ Đã cập nhật! Học sinh tải lại trang sẽ thấy ngay.';
-  } catch (e) {
-    msg.textContent = '❌ Lỗi lưu cài đặt.';
-  }
-}
-
-// Tự động tải trạng thái khi mở Teacher Dashboard
-window.addEventListener('DOMContentLoaded', loadStageLocks);
-
-async function loadStageLocks() {
-  try {
-    const res = await fetch(API_URL + '?action=getStageLocks');
-    const data = await res.json();
-    if (data.ok && Array.isArray(data.unlocked)) {
-      document.querySelectorAll('#stage_lock_controls input[type="checkbox"]').forEach(cb => {
-        cb.checked = data.unlocked.includes(cb.value);
-      });
-    }
-  } catch (e) {}
-}
-
-async function saveStageLocks() {
-  const unlocked = Array.from(document.querySelectorAll('#stage_lock_controls input:checked')).map(cb => cb.value);
-  const msg = document.getElementById('lock_save_msg');
-  msg.textContent = 'Đang lưu...';
-  try {
-    await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'setStageLocks', unlocked })
-    });
-    msg.textContent = '✅ Đã cập nhật! Học sinh tải lại trang sẽ thấy ngay.';
-  } catch (e) {
-    msg.textContent = '❌ Lỗi lưu cài đặt.';
-  }
-}
-
-// Tự động tải trạng thái khi mở Teacher Dashboard
-window.addEventListener('DOMContentLoaded', loadStageLocks);
-
-function renderAnswerContent(raw) {
-  let obj = raw;
-  if (typeof raw === 'string') {
-    try { obj = JSON.parse(raw); } catch (e) { obj = null; }
-  }
-
-  // Nếu là bài có text / audioUrl (như s0_talk)
-  if (obj && typeof obj === 'object' && ('audioUrl' in obj || 'text' in obj)) {
-    const textHtml = obj.text
-      ? `<div style="margin-bottom:10px; font-size:14.5px; line-height:1.5;">💬 <strong>Answer:</strong> ${obj.text}</div>`
-      : '';
-
-    let audioHtml = '';
-    if (obj.audioUrl) {
-      const m = String(obj.audioUrl).match(/\/d\/([a-zA-Z0-9_-]+)/);
-      const previewUrl = m ? `https://drive.google.com/file/d/${m[1]}/preview` : '';
-      audioHtml = `
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          ${previewUrl ? `<iframe src="${previewUrl}" width="100%" height="60" allow="autoplay" style="border:1px solid #cbd5e1; border-radius:8px; background:#fff;"></iframe>` : ''}
-          <div>
-            <a href="${obj.audioUrl}" target="_blank" rel="noopener"
-               style="display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#2563eb; color:#fff; border-radius:8px; text-decoration:none; font-size:13.5px; font-weight:600;">
-              🎧 Mở file ghi âm trên Drive ↗
-            </a>
-          </div>
-        </div>`;
-    }
-    return textHtml + audioHtml;
-  }
-
-  // Các bài khác giữ nguyên cách hiển thị cũ
-  const str = typeof raw === 'string' ? raw : JSON.stringify(raw, null, 2);
-  return `<pre style="margin:0; white-space:pre-wrap; font-family:inherit;">${str}</pre>`;
-}
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function formatDate(iso) { if (!iso) return '—'; const d = new Date(iso); return isNaN(d.getTime()) ? String(iso) : d.toLocaleString(); }
+    function escapeHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function escapeAttr(s) { return escapeHtml(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   </script>
 </body>
 </html>
