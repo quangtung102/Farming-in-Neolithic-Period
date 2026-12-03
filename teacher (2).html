@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Farming Changes the World</title>
+  <style>
+    :root {
+      --green: #2e7d5b; --green-soft: #e6f4ec;
+      --orange: #d96b27; --orange-soft: #fff1e6;
+      --blue: #2b6cb0; --blue-soft: #e8f2fc;
+      --purple: #6b46c1; --purple-soft: #f2ebfe;
+      --yellow: #b7791f; --yellow-soft: #fef9e7;
+      --danger: #c53030; --danger-soft: #fff5f5;
+      --bg: #f1f5f9; --card: #ffffff; --sidebar: #1e293b;
+      --text: #1f2933; --muted: #64748b; --border: #cbd5e1;
+      --radius: 12px; --shadow: 0 2px 10px rgba(15,23,42,0.06);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Login */
+    .login-wrap { max-width: 420px; margin: 72px auto; background: #fff; padding: 26px; border-radius: 14px; box-shadow: var(--shadow); }
+
+    /* Admin Shell */
+    .admin-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 245px; background: var(--sidebar); color: #e2e8f0;
+      display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+    .sidebar-brand { padding: 18px 16px; border-bottom: 1px solid #334155; }
+    .sidebar-brand h2 { margin: 0; font-size: 16px; color: #fff; }
+    .sidebar-brand small { color: #94a3b8; font-size: 12px; }
+    .nav-item {
+      background: none; border: none; color: #cbd5e1; text-align: left;
+      padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; border-left: 4px solid transparent;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-item.active { background: rgba(46,125,91,0.28); color: #fff; border-left-color: #34d399; }
+    .sidebar-foot { margin-top: auto; padding: 14px; border-top: 1px solid #334155; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .content-pad { padding: 18px; max-width: 1360px; width: 100%; }
+
+    @media (max-width: 860px) {
+      .admin-shell { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
+      .sidebar-brand, .sidebar-foot { width: 100%; }
+    }
+
+    /* Cards, KPIs, Grids */
+    .card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); border: 1px solid #e2e8f0; margin-bottom: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #fff; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); border-left: 5px solid var(--green); }
+    .kpi.blue { border-left-color: var(--blue); }
+    .kpi.orange { border-left-color: var(--orange); }
+    .kpi.danger { border-left-color: var(--danger); }
+    .kpi .num { font-size: 25px; font-weight: 800; line-height: 1.2; }
+    .kpi .lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    /* Buttons & Form Controls */
+    .btn {
+      border: none; border-radius: 8px; padding: 8px 13px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 5px 9px; font-size: 12.5px; }
+
+    input[type="text"], input[type="password"], input[type="number"], input[type="url"], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 13.5px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    label.lbl { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .inline-flex { display: flex; gap: 6px; align-items: center; }
+
+    /* Tables & Pills */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; white-space: nowrap; }
+    tr.alert-row td { background: var(--danger-soft); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill.ok { background: var(--green-soft); color: var(--green); }
+    .pill.warn { background: var(--yellow-soft); color: var(--yellow); }
+    .pill.err { background: var(--danger-soft); color: var(--danger); }
+    .pill.info { background: var(--blue-soft); color: var(--blue); }
+    .pill.muted { background: #e2e8f0; color: #475569; }
+
+    /* Content Editor Split */
+    .ce-grid { display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .ce-grid { grid-template-columns: 1fr; } }
+    .tree-stage { border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 10px; background: #fff; overflow: hidden; }
+    .tree-stage-head {
+      background: #f8fafc; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-weight: 700; font-size: 13.5px; border-bottom: 1px solid #e2e8f0;
+    }
+    .tree-task {
+      padding: 7px 10px 7px 14px; border-bottom: 1px solid #f1f5f9; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; cursor: pointer;
+    }
+    .tree-task:hover { background: #f8fafc; }
+    .tree-task.active { background: var(--green-soft); color: var(--green); font-weight: 700; }
+    .tree-task.archived { opacity: 0.6; text-decoration: line-through; }
+    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .subtab { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .subtab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .item-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+
+    /* Hotspot Visual Editor */
+    .hs-canvas-wrap { position: relative; display: inline-block; width: 100%; border: 2px solid var(--blue); border-radius: 10px; overflow: hidden; cursor: crosshair; }
+    .hs-canvas-wrap img { width: 100%; display: block; pointer-events: none; }
+    .hs-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 120; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 14px; max-width: 960px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+    .quick-chip { background: var(--purple-soft); color: var(--purple); border: 1px solid #d6bcfa; border-radius: 999px; padding: 3px 9px; font-size: 12px; cursor: pointer; font-weight: 600; }
+    .diff-line { font-family: monospace; font-size: 12.5px; padding: 4px 8px; border-radius: 6px; margin-bottom: 4px; }
+    .diff-add { background: var(--green-soft); color: #14532d; }
+    .diff-chg { background: var(--yellow-soft); color: #713f12; }
+    .diff-del { background: var(--danger-soft); color: #7f1d1d; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" class="login-wrap">
+    <h2 style="margin-top:0;">👩‍🏫 Teacher Admin Login</h2>
+    <p style="font-size:13.5px; color:var(--muted);">Sign in with your teacher passcode (default: <code>TEACHER2026</code>). Passcode is hashed in Script Properties and rate-limited.</p>
+    <form onsubmit="handleLogin(event)">
+      <div style="margin-bottom:12px;">
+        <input type="password" id="passcodeInput" placeholder="Teacher passcode" required />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Sign In</button>
+      <div id="loginError" style="color:var(--danger); font-size:13px; margin-top:10px;"></div>
+    </form>
+  </section>
+
+  <!-- ADMIN SHELL -->
+  <div id="adminShell" class="admin-shell" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>🌾 FCW Admin Panel</h2>
+        <small>Farming Changes the World v3</small>
+      </div>
+      <button type="button" class="nav-item active" data-sec="dashboard" onclick="switchSection('dashboard')">📊 Dashboard</button>
+      <button type="button" class="nav-item" data-sec="content" onclick="switchSection('content')">✏️ Content Editor</button>
+      <button type="button" class="nav-item" data-sec="students" onclick="switchSection('students')">👥 Students</button>
+      <button type="button" class="nav-item" data-sec="submissions" onclick="switchSection('submissions')">📥 Grading Queue</button>
+      <button type="button" class="nav-item" data-sec="pairs" onclick="switchSection('pairs')">🤝 Pairs & Stage 6</button>
+      <button type="button" class="nav-item" data-sec="settings" onclick="switchSection('settings')">⚙️ Settings</button>
+      <button type="button" class="nav-item" data-sec="backup" onclick="switchSection('backup')">💾 Backup</button>
+      <div class="sidebar-foot">
+        <button type="button" class="btn btn-outline btn-sm" style="width:100%; justify-content:center;" onclick="logout()">🔒 Log Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <strong id="sectionTitle">Dashboard & Class Analytics</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="globalClassFilter" style="width:auto;" onchange="renderActiveSection()">
+            <option value="">All Classes</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" onclick="loadDashboard()">🔄 Refresh</button>
+          <button type="button" class="btn btn-orange btn-sm" onclick="exportCsv('students')">📥 Export Students CSV</button>
+          <button type="button" class="btn btn-purple btn-sm" onclick="exportCsv('design_rationale')">📋 Export Design Rationale CSV</button>
+        </div>
+      </header>
+
+      <div class="content-pad">
+        <!-- 1. DASHBOARD -->
+        <section id="sec_dashboard">
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="grid-3">
+            <div class="card">
+              <h3 style="margin-top:0; color:var(--danger);">⚠️ Inactive (3+ days) or Stuck</h3>
+              <div id="stuckList"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0; color:var(--orange);">📉 Most Missed Tasks</h3>
+              <div id="missedList"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0; color:var(--purple);">📖 Most Looked-up Words</h3>
+              <div id="topGlossaryList"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Task Performance & Common Wrong Answers</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Task ID</th><th>Attempts</th><th>Avg Score</th><th>Waiting Review</th><th>Common Wrong Samples</th></tr></thead>
+                <tbody id="analyticsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CONTENT EDITOR -->
+        <section id="sec_content" style="display:none;">
+          <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <strong>Unit Content Editor</strong>
+              <span id="ceVersionBadge" class="pill info" style="margin-left:6px;">Draft</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:7px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="previewAsStudent()">👁️ Preview as Student</button>
+              <button type="button" class="btn btn-blue btn-sm" onclick="saveContentDraft()">💾 Save Draft</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openPublishDiffModal()">🚀 Validate, Diff & Publish</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="exportContentJson()">⬇ Export JSON</button>
+              <label class="btn btn-outline btn-sm" style="margin:0;">⬆ Import JSON<input type="file" accept=".json" style="display:none;" onchange="importContentJson(event)" /></label>
+            </div>
+          </div>
+          <div id="ceStatusMsg" style="margin-bottom:10px; font-size:13.5px;"></div>
+
+          <div class="subtabs">
+            <button type="button" class="subtab active" data-cetab="tasks" onclick="switchCeTab('tasks')">Stages & Tasks</button>
+            <button type="button" class="subtab" data-cetab="glossary" onclick="switchCeTab('glossary')">📖 Glossary Editor</button>
+            <button type="button" class="subtab" data-cetab="reading" onclick="switchCeTab('reading')">📄 Reading Text Editor</button>
+            <button type="button" class="subtab" data-cetab="versions" onclick="switchCeTab('versions')">🕒 Versions & Rollback</button>
+          </div>
+
+          <div id="cetab_tasks" class="ce-grid">
+            <div class="card" style="padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong>Stages → Tasks</strong>
+                <button type="button" class="btn btn-primary btn-sm" onclick="addStage()">+ Stage</button>
+              </div>
+              <div id="stageTree"></div>
+            </div>
+            <div class="card" id="taskEditorPane">
+              <p style="color:var(--muted);">Select a stage or task on the left to edit.</p>
+            </div>
+          </div>
+
+          <div id="cetab_glossary" class="card" style="display:none;"></div>
+          <div id="cetab_reading" class="card" style="display:none;"></div>
+          <div id="cetab_versions" class="card" style="display:none;"></div>
+        </section>
+
+        <!-- 3. STUDENTS -->
+        <section id="sec_students" style="display:none;">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <input type="text" id="studentSearch" placeholder="Search name, ID or email..." style="max-width:260px;" oninput="renderStudents()" />
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <select id="bulkItemSelect" style="width:auto;"></select>
+                <button type="button" class="btn btn-orange btn-sm" onclick="bulkUnlockClass('unlock')">🔓 Unlock for Class</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="bulkUnlockClass('reset')">♻ Reset for Class</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>Class</th><th>Progress</th><th>Score</th><th>Stage 6 Bonus</th><th>Attempts</th><th>Time</th><th>Glossary</th><th>Last Active</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="studentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. BATCH GRADING QUEUE (WITH SIDE-BY-SIDE SAMPLE ANSWERS) -->
+        <section id="sec_submissions" style="display:none;">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <h3 style="margin:0;">📥 Open-Response Batch Grading Queue</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="subTaskFilter" style="width:auto;" onchange="renderSubmissionsQueue()">
+                  <option value="">All Tasks</option>
+                </select>
+                <select id="subStatusFilter" style="width:auto;" onchange="renderSubmissionsQueue()">
+                  <option value="pending">Waiting / Needs Review</option>
+                  <option value="all">All Submissions</option>
+                </select>
+              </div>
+            </div>
+            <div id="submissionsQueue"></div>
+          </div>
+        </section>
+
+        <!-- 5. PAIRS & STAGE 6 3-TIER GRADING -->
+        <section id="sec_pairs" style="display:none;">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0;">🤝 Stage 5B Asynchronous Pairs</h3>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" id="newPairClass" placeholder="Class (e.g. 11A1)" style="width:110px;" />
+                <input type="text" id="newPairCode" placeholder="Pair code (e.g. P05)" style="width:130px;" />
+                <button type="button" class="btn btn-blue btn-sm" onclick="createPairCode()">+ Create Pair</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Class</th><th>Pair</th><th>Student A</th><th>Student B</th><th>R1 Audio</th><th>R2 Audio</th><th>Peer FB</th><th>Status</th></tr></thead>
+                <tbody id="pairsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">🎬 Stage 6 Group Projects — 3-Tier Assessment Dashboard</h3>
+            <p style="font-size:13px; color:var(--muted); margin-top:0;">Tier 1: Official Teacher Rubric (/20) • Tier 2: Formative Peer Average (anonymous to students, reviewer names visible here) • Tier 3: Participation Bonus (+1 pt for reviewing peers).</p>
+            <div id="groupsList"></div>
+          </div>
+        </section>
+
+        <!-- 6. SETTINGS -->
+        <section id="sec_settings" style="display:none;">
+          <div class="card">
+            <h3 style="margin-top:0;">🔓 Global Stage Unlock Controls</h3>
+            <div id="stageLocksBox" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px;"></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveStageLocks()">Save Stage Locks</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">🏫 Class Codes</h3>
+            <div id="classCodesBox"></div>
+            <div style="display:flex; gap:8px; margin-top:8px; max-width:340px;">
+              <input type="text" id="newClassCode" placeholder="e.g. 11A4" />
+              <button type="button" class="btn btn-blue btn-sm" onclick="addClassCode()">+ Add</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">⚙️ Defaults, Glossary, Reveal Policy & Passcode</h3>
+            <div class="grid-3">
+              <div><label class="lbl">Default Attempt Limit</label>
+                <select id="setAttemptLimit">
+                  <option value="1">1 attempt</option>
+                  <option value="2">2 attempts</option>
+                  <option value="3">3 attempts</option>
+                  <option value="5">5 attempts</option>
+                  <option value="0">Unlimited (∞)</option>
+                </select>
+              </div>
+              <div><label class="lbl">Show Answer After Attempt #</label><input type="number" id="setRevealAttempt" min="1" max="10" value="2" /></div>
+              <div><label class="lbl">Show Sticky Glossary From Stage</label><input type="number" id="setGlossaryStage" min="0" max="6" value="1" /></div>
+              <div><label class="lbl">Default Unlock Min %</label><input type="number" id="setUnlockMinPct" min="0" max="100" /></div>
+              <div><label class="lbl">Stage 6 Peer Review Bonus (pts)</label><input type="number" step="0.5" min="0" max="5" id="setStage6Bonus" value="1" /></div>
+              <div><label class="lbl">Default TTS Voice</label>
+                <select id="setVoiceLang"><option value="en-GB">en-GB (British)</option><option value="en-US">en-US (American)</option></select>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:12px;">
+              <div>
+                <label class="lbl">Quick-Feedback Templates (one per line)</label>
+                <textarea id="setQuickTemplates" rows="4"></textarea>
+              </div>
+              <div>
+                <label class="lbl">Student Reminder Templates ({name}, {progress}, {stage})</label>
+                <textarea id="setReminderTemplates" rows="4"></textarea>
+              </div>
+            </div>
+            <div style="margin-top:12px; max-width:340px;">
+              <label class="lbl">Change Teacher Passcode (leave blank to keep)</label>
+              <input type="password" id="setNewPasscode" placeholder="Min 4 characters" />
+            </div>
+            <div style="margin-top:12px;">
+              <button type="button" class="btn btn-primary" onclick="saveAllSettings()">💾 Save Settings</button>
+              <span id="settingsMsg" style="margin-left:10px; font-size:13px; color:var(--green);"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. BACKUP -->
+        <section id="sec_backup" style="display:none;">
+          <div class="card">
+            <h3 style="margin-top:0;">💾 Full Backup & Restore</h3>
+            <p style="font-size:13.5px; color:var(--muted);">Export all Google Sheet tabs (Students, Attempts, Submissions, Feedback, Pairs, Groups, Content, Settings) as a single JSON backup file.</p>
+            <button type="button" class="btn btn-primary" onclick="downloadFullBackup()">⬇ Download Full Backup JSON</button>
+            <span id="backupMsg" style="margin-left:10px; font-size:13px;"></span>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">🕒 Restore a Content Version</h3>
+            <div id="backupVersionsList"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT DETAIL MODAL -->
+  <div class="modal-backdrop" id="studentModal" onclick="if(event.target===this) closeModal('studentModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;" id="mStudentName">Student Detail</h3>
+          <div style="font-size:12.5px; color:var(--muted);" id="mStudentMeta"></div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('studentModal')">Close ✕</button>
+      </div>
+      <div id="mStudentBody"></div>
+    </div>
+  </div>
+
+  <!-- REMINDER TEMPLATE MODAL -->
+  <div class="modal-backdrop" id="reminderModal" onclick="if(event.target===this) closeModal('reminderModal')">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-head">
+        <h3 style="margin:0;">📩 Send Progress Reminder</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('reminderModal')">Close ✕</button>
+      </div>
+      <div id="reminderModalBody"></div>
+    </div>
+  </div>
+
+  <!-- PUBLISH DIFF & VALIDATION MODAL -->
+  <div class="modal-backdrop" id="publishModal" onclick="if(event.target===this) closeModal('publishModal')">
+    <div class="modal" style="max-width:740px;">
+      <div class="modal-head">
+        <h3 style="margin:0;">🚀 Validate, Compare Changes & Publish</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('publishModal')">Close ✕</button>
+      </div>
+      <div id="publishModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzaX-3AwVIFIo00d8jT-Raw-iohYxJ3yONdl3NVv7EytGWpRxYyvxBaleJkdujx7PW76Q/exec';
+    const TASK_TYPES = [
+      'info','video','recall_warmup','hotspot','text_audio','glossary_explore','matching',
+      'reading_passage','fact_file','timeline','mind_map','short_answer',
+      'click_words','classify_verbs','mcq','gap_fill','pair_work','project'
+    ];
+    const FEEDBACK_RATIONALES = {
+      immediate: 'Immediate feedback: ideal for low-stakes vocabulary recognition or grammar noticing.',
+      after_task: 'After task: shows model/sample answer right after submission.',
+      after_attempts: 'Retry-first reveal: attempt 1 reports right/wrong; reveals full answer from attempt 2.'
+    };
+
+    let TOKEN = sessionStorage.getItem('fcw_admin_token') || '';
+    let DATA = {};
+    let DRAFT = null;
+    let ACTIVE_SEC = 'dashboard';
+    let SELECTED_STAGE_IDX = 0;
+    let SELECTED_TASK_IDX = -1;
+    let HS_DRAW_STATE = { itemIdx: 0, mode: 'rect', start: null, polyPts: [] };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (TOKEN) loadDashboard().then(ok => { if (ok) showAdminShell(); });
+    });
+
+    /* =========================================================================
+     * AUTH & API HELPERS
+     * ========================================================================= */
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ token: TOKEN }, payload))
+      });
+      return res.json();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const err = document.getElementById('loginError');
+      err.textContent = 'Signing in...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'teacherLogin', passcode: document.getElementById('passcodeInput').value.trim() })
+        });
+        const data = await res.json();
+        if (!data.ok) { err.textContent = data.error || 'Login failed'; return; }
+        TOKEN = data.token;
+        sessionStorage.setItem('fcw_admin_token', TOKEN);
+        const ok = await loadDashboard();
+        if (ok) showAdminShell();
+        else err.textContent = 'Could not load dashboard data.';
+      } catch (ex) { err.textContent = 'Network error: ' + ex.message; }
+    }
+
+    function showAdminShell() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminShell').style.display = 'flex';
+      renderActiveSection();
+    }
+
+    async function logout() {
+      await apiPost({ action: 'teacherLogout' }).catch(() => {});
+      TOKEN = '';
+      sessionStorage.removeItem('fcw_admin_token');
+      location.reload();
+    }
+
+    async function loadDashboard() {
+      const data = await apiPost({ action: 'getDashboard' });
+      if (!data.ok) return false;
+      DATA = data;
+      if (!DRAFT) {
+        if (data.draftContent) DRAFT = JSON.parse(JSON.stringify(data.draftContent));
+        else if (data.publishedContent) DRAFT = JSON.parse(JSON.stringify(data.publishedContent));
+        else {
+          try { const r = await fetch('./content.json'); DRAFT = await r.json(); } catch (e) {
+            DRAFT = { unitId: 'history-neolithic-farming-v2', contentVersion: 1, title: 'Farming changes the world', subtitle: '', defaults: { attemptLimit: 3, unlockMinPct: 70, showGlossaryFromStage: 1, revealPolicy: { mode: 'after_attempt', showAnswerAfterAttempt: 2 }, stage6PeerBonusPoints: 1 }, pictures: {}, glossary: [], reading: { intro: '', sections: [] }, stages: [] };
+          }
+        }
+      }
+      populateClassFilter();
+      populateBulkItemSelect();
+      populateSubTaskFilter();
+      renderActiveSection();
+      return true;
+    }
+
+    function populateClassFilter() {
+      const sel = document.getElementById('globalClassFilter');
+      const cur = sel.value;
+      const set = new Set();
+      (DATA.students || []).forEach(s => { if (s.class) set.add(String(s.class).toUpperCase()); });
+      ((DATA.settings && DATA.settings.classCodes) || []).forEach(c => { if (c.className) set.add(String(c.className).toUpperCase()); });
+      sel.innerHTML = '<option value="">All Classes</option>' + [...set].sort().map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+      sel.value = cur;
+    }
+
+    function populateBulkItemSelect() {
+      const sel = document.getElementById('bulkItemSelect');
+      if (!sel || !DRAFT) return;
+      const opts = [];
+      (DRAFT.stages || []).forEach(st => {
+        opts.push(`<option value="stage|${escapeAttr(st.id)}">Stage: ${escapeHtml(st.title)}</option>`);
+        (st.tasks || []).forEach(t => opts.push(`<option value="task|${escapeAttr(t.id)}">Task: ${escapeHtml(t.id)} (${escapeHtml(t.title)})</option>`));
+      });
+      sel.innerHTML = opts.join('');
+    }
+
+    function populateSubTaskFilter() {
+      const sel = document.getElementById('subTaskFilter');
+      if (!sel || !DRAFT) return;
+      const cur = sel.value;
+      const opts = ['<option value="">All Tasks</option>'];
+      (DRAFT.stages || []).forEach(st => {
+        (st.tasks || []).forEach(t => opts.push(`<option value="${escapeAttr(t.id)}">${escapeHtml(t.id)} — ${escapeHtml(t.title)}</option>`));
+      });
+      sel.innerHTML = opts.join('');
+      sel.value = cur;
+    }
+
+    function switchSection(sec) {
+      ACTIVE_SEC = sec;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+      ['dashboard','content','students','submissions','pairs','settings','backup'].forEach(s => {
+        document.getElementById('sec_' + s).style.display = s === sec ? 'block' : 'none';
+      });
+      const titles = { dashboard: 'Dashboard & Class Analytics', content: 'Content Editor', students: 'Students & Progress', submissions: 'Open-Response Batch Grading Queue', pairs: 'Pairs & Stage 6 Projects', settings: 'Settings', backup: 'Backup & Restore' };
+      document.getElementById('sectionTitle').textContent = titles[sec] || sec;
+      renderActiveSection();
+    }
+
+    function renderActiveSection() {
+      if (ACTIVE_SEC === 'dashboard') renderDashboard();
+      if (ACTIVE_SEC === 'content') renderContentEditor();
+      if (ACTIVE_SEC === 'students') renderStudents();
+      if (ACTIVE_SEC === 'submissions') renderSubmissionsQueue();
+      if (ACTIVE_SEC === 'pairs') renderPairsAndGroups();
+      if (ACTIVE_SEC === 'settings') renderSettings();
+      if (ACTIVE_SEC === 'backup') renderBackup();
+    }
+
+    function getFiltered(arr, clsField = 'class') {
+      const cls = document.getElementById('globalClassFilter').value;
+      return (arr || []).filter(x => !cls || String(x[clsField] || '').toUpperCase() === cls);
+    }
+
+    function formatScore(val) {
+      if (val === '' || val === null || val === undefined) return '';
+      const n = Math.round(Number(val) * 10) / 10;
+      if (isNaN(n)) return String(val);
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+
+    function findDraftTask(taskId) {
+      if (!DRAFT) return null;
+      for (const s of (DRAFT.stages || [])) {
+        const t = (s.tasks || []).find(x => x.id === taskId);
+        if (t) return t;
+      }
+      return null;
+    }
+
+    function getSampleAnswerForTask(taskId) {
+      const t = findDraftTask(taskId);
+      if (!t) return '';
+      if (t.sampleAnswer) return t.sampleAnswer;
+      if (t.type === 'reading_passage' && t.config && Array.isArray(t.config.reflectionQuestions)) {
+        return t.config.reflectionQuestions.map((q, i) => `${i + 1}. ${q.sampleAnswer || '—'}`).join('\n');
+      }
+      if (t.type === 'mind_map' && t.config && Array.isArray(t.config.boxes)) {
+        return t.config.boxes.map(b => `${b.title}: ${(b.modelAnswers || []).join(' | ')}`).join('\n');
+      }
+      return '';
+    }
+
+    /* =========================================================================
+     * 1. DASHBOARD & ANALYTICS
+     * ========================================================================= */
+    function isInactive3d(iso) { return iso && (Date.now() - new Date(iso).getTime()) > 3 * 86400000; }
+
+    function renderDashboard() {
+      const students = getFiltered(DATA.students);
+      const subs = getFiltered(DATA.submissions);
+      const attempts = getFiltered(DATA.attempts);
+      const avgProg = students.length ? Math.round(students.reduce((a, s) => a + Number(s.progressPct || 0), 0) / students.length) : 0;
+      const pending = subs.filter(s => ['Waiting for teacher','Needs teacher review','Submitted'].includes(s.status)).length;
+      const inactive = students.filter(s => isInactive3d(s.lastActive) && Number(s.progressPct || 0) < 100);
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi"><div class="num">${students.length}</div><div class="lbl">Students</div></div>
+        <div class="kpi blue"><div class="num">${avgProg}%</div><div class="lbl">Avg Progress</div></div>
+        <div class="kpi orange"><div class="num">${pending}</div><div class="lbl">Pending Review</div></div>
+        <div class="kpi danger"><div class="num">${inactive.length}</div><div class="lbl">Inactive 3+ Days</div></div>`;
+
+      const stuckHtml = inactive.map(s => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+          <span><strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)})</strong> — ${s.progressPct}%</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openReminderModal('${escapeAttr(s.studentKey)}')">📩 Remind</button>
+        </div>`);
+      subs.forEach(s => {
+        if (s.status === 'Locked' || (Number(s.latestAttempt) >= 3 && s.status === 'Incorrect')) {
+          stuckHtml.push(`<div style="margin-bottom:5px;"><strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)})</strong> — ${escapeHtml(s.status)} on <code>${escapeHtml(s.taskId)}</code></div>`);
+        }
+      });
+      document.getElementById('stuckList').innerHTML = stuckHtml.length ? stuckHtml.join('') : '<p style="color:var(--muted);">No alerts 🎉</p>';
+
+      const stats = {};
+      attempts.forEach(a => {
+        if (!stats[a.taskId]) stats[a.taskId] = { count: 0, sc: 0, mx: 0, wait: 0, wrong: [] };
+        const st = stats[a.taskId]; st.count++;
+        if (a.score !== '' && Number(a.maxScore) > 0) { st.sc += Number(a.score); st.mx += Number(a.maxScore); }
+        if (['Waiting for teacher','Needs teacher review'].includes(a.status)) st.wait++;
+        if (a.status === 'Incorrect' && st.wrong.length < 3) st.wrong.push(String(a.answerJson || '').slice(0, 55));
+      });
+      const entries = Object.entries(stats).map(([tid, s]) => ({ tid, ...s, avg: s.mx > 0 ? Math.round((s.sc / s.mx) * 100) : null }));
+      const missed = entries.filter(e => e.avg !== null).sort((a, b) => a.avg - b.avg).slice(0, 5);
+      document.getElementById('missedList').innerHTML = missed.length
+        ? missed.map(m => `<div style="margin-bottom:4px;"><code>${escapeHtml(m.tid)}</code> — Avg <strong>${m.avg}%</strong> (${m.count} attempts)</div>`).join('')
+        : '<p style="color:var(--muted);">Not enough data yet.</p>';
+
+      const cls = document.getElementById('globalClassFilter').value;
+      const gStats = (DATA.glossaryWordStats || []).map(w => ({
+        word: w.word,
+        count: cls ? ((w.classes && w.classes[cls]) || 0) : w.count
+      })).filter(w => w.count > 0).sort((a, b) => b.count - a.count).slice(0, 7);
+      document.getElementById('topGlossaryList').innerHTML = gStats.length
+        ? gStats.map(w => `<div style="display:flex; justify-content:space-between; margin-bottom:4px;"><strong>${escapeHtml(w.word)}</strong><span class="pill info">${w.count}x</span></div>`).join('')
+        : '<p style="color:var(--muted);">No lookups recorded yet.</p>';
+
+      document.getElementById('analyticsBody').innerHTML = entries.map(e => `
+        <tr><td><code>${escapeHtml(e.tid)}</code></td><td>${e.count}</td><td>${e.avg !== null ? e.avg + '%' : 'Open / Unscored'}</td><td>${e.wait}</td><td style="font-size:12px; color:var(--muted);">${e.wrong.map(escapeHtml).join(' | ') || '—'}</td></tr>
+      `).join('') || '<tr><td colspan="5">No attempts yet.</td></tr>';
+    }
+
+    function openReminderModal(sKey) {
+      const st = (DATA.students || []).find(s => s.studentKey === sKey);
+      if (!st) return;
+      const tpls = (DATA.settings && DATA.settings.reminderTemplates) || [
+        'Hi {name}, please continue your History unit "Farming Changes the World" — you are currently at {progress}%!'
+      ];
+      const rendered = tpls.map(t => t.replace(/\{name\}/g, st.studentName).replace(/\{progress\}/g, st.progressPct || 0).replace(/\{stage\}/g, st.stagesCompleted || 0));
+      document.getElementById('reminderModalBody').innerHTML = `
+        <p style="margin-top:0;">Student: <strong>${escapeHtml(st.studentName)} (${escapeHtml(st.class)})</strong> ${st.email ? `• ${escapeHtml(st.email)}` : ''}</p>
+        ${rendered.map((msg, i) => `
+          <div class="item-box">
+            <textarea rows="2" id="rem_txt_${i}">${escapeHtml(msg)}</textarea>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('rem_txt_${i}').value).then(()=>alert('Copied!'))">📋 Copy Message</button>
+              ${st.email ? `<a class="btn btn-blue btn-sm" href="mailto:${encodeURIComponent(st.email)}?subject=${encodeURIComponent('History Unit Reminder')}&body=${encodeURIComponent(msg)}">✉️ Open Email</a>` : ''}
+            </div>
+          </div>`).join('')}`;
+      document.getElementById('reminderModal').classList.add('open');
+    }
+
+    /* =========================================================================
+     * 2. CONTENT EDITOR (VISUAL FORMS FOR EVERY TASK TYPE + VALIDATE + DIFF)
+     * ========================================================================= */
+    function switchCeTab(tab) {
+      document.querySelectorAll('.subtab').forEach(b => b.classList.toggle('active', b.dataset.cetab === tab));
+      ['tasks','glossary','reading','versions'].forEach(t => document.getElementById('cetab_' + t).style.display = t === tab ? (t === 'tasks' ? 'grid' : 'block') : 'none');
+      if (tab === 'glossary') renderGlossaryEditor();
+      if (tab === 'reading') renderReadingEditor();
+      if (tab === 'versions') renderVersionsEditor('cetab_versions');
+    }
+
+    function renderContentEditor() {
+      const pubVer = (DATA.contentVersions || []).find(v => v.status === 'published');
+      document.getElementById('ceVersionBadge').textContent = pubVer ? `Published v${pubVer.version}` : 'Not published yet';
+      renderStageTree();
+      renderTaskEditorPane();
+    }
+
+    function renderStageTree() {
+      const stages = DRAFT.stages || [];
+      document.getElementById('stageTree').innerHTML = stages.map((st, sIdx) => {
+        let activeCounter = 0;
+        return `
+        <div class="tree-stage">
+          <div class="tree-stage-head" onclick="SELECTED_STAGE_IDX=${sIdx}; SELECTED_TASK_IDX=-1; renderContentEditor()">
+            <span>${escapeHtml(st.shortLabel || st.title)}</span>
+            <span style="display:flex; gap:3px;" onclick="event.stopPropagation()">
+              <button type="button" class="btn btn-outline btn-sm" style="padding:2px 5px;" onclick="moveStage(${sIdx},-1)">↑</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:2px 5px;" onclick="moveStage(${sIdx},1)">↓</button>
+              <button type="button" class="btn btn-primary btn-sm" style="padding:2px 6px;" onclick="addTask(${sIdx})">+</button>
+            </span>
+          </div>
+          ${(st.tasks || []).map((t, tIdx) => {
+            const numLabel = t.archived ? '[Archived]' : `${sIdx}.${++activeCounter}`;
+            return `
+            <div class="tree-task ${SELECTED_STAGE_IDX === sIdx && SELECTED_TASK_IDX === tIdx ? 'active' : ''} ${t.archived ? 'archived' : ''}"
+                 draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${sIdx},${tIdx}')"
+                 ondragover="event.preventDefault()" ondrop="dropTask(event,${sIdx},${tIdx})"
+                 onclick="SELECTED_STAGE_IDX=${sIdx}; SELECTED_TASK_IDX=${tIdx}; renderContentEditor()">
+              <span>${numLabel} ${escapeHtml(t.title)}</span>
+              <small style="color:var(--muted);">${t.type}</small>
+            </div>`;
+          }).join('')}
+        </div>`;
+      }).join('');
+    }
+
+    function moveStage(idx, dir) {
+      const arr = DRAFT.stages; const to = idx + dir;
+      if (to < 0 || to >= arr.length) return;
+      [arr[idx], arr[to]] = [arr[to], arr[idx]];
+      SELECTED_STAGE_IDX = to; renderContentEditor();
+    }
+    function dropTask(e, targetS, targetT) {
+      e.preventDefault();
+      const [fromS, fromT] = e.dataTransfer.getData('text/plain').split(',').map(Number);
+      if (isNaN(fromS) || isNaN(fromT)) return;
+      const [moved] = DRAFT.stages[fromS].tasks.splice(fromT, 1);
+      DRAFT.stages[targetS].tasks.splice(targetT, 0, moved);
+      SELECTED_STAGE_IDX = targetS; SELECTED_TASK_IDX = targetT;
+      renderContentEditor();
+    }
+    function addStage() {
+      const n = DRAFT.stages.length;
+      DRAFT.stages.push({ id: 'stage' + n, order: n, title: 'Stage ' + n, shortLabel: n + '. New', subtitle: '', iCan: '', iCanVi: '', selfEvalPrompt: '', color: '#2e7d5b', unlockRule: { type: 'prev_stage', minPct: 70, allowIfAttemptsExhausted: true }, tasks: [] });
+      SELECTED_STAGE_IDX = n; SELECTED_TASK_IDX = -1; renderContentEditor();
+    }
+    function addTask(sIdx) {
+      const st = DRAFT.stages[sIdx];
+      const id = st.id + '_t' + (st.tasks.length + 1) + '_' + Math.random().toString(36).slice(2, 5);
+      st.tasks.push({
+        id, type: 'mcq', title: 'New Task', purpose: 'In this task, you...', instructionEn: '', instructionVi: '',
+        suggestedTimeMin: 5, timer: { enabled: false, minutes: null, autoSubmit: false }, instructionVideoUrl: '',
+        feedbackPolicy: 'after_attempts', feedbackRationale: FEEDBACK_RATIONALES.after_attempts,
+        revealPolicy: { mode: 'after_attempt', showAnswerAfterAttempt: 2 },
+        attemptLimit: 3, gradingMode: 'auto', scoringWeight: 5, requiredForUnlock: true, archived: false, deliveryMode: 'Digital',
+        transcript: { textEn: '', textVi: '', collapsedByDefault: true }, sampleAnswer: '', sampleAnswerVi: '',
+        designRationale: { learningPurpose: '', studentAchieves: '', samrLevel: 'Augmentation', whyDigital: '' },
+        config: { questions: [] }
+      });
+      SELECTED_STAGE_IDX = sIdx; SELECTED_TASK_IDX = st.tasks.length - 1; renderContentEditor();
+    }
+
+    function batchToggleStageTimers(sIdx, enable) {
+      const st = DRAFT.stages[sIdx];
+      (st.tasks || []).forEach(t => {
+        if (!t.timer) t.timer = { enabled: false, minutes: null, autoSubmit: false };
+        t.timer.enabled = enable;
+      });
+      renderContentEditor();
+      alert(`${enable ? 'Enabled' : 'Disabled'} timers for all tasks in ${st.title}. Remember to Save Draft / Publish.`);
+    }
+
+    function getEffMinutes(t) {
+      if (t.timer && t.timer.minutes !== null && t.timer.minutes !== undefined && t.timer.minutes !== '') return Number(t.timer.minutes);
+      return Number(t.suggestedTimeMin || 5);
+    }
+
+    function renderTaskEditorPane() {
+      const pane = document.getElementById('taskEditorPane');
+      const st = (DRAFT.stages || [])[SELECTED_STAGE_IDX];
+      if (!st) { pane.innerHTML = '<p>Select a stage.</p>'; return; }
+
+      if (SELECTED_TASK_IDX < 0) {
+        const rule = st.unlockRule || (st.unlockRule = { type: 'prev_stage', minPct: 70, allowIfAttemptsExhausted: true });
+        pane.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0;">Stage Settings: ${escapeHtml(st.title)}</h3>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-blue btn-sm" onclick="batchToggleStageTimers(${SELECTED_STAGE_IDX}, true)">⏱️ Enable All Timers</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="batchToggleStageTimers(${SELECTED_STAGE_IDX}, false)">⏱️ Disable All Timers</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete stage?')){DRAFT.stages.splice(${SELECTED_STAGE_IDX},1); SELECTED_STAGE_IDX=0; renderContentEditor();}">Delete Stage</button>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div><label class="lbl">Stage ID</label><input type="text" value="${escapeAttr(st.id)}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].id=this.value" /></div>
+            <div><label class="lbl">Short Tab Label</label><input type="text" value="${escapeAttr(st.shortLabel || '')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].shortLabel=this.value; renderStageTree()" /></div>
+            <div><label class="lbl">Title</label><input type="text" value="${escapeAttr(st.title)}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].title=this.value; renderStageTree()" /></div>
+            <div><label class="lbl">Banner Color (Hex)</label><input type="text" value="${escapeAttr(st.color || '#2e7d5b')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].color=this.value" /></div>
+            <div><label class="lbl">Subtitle (leave blank to hide)</label><input type="text" value="${escapeAttr(st.subtitle || '')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].subtitle=this.value" /></div>
+            <div><label class="lbl">Sticky Picture ID (e.g. pic1)</label><input type="text" value="${escapeAttr(st.stickyPictureId || '')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].stickyPictureId=this.value" /></div>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <div><label class="lbl">Learning Goal ("I can...")</label><input type="text" value="${escapeAttr(st.iCan || '')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].iCan=this.value" /></div>
+            <div><label class="lbl">Learning Goal (Vietnamese)</label><input type="text" value="${escapeAttr(st.iCanVi || '')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].iCanVi=this.value" /></div>
+          </div>
+          <div style="margin-top:8px;"><label class="lbl">End-of-Stage Self-Eval Prompt</label><input type="text" value="${escapeAttr(st.selfEvalPrompt || '')}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].selfEvalPrompt=this.value" /></div>
+          <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+          <h4>Stage Unlock Rule</h4>
+          <div class="grid-3">
+            <div><label class="lbl">Unlock Mode</label>
+              <select onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].unlockRule.type=this.value">
+                <option value="always" ${rule.type === 'always' ? 'selected' : ''}>Always unlocked</option>
+                <option value="prev_stage" ${rule.type !== 'always' ? 'selected' : ''}>After previous stage</option>
+              </select>
+            </div>
+            <div><label class="lbl">Min Score % on Previous Stage</label><input type="number" min="0" max="100" value="${rule.minPct ?? 70}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].unlockRule.minPct=Number(this.value)" /></div>
+            <div><label class="lbl">Unlock if Attempts Exhausted?</label>
+              <select onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].unlockRule.allowIfAttemptsExhausted=(this.value==='true')">
+                <option value="true" ${rule.allowIfAttemptsExhausted !== false ? 'selected' : ''}>Yes</option>
+                <option value="false" ${rule.allowIfAttemptsExhausted === false ? 'selected' : ''}>No</option>
+              </select>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const t = st.tasks[SELECTED_TASK_IDX];
+      const dr = t.designRationale || (t.designRationale = {});
+      const tm = t.timer || (t.timer = { enabled: false, minutes: null, autoSubmit: false });
+      const rp = t.revealPolicy || (t.revealPolicy = { mode: 'after_attempt', showAnswerAfterAttempt: 2 });
+      const tr = t.transcript || (t.transcript = { textEn: '', textVi: '', collapsedByDefault: true });
+      const path = `DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}]`;
+      const effMin = getEffMinutes(t);
+      const hasCustomTimer = tm.minutes !== null && tm.minutes !== undefined && tm.minutes !== '';
+      const attLim = t.attemptLimit !== undefined && t.attemptLimit !== null ? Number(t.attemptLimit) : 3;
+      const isPresetAtt = [0, 1, 2, 3, 5].includes(attLim);
+
+      pane.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Task Editor: ${escapeHtml(t.title)} ${t.archived ? '<span class="pill muted">Archived</span>' : ''}</h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="duplicateTask()">Duplicate</button>
+            <button type="button" class="btn btn-orange btn-sm" onclick="${path}.archived=!${path}.archived; renderContentEditor()">${t.archived ? 'Restore Task' : 'Archive Task'}</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div><label class="lbl">Task ID (keep stable for Sheet data)</label><input type="text" value="${escapeAttr(t.id)}" onchange="${path}.id=this.value" /></div>
+          <div><label class="lbl">Task Type</label>
+            <select onchange="${path}.type=this.value; renderContentEditor()">
+              ${TASK_TYPES.map(tp => `<option value="${tp}" ${t.type === tp ? 'selected' : ''}>${tp}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="lbl">Delivery & Requirement</label>
+            <div class="inline-flex">
+              <select style="flex:1;" onchange="${path}.deliveryMode=this.value">
+                ${['Digital','Hybrid','Offline'].map(m => `<option value="${m}" ${(t.deliveryMode || 'Digital') === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+              <label style="font-size:12px; white-space:nowrap;"><input type="checkbox" ${t.requiredForUnlock !== false ? 'checked' : ''} onchange="${path}.requiredForUnlock=this.checked" /> Required</label>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div><label class="lbl">Title (auto-numbered automatically)</label><input type="text" value="${escapeAttr(t.title)}" onchange="${path}.title=this.value; renderStageTree()" /></div>
+          <div><label class="lbl">Purpose / Subtitle</label><input type="text" value="${escapeAttr(t.purpose || '')}" onchange="${path}.purpose=this.value" /></div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div><label class="lbl">Instruction (English)</label><textarea rows="2" onchange="${path}.instructionEn=this.value">${escapeHtml(t.instructionEn || '')}</textarea></div>
+          <div><label class="lbl">Instruction (Vietnamese)</label><textarea rows="2" onchange="${path}.instructionVi=this.value">${escapeHtml(t.instructionVi || '')}</textarea></div>
+        </div>
+
+        <!-- UNIFIED TIMER, ATTEMPTS (WITH UNLIMITED), GRADING & REVEAL POLICY -->
+        <div class="grid-3" style="margin-top:8px; background:#f8fafc; padding:10px; border-radius:10px; border:1px solid #e2e8f0;">
+          <div>
+            <label class="lbl">Suggested Time (min) — Single Source</label>
+            <input type="number" min="1" value="${t.suggestedTimeMin ?? 5}" onchange="${path}.suggestedTimeMin=Number(this.value); renderTaskEditorPane()" />
+            <label style="font-size:12.5px; display:block; margin-top:5px;">
+              <input type="checkbox" ${tm.enabled ? 'checked' : ''} onchange="${path}.timer.enabled=this.checked; renderTaskEditorPane()" />
+              <strong>Enable countdown (${effMin} min)</strong>
+            </label>
+            <label style="font-size:12px; display:block;">
+              <input type="checkbox" ${hasCustomTimer ? 'checked' : ''} onchange="${path}.timer.minutes=this.checked?(${t.suggestedTimeMin ?? 5}):null; renderTaskEditorPane()" />
+              Custom timer duration
+            </label>
+            ${hasCustomTimer ? `<input type="number" min="1" value="${tm.minutes}" style="margin-top:4px;" onchange="${path}.timer.minutes=Number(this.value); renderTaskEditorPane()" />` : ''}
+            <label style="font-size:12px; display:block;">
+              <input type="checkbox" ${tm.autoSubmit ? 'checked' : ''} onchange="${path}.timer.autoSubmit=this.checked" /> Auto-submit at 0
+            </label>
+          </div>
+          <div>
+            <label class="lbl">Attempt Limit</label>
+            <select onchange="handleAttemptSelect(this.value)">
+              <option value="1" ${attLim === 1 ? 'selected' : ''}>1 attempt</option>
+              <option value="2" ${attLim === 2 ? 'selected' : ''}>2 attempts</option>
+              <option value="3" ${attLim === 3 ? 'selected' : ''}>3 attempts</option>
+              <option value="5" ${attLim === 5 ? 'selected' : ''}>5 attempts</option>
+              <option value="0" ${attLim === 0 ? 'selected' : ''}>Unlimited (∞)</option>
+              <option value="custom" ${!isPresetAtt ? 'selected' : ''}>Custom...</option>
+            </select>
+            ${!isPresetAtt ? `<input type="number" min="0" value="${attLim}" style="margin-top:4px;" onchange="${path}.attemptLimit=Number(this.value)" />` : ''}
+            <label class="lbl" style="margin-top:6px;">Grading Mode & Weight</label>
+            <div class="inline-flex">
+              <select style="flex:1;" onchange="${path}.gradingMode=this.value">
+                <option value="auto" ${(t.gradingMode || 'auto') === 'auto' ? 'selected' : ''}>Auto-graded</option>
+                <option value="manual" ${t.gradingMode === 'manual' ? 'selected' : ''}>Manual (Teacher)</option>
+                <option value="none" ${t.gradingMode === 'none' ? 'selected' : ''}>None (Unscored)</option>
+              </select>
+              <input type="number" min="0" value="${t.scoringWeight ?? 0}" style="width:70px;" onchange="${path}.scoringWeight=Number(this.value)" />
+            </div>
+          </div>
+          <div>
+            <label class="lbl">Reveal Policy (Show Answers)</label>
+            <select onchange="${path}.revealPolicy.mode=this.value; renderTaskEditorPane()">
+              <option value="after_attempt" ${rp.mode !== 'immediate' ? 'selected' : ''}>After Attempt #</option>
+              <option value="immediate" ${rp.mode === 'immediate' ? 'selected' : ''}>Immediate</option>
+            </select>
+            ${rp.mode !== 'immediate' ? `<div class="inline-flex" style="margin-top:5px;"><span style="font-size:12px;">Show after attempt:</span><input type="number" min="1" max="10" style="width:65px;" value="${rp.showAnswerAfterAttempt ?? 2}" onchange="${path}.revealPolicy.showAnswerAfterAttempt=Number(this.value)" /></div>` : ''}
+            <label class="lbl" style="margin-top:6px;">Instruction Video URL</label>
+            <input type="url" value="${escapeAttr(t.instructionVideoUrl || '')}" placeholder="YouTube/Drive URL" onchange="${path}.instructionVideoUrl=this.value" />
+          </div>
+        </div>
+
+        ${['text_audio','short_answer'].includes(t.type) ? `
+          <div class="grid-2" style="margin-top:8px;">
+            <div><label class="lbl">Sample Answer (English — shown after submit)</label><textarea rows="2" onchange="${path}.sampleAnswer=this.value">${escapeHtml(t.sampleAnswer || '')}</textarea></div>
+            <div><label class="lbl">Sample Answer (Vietnamese — optional)</label><textarea rows="2" onchange="${path}.sampleAnswerVi=this.value">${escapeHtml(t.sampleAnswerVi || '')}</textarea></div>
+          </div>` : ''}
+
+        ${t.type === 'info' ? `
+          <div class="grid-2" style="margin-top:8px;">
+            <div><label class="lbl">Transcript (English — inside accordion)</label><textarea rows="2" onchange="${path}.transcript.textEn=this.value">${escapeHtml(tr.textEn || '')}</textarea></div>
+            <div><label class="lbl">Transcript (Vietnamese)</label><textarea rows="2" onchange="${path}.transcript.textVi=this.value">${escapeHtml(tr.textVi || '')}</textarea></div>
+          </div>` : ''}
+
+        <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+        <h4>Task Content & Answer Key (${escapeHtml(t.type)})</h4>
+        ${renderVisualConfigForm(t, path)}
+
+        <details style="margin-top:12px;">
+          <summary style="cursor:pointer; font-size:12.5px; color:var(--muted);">⚙️ Advanced Raw JSON Config (optional)</summary>
+          <textarea rows="8" style="font-family:monospace; font-size:12px; margin-top:6px;" onchange="updateTaskConfigJson(this)">${escapeHtml(JSON.stringify(t.config || {}, null, 2))}</textarea>
+        </details>
+
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer; font-weight:700; color:var(--purple);">📋 Teacher-Only Design Rationale (Exportable to CSV)</summary>
+          <div class="grid-2" style="margin-top:8px;">
+            <div><label class="lbl">Learning Purpose</label><input type="text" value="${escapeAttr(dr.learningPurpose || '')}" onchange="${path}.designRationale.learningPurpose=this.value" /></div>
+            <div><label class="lbl">What Student Achieves</label><input type="text" value="${escapeAttr(dr.studentAchieves || '')}" onchange="${path}.designRationale.studentAchieves=this.value" /></div>
+            <div><label class="lbl">SAMR Level</label>
+              <select onchange="${path}.designRationale.samrLevel=this.value">
+                ${['Substitution','Augmentation','Modification','Redefinition'].map(lv => `<option value="${lv}" ${dr.samrLevel === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="lbl">Why Digital?</label><input type="text" value="${escapeAttr(dr.whyDigital || '')}" onchange="${path}.designRationale.whyDigital=this.value" /></div>
+          </div>
+        </details>`;
+    }
+
+    function handleAttemptSelect(val) {
+      const t = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX];
+      t.attemptLimit = val === 'custom' ? 4 : Number(val);
+      renderTaskEditorPane();
+    }
+
+    /* --- VISUAL TASK CONFIG FORMS (NO RAW JSON NEEDED) --- */
+    function renderVisualConfigForm(t, path) {
+      const cfg = t.config || (t.config = {});
+      const cPath = path + '.config';
+
+      if (t.type === 'hotspot') return renderHotspotVisualEditor(t);
+
+      if (t.type === 'info') {
+        const list = cfg.vocabList || (cfg.vocabList = []);
+        return `
+          <div class="grid-2">
+            <div><label class="lbl">Picture ID</label><input type="text" value="${escapeAttr(cfg.pictureId || '')}" onchange="${cPath}.pictureId=this.value" /></div>
+            <div><label class="lbl">Audio MP3 URL</label>
+              <div class="inline-flex">
+                <input type="url" value="${escapeAttr(cfg.audioUrl || '')}" onchange="${cPath}.audioUrl=this.value" />
+                <label class="btn btn-outline btn-sm" style="margin:0; white-space:nowrap;">☁️ MP3<input type="file" accept="audio/*" style="display:none;" onchange="uploadToField(event, '${cPath}', 'audioUrl')" /></label>
+              </div>
+            </div>
+            <div><label class="lbl">Bridge Sentence (EN)</label><input type="text" value="${escapeAttr(cfg.bridgeSentence || '')}" onchange="${cPath}.bridgeSentence=this.value" /></div>
+            <div><label class="lbl">Lead Sentence (EN)</label><input type="text" value="${escapeAttr(cfg.leadSentence || '')}" onchange="${cPath}.leadSentence=this.value" /></div>
+          </div>
+          <label style="font-size:13px; display:block; margin:8px 0;"><input type="checkbox" ${cfg.showViToggleButton ? 'checked' : ''} onchange="${cPath}.showViToggleButton=this.checked" /> Show Vietnamese Meanings toggle button</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+            <strong>Vocabulary Preview List (${list.length})</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="${cPath}.vocabList.push({word:'',vi:'',audioUrl:''}); renderTaskEditorPane()">+ Add Word</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Word</th><th>Vietnamese</th><th>Audio MP3</th><th></th></tr></thead><tbody>
+            ${list.map((v, i) => `<tr>
+              <td><input type="text" value="${escapeAttr(v.word)}" onchange="${cPath}.vocabList[${i}].word=this.value" /></td>
+              <td><input type="text" value="${escapeAttr(v.vi)}" onchange="${cPath}.vocabList[${i}].vi=this.value" /></td>
+              <td><div class="inline-flex"><input type="url" value="${escapeAttr(v.audioUrl || '')}" onchange="${cPath}.vocabList[${i}].audioUrl=this.value" /><label class="btn btn-outline btn-sm" style="margin:0;">☁️<input type="file" accept="audio/*" style="display:none;" onchange="uploadToField(event, '${cPath}.vocabList[${i}]', 'audioUrl')" /></label></div></td>
+              <td><button type="button" class="btn btn-danger btn-sm" onclick="${cPath}.vocabList.splice(${i},1); renderTaskEditorPane()">✕</button></td>
+            </tr>`).join('')}
+          </tbody></table></div>`;
+      }
+
+      if (t.type === 'video') {
+        return `<div class="grid-2">
+          <div><label class="lbl">Teacher Video URL (YouTube / Google Drive)</label><input type="url" value="${escapeAttr(cfg.videoUrl || '')}" placeholder="https://youtube.com/watch?v=..." onchange="${cPath}.videoUrl=this.value" /></div>
+          <div><label class="lbl">Confirmation Checkbox Label</label><input type="text" value="${escapeAttr(cfg.confirmLabel || 'I watched the video')}" onchange="${cPath}.confirmLabel=this.value" /></div>
+        </div>`;
+      }
+
+      if (t.type === 'recall_warmup') {
+        const items = cfg.items || (cfg.items = []);
+        return `
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong>Recall Items (independent options per question)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="${cPath}.items.push({word:'',vi:'',options:[]}); renderTaskEditorPane()">+ Item</button>
+          </div>
+          ${items.map((it, i) => `<div class="item-box grid-3">
+            <div><label class="lbl">Correct Word</label><input type="text" value="${escapeAttr(it.word)}" onchange="${cPath}.items[${i}].word=this.value" /></div>
+            <div><label class="lbl">Vietnamese Meaning</label><input type="text" value="${escapeAttr(it.vi || '')}" onchange="${cPath}.items[${i}].vi=this.value" /></div>
+            <div><label class="lbl">Options (comma-separated, include correct word)</label>
+              <div class="inline-flex">
+                <input type="text" value="${escapeAttr((it.options || []).join(', '))}" onchange="${cPath}.items[${i}].options=this.value.split(',').map(x=>x.trim()).filter(Boolean)" />
+                <button type="button" class="btn btn-danger btn-sm" onclick="${cPath}.items.splice(${i},1); renderTaskEditorPane()">✕</button>
+              </div>
+            </div>
+          </div>`).join('')}`;
+      }
+
+      if (t.type === 'matching') {
+        const words = cfg.words || (cfg.words = []);
+        const meanings = cfg.meanings || (cfg.meanings = []);
+        const key = cfg.answerKey || (cfg.answerKey = {});
+        return `
+          <div class="grid-2">
+            <div>
+              <strong>Words & Answer Key</strong>
+              ${words.map((w, i) => `<div class="item-box inline-flex">
+                <input type="text" value="${escapeAttr(w.word)}" onchange="${cPath}.words[${i}].word=this.value" />
+                <select style="width:75px;" onchange="${cPath}.answerKey['${w.id}']=this.value">
+                  ${meanings.map(m => `<option value="${m.letter}" ${key[w.id] === m.letter ? 'selected' : ''}>→ ${m.letter}</option>`).join('')}
+                </select>
+              </div>`).join('')}
+            </div>
+            <div>
+              <strong>Meanings</strong>
+              ${meanings.map((m, i) => `<div class="item-box inline-flex">
+                <strong>${escapeHtml(m.letter)}.</strong>
+                <input type="text" value="${escapeAttr(m.text)}" onchange="${cPath}.meanings[${i}].text=this.value" />
+              </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (t.type === 'reading_passage') {
+        const qs = cfg.reflectionQuestions || (cfg.reflectionQuestions = []);
+        return `
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong>Reflection Questions (${qs.length}) — Edit passage text in "Reading Text Editor" tab</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="${cPath}.reflectionQuestions.push({id:'ref_'+Date.now(),question:'',vi:'',sampleAnswer:'',sampleAnswerVi:'',required:true}); renderTaskEditorPane()">+ Question</button>
+          </div>
+          ${qs.map((q, i) => `<div class="item-box">
+            <div class="grid-2">
+              <div><label class="lbl">Question #${i + 1} (EN)</label><input type="text" value="${escapeAttr(q.question)}" onchange="${cPath}.reflectionQuestions[${i}].question=this.value" /></div>
+              <div><label class="lbl">Question (VI)</label><input type="text" value="${escapeAttr(q.vi || '')}" onchange="${cPath}.reflectionQuestions[${i}].vi=this.value" /></div>
+              <div><label class="lbl">Suggested Answer (EN)</label><input type="text" value="${escapeAttr(q.sampleAnswer || '')}" onchange="${cPath}.reflectionQuestions[${i}].sampleAnswer=this.value" /></div>
+              <div><label class="lbl">Suggested Answer (VI)</label>
+                <div class="inline-flex">
+                  <input type="text" value="${escapeAttr(q.sampleAnswerVi || '')}" onchange="${cPath}.reflectionQuestions[${i}].sampleAnswerVi=this.value" />
+                  <button type="button" class="btn btn-danger btn-sm" onclick="${cPath}.reflectionQuestions.splice(${i},1); renderTaskEditorPane()">✕</button>
+                </div>
+              </div>
+            </div>
+          </div>`).join('')}`;
+      }
+
+      if (t.type === 'fact_file') {
+        const rows = cfg.rows || (cfg.rows = []);
+        return `
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong>Fact File Rows (${rows.length})</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="${cPath}.rows.push({id:'r_'+Date.now(),question:'',maxWords:6,modelAnswer:'',keywords:[],accepted:[],minMatches:1,evidenceSentence:''}); renderTaskEditorPane()">+ Row</button>
+          </div>
+          ${rows.map((r, i) => `<div class="item-box">
+            <div class="grid-3">
+              <div><label class="lbl">Question</label><input type="text" value="${escapeAttr(r.question)}" onchange="${cPath}.rows[${i}].question=this.value" /></div>
+              <div><label class="lbl">Model Answer</label><input type="text" value="${escapeAttr(r.modelAnswer || '')}" onchange="${cPath}.rows[${i}].modelAnswer=this.value" /></div>
+              <div><label class="lbl">Max Words</label><input type="number" min="1" value="${r.maxWords || 6}" onchange="${cPath}.rows[${i}].maxWords=Number(this.value)" /></div>
+              <div><label class="lbl">Keywords (comma-separated)</label><input type="text" value="${escapeAttr((r.keywords || []).join(', '))}" onchange="${cPath}.rows[${i}].keywords=this.value.split(',').map(x=>x.trim()).filter(Boolean)" /></div>
+              <div style="grid-column:span 2;"><label class="lbl">Evidence Sentence (full sentence from reading)</label><input type="text" value="${escapeAttr(r.evidenceSentence || '')}" onchange="${cPath}.rows[${i}].evidenceSentence=this.value" /></div>
+            </div>
+          </div>`).join('')}`;
+      }
+
+      if (t.type === 'timeline') {
+        const items = cfg.items || (cfg.items = []);
+        return `
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong>Timeline Milestones (${items.length})</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="${cPath}.items.push({id:'t_'+Date.now(),time:'',question:'',maxWords:8,modelAnswer:'',keywords:[],accepted:[],evidenceSentence:''}); renderTaskEditorPane()">+ Milestone</button>
+          </div>
+          ${items.map((it, i) => `<div class="item-box grid-3">
+            <div><label class="lbl">Time Label</label><input type="text" value="${escapeAttr(it.time)}" onchange="${cPath}.items[${i}].time=this.value" /></div>
+            <div><label class="lbl">Question</label><input type="text" value="${escapeAttr(it.question)}" onchange="${cPath}.items[${i}].question=this.value" /></div>
+            <div><label class="lbl">Model Answer</label><input type="text" value="${escapeAttr(it.modelAnswer || '')}" onchange="${cPath}.items[${i}].modelAnswer=this.value" /></div>
+            <div><label class="lbl">Keywords (comma-sep)</label><input type="text" value="${escapeAttr((it.keywords || []).join(', '))}" onchange="${cPath}.items[${i}].keywords=this.value.split(',').map(x=>x.trim()).filter(Boolean)" /></div>
+            <div style="grid-column:span 2;"><label class="lbl">Evidence Sentence</label><input type="text" value="${escapeAttr(it.evidenceSentence || '')}" onchange="${cPath}.items[${i}].evidenceSentence=this.value" /></div>
+          </div>`).join('')}`;
+      }
+
+      if (t.type === 'mind_map') {
+        const boxes = cfg.boxes || (cfg.boxes = []);
+        return `
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label class="lbl">Ideas per box</label><input type="number" min="1" value="${cfg.ideasPerBox || 3}" onchange="${cPath}.ideasPerBox=Number(this.value)" /></div>
+            <div><label class="lbl">Max words per idea</label><input type="number" min="1" value="${cfg.maxWordsPerIdea || 5}" onchange="${cPath}.maxWordsPerIdea=Number(this.value)" /></div>
+          </div>
+          ${boxes.map((b, i) => `<div class="item-box grid-2">
+            <div><label class="lbl">Box Title</label><input type="text" value="${escapeAttr(b.title)}" onchange="${cPath}.boxes[${i}].title=this.value" />
+              <label class="lbl" style="margin-top:5px;">Example</label><input type="text" value="${escapeAttr(b.example || '')}" onchange="${cPath}.boxes[${i}].example=this.value" /></div>
+            <div><label class="lbl">Model Answers (one per line; use " / " for alternatives)</label>
+              <textarea rows="3" onchange="${cPath}.boxes[${i}].modelAnswers=this.value.split('\\n').map(x=>x.trim()).filter(Boolean)">${escapeHtml((b.modelAnswers || []).join('\n'))}</textarea></div>
+          </div>`).join('')}`;
+      }
+
+      if (t.type === 'click_words') {
+        const verbs = cfg.targetVerbs || (cfg.targetVerbs = []);
+        return `
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label class="lbl">Reading Section ID (e.g. secD)</label><input type="text" value="${escapeAttr(cfg.sectionId || '')}" onchange="${cPath}.sectionId=this.value" /></div>
+            <div><label class="lbl">Example Verb (pre-highlighted)</label><input type="text" value="${escapeAttr(cfg.exampleWord || '')}" onchange="${cPath}.exampleWord=this.value" /></div>
+          </div>
+          <label class="lbl">Passage Text</label>
+          <textarea rows="5" onchange="${cPath}.passage=this.value">${escapeHtml(cfg.passage || '')}</textarea>
+          <div style="display:flex; justify-content:space-between; margin:8px 0 4px;">
+            <strong>Target Past Simple Verbs (${verbs.length})</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="${cPath}.targetVerbs.push({past:'',base:''}); renderTaskEditorPane()">+ Verb</button>
+          </div>
+          <div class="grid-3">
+            ${verbs.map((v, i) => `<div class="inline-flex">
+              <input type="text" value="${escapeAttr(v.past)}" placeholder="past" onchange="${cPath}.targetVerbs[${i}].past=this.value" />
+              <input type="text" value="${escapeAttr(v.base)}" placeholder="base" onchange="${cPath}.targetVerbs[${i}].base=this.value" />
+              <button type="button" class="btn btn-danger btn-sm" onclick="${cPath}.targetVerbs.splice(${i},1); renderTaskEditorPane()">✕</button>
+            </div>`).join('')}
+          </div>`;
+      }
+
+      if (t.type === 'classify_verbs') {
+        const verbs = cfg.verbs || (cfg.verbs = []);
+        return `
+          <label class="lbl">Remember Box Bullet Points (one per line)</label>
+          <textarea rows="3" onchange="${cPath}.rememberBox=this.value.split('\\n').map(x=>x.trim()).filter(Boolean)">${escapeHtml((cfg.rememberBox || []).join('\n'))}</textarea>
+          <div style="display:flex; justify-content:space-between; margin:8px 0 4px;">
+            <strong>Verbs to Classify (${verbs.length})</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="${cPath}.verbs.push({past:'',base:'',group:'regular'}); renderTaskEditorPane()">+ Verb</button>
+          </div>
+          ${verbs.map((v, i) => `<div class="item-box inline-flex">
+            <input type="text" value="${escapeAttr(v.past)}" placeholder="past" onchange="${cPath}.verbs[${i}].past=this.value" />
+            <input type="text" value="${escapeAttr(v.base)}" placeholder="base" onchange="${cPath}.verbs[${i}].base=this.value" />
+            <select style="width:120px;" onchange="${cPath}.verbs[${i}].group=this.value">
+              <option value="regular" ${v.group === 'regular' ? 'selected' : ''}>Regular</option>
+              <option value="irregular" ${v.group === 'irregular' ? 'selected' : ''}>Irregular</option>
+            </select>
+            <button type="button" class="btn btn-danger btn-sm" onclick="${cPath}.verbs.splice(${i},1); renderTaskEditorPane()">✕</button>
+          </div>`).join('')}`;
+      }
+
+      if (t.type === 'mcq') {
+        const qs = cfg.questions || (cfg.questions = []);
+        return `
+          <div class="inline-flex" style="margin-bottom:8px;">
+            <label style="font-size:13px;"><input type="checkbox" ${cfg.autosave ? 'checked' : ''} onchange="${cPath}.autosave=this.checked" /> Autosave on each click</label>
+            <label style="font-size:13px;"><input type="checkbox" ${cfg.hideSubmitAndScore ? 'checked' : ''} onchange="${cPath}.hideSubmitAndScore=this.checked" /> Hide Submit/Score/Answer key box</label>
+            <button type="button" class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="${cPath}.questions.push({id:'q'+(${qs.length}+1),question:'',options:[{letter:'A',text:''},{letter:'B',text:''},{letter:'C',text:''},{letter:'D',text:''}],answer:'A',explanation:''}); renderTaskEditorPane()">+ Question</button>
+          </div>
+          ${qs.map((q, i) => `<div class="item-box">
+            <div class="inline-flex" style="margin-bottom:6px;">
+              <strong>Q${i + 1}</strong>
+              <input type="text" value="${escapeAttr(q.question)}" onchange="${cPath}.questions[${i}].question=this.value" />
+              <select style="width:85px;" onchange="${cPath}.questions[${i}].answer=this.value">
+                ${['A','B','C','D'].map(L => `<option value="${L}" ${q.answer === L ? 'selected' : ''}>Key: ${L}</option>`).join('')}
+              </select>
+              <button type="button" class="btn btn-danger btn-sm" onclick="${cPath}.questions.splice(${i},1); renderTaskEditorPane()">✕</button>
+            </div>
+            <div class="grid-2">
+              ${(q.options || []).map((o, oi) => `<div class="inline-flex"><strong>${o.letter}.</strong><input type="text" value="${escapeAttr(o.text)}" onchange="${cPath}.questions[${i}].options[${oi}].text=this.value" /></div>`).join('')}
+            </div>
+            <input type="text" style="margin-top:6px;" value="${escapeAttr(q.explanation || '')}" placeholder="Explanation shown after answering" onchange="${cPath}.questions[${i}].explanation=this.value" />
+          </div>`).join('')}`;
+      }
+
+      if (t.type === 'gap_fill') {
+        const sents = cfg.sentences || (cfg.sentences = []);
+        return `
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label class="lbl">Word Box (comma-separated)</label><input type="text" value="${escapeAttr((cfg.wordBox || []).join(', '))}" onchange="${cPath}.wordBox=this.value.split(',').map(x=>x.trim()).filter(Boolean)" /></div>
+            <div><label class="lbl">Extra Word (distractor)</label><input type="text" value="${escapeAttr(cfg.extraWord || '')}" onchange="${cPath}.extraWord=this.value.trim()" /></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>Verb Base → Past</th><th>Word Answer(s)</th><th>Sentence Context</th></tr></thead><tbody>
+            ${sents.map((s, i) => `<tr>
+              <td>${s.num}</td>
+              <td><div class="inline-flex"><input type="text" value="${escapeAttr(s.verbBase)}" style="width:75px;" onchange="${cPath}.sentences[${i}].verbBase=this.value" />→<input type="text" value="${escapeAttr(s.verbPast)}" style="width:85px;" onchange="${cPath}.sentences[${i}].verbPast=this.value" /></div></td>
+              <td><input type="text" value="${escapeAttr((s.wordAnswers || []).join(', '))}" onchange="${cPath}.sentences[${i}].wordAnswers=this.value.split(',').map(x=>x.trim()).filter(Boolean)" /></td>
+              <td style="font-size:12px;">${escapeHtml(s.beforeVerb)} ___ ${escapeHtml(s.between)} ___ ${escapeHtml(s.after)}</td>
+            </tr>`).join('')}
+          </tbody></table></div>`;
+      }
+
+      if (t.type === 'text_audio') {
+        return `
+          <div class="grid-2">
+            <div><label class="lbl">Questions (one per line)</label><textarea rows="3" onchange="${cPath}.questions=this.value.split('\\n').map(x=>x.trim()).filter(Boolean)">${escapeHtml((cfg.questions || []).join('\n'))}</textarea></div>
+            <div><label class="lbl">Target Required Words (comma-sep)</label><textarea rows="3" onchange="${cPath}.requiredWords=this.value.split(',').map(x=>x.trim()).filter(Boolean)">${escapeHtml((cfg.requiredWords || []).join(', '))}</textarea></div>
+            <div><label class="lbl">Min Required Words</label><input type="number" min="0" value="${cfg.minRequiredWords ?? 3}" onchange="${cPath}.minRequiredWords=Number(this.value)" /></div>
+            <div style="padding-top:22px;"><label><input type="checkbox" ${cfg.allowAudio !== false ? 'checked' : ''} onchange="${cPath}.allowAudio=this.checked" /> Allow voice recording</label></div>
+          </div>`;
+      }
+
+      if (t.type === 'pair_work') {
+        const prompts = cfg.prompts || (cfg.prompts = []);
+        return `
+          <div style="margin-bottom:8px;"><label class="lbl">Max Words per Answer</label><input type="number" style="width:120px;" value="${cfg.maxWords || 10}" onchange="${cPath}.maxWords=Number(this.value)" /></div>
+          ${prompts.map((p, i) => `<div class="item-box grid-3">
+            <div><label class="lbl">Prompt Cue #${i + 1}</label><input type="text" value="${escapeAttr(p.cue)}" onchange="${cPath}.prompts[${i}].cue=this.value" /></div>
+            <div><label class="lbl">Full Question</label><input type="text" value="${escapeAttr(p.q)}" onchange="${cPath}.prompts[${i}].q=this.value" /></div>
+            <div><label class="lbl">Example Answer</label><input type="text" value="${escapeAttr(p.example || '')}" onchange="${cPath}.prompts[${i}].example=this.value" /></div>
+          </div>`).join('')}`;
+      }
+
+      if (t.type === 'project') {
+        return `
+          <div class="grid-3">
+            <div><label class="lbl">Deadline (DD/MM/YYYY — stored as ISO)</label>
+              <input type="text" value="${escapeAttr(isoToDDMMYYYY(cfg.deadline || ''))}" placeholder="20/12/2026" onchange="const iso=ddmmyyyyToIso(this.value); if(iso){${cPath}.deadline=iso;}else{alert('Use DD/MM/YYYY format');}" />
+            </div>
+            <div><label class="lbl">Peer Feedback Bonus (pts)</label><input type="number" step="0.5" min="0" value="${cfg.peerBonusPoints ?? 1}" onchange="${cPath}.peerBonusPoints=Number(this.value)" /></div>
+            <div style="padding-top:22px;"><label><input type="checkbox" ${cfg.tablesReadOnly !== false ? 'checked' : ''} onchange="${cPath}.tablesReadOnly=this.checked" /> Read-only template tables</label></div>
+          </div>
+          <div style="margin-top:8px;"><label class="lbl">Product Requirements</label><input type="text" value="${escapeAttr(cfg.requirements || '')}" onchange="${cPath}.requirements=this.value" /></div>
+          <div style="margin-top:8px;"><label class="lbl">Meet-up Peer Feedback Instruction</label><textarea rows="2" onchange="${cPath}.peerFeedbackInstruction=this.value">${escapeHtml(cfg.peerFeedbackInstruction || '')}</textarea></div>
+          <div class="grid-2" style="margin-top:8px;">
+            <div><label class="lbl">Steps (one per line)</label><textarea rows="4" onchange="${cPath}.steps=this.value.split('\\n').map(x=>x.trim()).filter(Boolean)">${escapeHtml((cfg.steps || []).join('\n'))}</textarea></div>
+            <div><label class="lbl">Checklist (one per line)</label><textarea rows="4" onchange="${cPath}.checklist=this.value.split('\\n').map(x=>x.trim()).filter(Boolean)">${escapeHtml((cfg.checklist || []).join('\n'))}</textarea></div>
+          </div>`;
+      }
+
+      return `<p style="font-size:13px; color:var(--muted);">Use the Advanced JSON section below for custom config of this task type.</p>`;
+    }
+
+    function isoToDDMMYYYY(iso) {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || '');
+    }
+    function ddmmyyyyToIso(str) {
+      const m = String(str || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!m) return null;
+      return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+    }
+
+    async function uploadToField(e, objPathExpr, fieldName) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const res = await apiPost({ action: 'uploadMedia', fileName: file.name, mimeType: file.type, base64Data: reader.result });
+        if (res.ok) {
+          // Safely resolve dotted/indexed path inside DRAFT
+          const parts = objPathExpr.replace(/^DRAFT\./, '').replace(/\[(\d+)\]/g, '.$1').split('.');
+          let cur = DRAFT;
+          for (const p of parts) cur = cur[p];
+          cur[fieldName] = res.directUrl;
+          renderContentEditor();
+          if (document.getElementById('cetab_glossary').style.display !== 'none') renderGlossaryEditor();
+          if (document.getElementById('cetab_reading').style.display !== 'none') renderReadingEditor();
+          alert('Uploaded to Google Drive ✓');
+        } else alert('Upload failed: ' + res.error);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function duplicateTask() {
+      const st = DRAFT.stages[SELECTED_STAGE_IDX];
+      const copy = JSON.parse(JSON.stringify(st.tasks[SELECTED_TASK_IDX]));
+      copy.id += '_copy'; copy.title += ' (Copy)';
+      st.tasks.splice(SELECTED_TASK_IDX + 1, 0, copy);
+      SELECTED_TASK_IDX++; renderContentEditor();
+    }
+
+    function updateTaskConfigJson(ta) {
+      try {
+        DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config = JSON.parse(ta.value);
+        ta.style.borderColor = 'var(--green)';
+        renderTaskEditorPane();
+      } catch (e) { ta.style.borderColor = 'var(--danger)'; alert('Invalid JSON: ' + e.message); }
+    }
+
+    /* --- VISUAL HOTSPOT EDITOR --- */
+    function renderHotspotVisualEditor(task) {
+      const cfg = task.config || (task.config = { pictureId: 'pic1', interactionMode: 'drag_drop', hintAfterWrongStreak: 2, penaltyMode: 'hint', items: [] });
+      const pic = (DRAFT.pictures || {})[cfg.pictureId] || { file: 'Images/pic1.jpg.jpg' };
+      const items = cfg.items || [];
+      if (HS_DRAW_STATE.itemIdx >= items.length) HS_DRAW_STATE.itemIdx = 0;
+
+      const svgShapes = items.map((it, idx) => {
+        const col = idx === HS_DRAW_STATE.itemIdx ? '#22c55e' : '#3b82f6';
+        return (it.shapes || []).map(sh => {
+          if (sh.type === 'poly' && Array.isArray(sh.points)) {
+            return `<polygon points="${sh.points.map(p => p.join(',')).join(' ')}" fill="${col}33" stroke="${col}" stroke-width="0.4" />`;
+          }
+          return `<rect x="${sh.x}" y="${sh.y}" width="${sh.w}" height="${sh.h}" fill="${col}33" stroke="${col}" stroke-width="0.4" />`;
+        }).join('');
+      }).join('');
+
+      return `
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div><label class="lbl">Interaction Mode</label>
+            <select onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}].config.interactionMode=this.value">
+              <option value="drag_drop" ${(cfg.interactionMode || 'drag_drop') === 'drag_drop' ? 'selected' : ''}>Drag & Drop (+ Tap fallback)</option>
+              <option value="click" ${cfg.interactionMode === 'click' ? 'selected' : ''}>Click directly</option>
+            </select>
+          </div>
+          <div><label class="lbl">Show Hint After Wrong Tries</label><input type="number" min="1" value="${cfg.hintAfterWrongStreak ?? 2}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}].config.hintAfterWrongStreak=Number(this.value)" /></div>
+          <div><label class="lbl">Draw Tool</label>
+            <select onchange="HS_DRAW_STATE.mode=this.value; HS_DRAW_STATE.polyPts=[];">
+              <option value="rect" ${HS_DRAW_STATE.mode === 'rect' ? 'selected' : ''}>Rectangle (click 2 corners)</option>
+              <option value="poly" ${HS_DRAW_STATE.mode === 'poly' ? 'selected' : ''}>Polygon (click points, dblclick finish)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          ${items.map((it, i) => `
+            <button type="button" class="btn btn-sm ${i === HS_DRAW_STATE.itemIdx ? 'btn-primary' : 'btn-outline'}" onclick="HS_DRAW_STATE.itemIdx=${i}; renderTaskEditorPane()">
+              ${escapeHtml(it.word)} (${(it.shapes || []).length})
+            </button>`).join('')}
+          <button type="button" class="btn btn-blue btn-sm" onclick="addHotspotItem()">+ Item</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearSelectedHotspotShapes()">Clear Item Shapes</button>
+        </div>
+        <div class="hs-canvas-wrap" onclick="hsCanvasClick(event)" ondblclick="hsFinishPoly()">
+          <img src="${escapeAttr(pic.file)}" alt="Hotspot editor" />
+          <svg class="hs-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${svgShapes}</svg>
+        </div>`;
+    }
+    function addHotspotItem() {
+      const w = prompt('Enter English word:'); if (!w) return;
+      const cfg = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config;
+      cfg.items.push({ word: w.trim(), vi: '', audioUrl: '', shapes: [] });
+      HS_DRAW_STATE.itemIdx = cfg.items.length - 1; renderTaskEditorPane();
+    }
+    function clearSelectedHotspotShapes() {
+      const it = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config.items[HS_DRAW_STATE.itemIdx];
+      if (it) { it.shapes = []; renderTaskEditorPane(); }
+    }
+    function hsCanvasClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10;
+      const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10;
+      const it = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config.items[HS_DRAW_STATE.itemIdx];
+      if (!it) return;
+      if (HS_DRAW_STATE.mode === 'poly') { HS_DRAW_STATE.polyPts.push([x, y]); }
+      else {
+        if (!HS_DRAW_STATE.start) HS_DRAW_STATE.start = { x, y };
+        else {
+          it.shapes.push({ type: 'rect', x: Math.min(HS_DRAW_STATE.start.x, x), y: Math.min(HS_DRAW_STATE.start.y, y), w: Math.max(2, Math.abs(x - HS_DRAW_STATE.start.x)), h: Math.max(2, Math.abs(y - HS_DRAW_STATE.start.y)) });
+          HS_DRAW_STATE.start = null; renderTaskEditorPane();
+        }
+      }
+    }
+    function hsFinishPoly() {
+      if (HS_DRAW_STATE.mode !== 'poly' || HS_DRAW_STATE.polyPts.length < 3) return;
+      const it = DRAFT.stages[SELECTED_STAGE_IDX].tasks[SELECTED_TASK_IDX].config.items[HS_DRAW_STATE.itemIdx];
+      if (it) it.shapes.push({ type: 'poly', points: HS_DRAW_STATE.polyPts.slice() });
+      HS_DRAW_STATE.polyPts = []; renderTaskEditorPane();
+    }
+
+    /* --- GLOSSARY & READING EDITORS (WITH INLINE MP3 UPLOADS & HIGHLIGHT CONTROL) --- */
+    function renderGlossaryEditor() {
+      const list = DRAFT.glossary || [];
+      document.getElementById('cetab_glossary').innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <h3 style="margin:0;">Glossary (${list.length} words)</h3>
+          <button type="button" class="btn btn-primary btn-sm" onclick="DRAFT.glossary.push({id:'g'+Date.now(),word:'',base:'',meaning:'',vi:'',audioUrl:'',isKey:false,highlight:'first'}); renderGlossaryEditor()">+ Add Word</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Word</th><th>English Meaning</th><th>Vietnamese</th><th>Audio MP3</th><th>Key?</th><th>Highlight</th><th></th></tr></thead>
+          <tbody>
+            ${list.map((g, i) => `<tr>
+              <td><input type="text" value="${escapeAttr(g.word)}" onchange="DRAFT.glossary[${i}].word=this.value; DRAFT.glossary[${i}].base=this.value.replace(/\\s*\\(.*?\\)/g,'').trim()" /></td>
+              <td><input type="text" value="${escapeAttr(g.meaning)}" onchange="DRAFT.glossary[${i}].meaning=this.value" /></td>
+              <td><input type="text" value="${escapeAttr(g.vi)}" onchange="DRAFT.glossary[${i}].vi=this.value" /></td>
+              <td><div class="inline-flex">
+                <input type="url" value="${escapeAttr(g.audioUrl || '')}" placeholder="MP3 URL" onchange="DRAFT.glossary[${i}].audioUrl=this.value" />
+                <label class="btn btn-outline btn-sm" style="margin:0;">☁️<input type="file" accept="audio/*" style="display:none;" onchange="uploadToField(event,'DRAFT.glossary[${i}]','audioUrl')" /></label>
+              </div></td>
+              <td><input type="checkbox" ${g.isKey ? 'checked' : ''} onchange="DRAFT.glossary[${i}].isKey=this.checked" /></td>
+              <td><select onchange="DRAFT.glossary[${i}].highlight=(this.value==='false'?false:(this.value==='true'?true:'first'))">
+                <option value="first" ${(g.highlight || 'first') === 'first' ? 'selected' : ''}>First only</option>
+                <option value="true" ${g.highlight === true ? 'selected' : ''}>Always</option>
+                <option value="false" ${g.highlight === false ? 'selected' : ''}>Off</option>
+              </select></td>
+              <td><button type="button" class="btn btn-danger btn-sm" onclick="DRAFT.glossary.splice(${i},1); renderGlossaryEditor()">✕</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table></div>`;
+    }
+
+    function renderReadingEditor() {
+      const r = DRAFT.reading || (DRAFT.reading = { intro: '', introAudioUrl: '', sections: [] });
+      const picIds = Object.keys(DRAFT.pictures || {});
+      document.getElementById('cetab_reading').innerHTML = `
+        <h3 style="margin-top:0;">Reading Passage Editor</h3>
+        <label class="lbl">Intro Paragraph</label>
+        <textarea rows="3" onchange="DRAFT.reading.intro=this.value">${escapeHtml(r.intro || '')}</textarea>
+        <label class="lbl" style="margin-top:8px;">Full Text Audio MP3 URL (optional — falls back to chunked TTS)</label>
+        <div class="inline-flex">
+          <input type="url" value="${escapeAttr(r.introAudioUrl || '')}" onchange="DRAFT.reading.introAudioUrl=this.value" />
+          <label class="btn btn-outline btn-sm" style="margin:0; white-space:nowrap;">☁️ Upload MP3<input type="file" accept="audio/*" style="display:none;" onchange="uploadToField(event,'DRAFT.reading','introAudioUrl')" /></label>
+        </div>
+        <hr style="margin:14px 0;" />
+        ${(r.sections || []).map((s, i) => `
+          <div class="card" style="background:#f8fafc;">
+            <div class="grid-2">
+              <div><label class="lbl">Section Heading</label><input type="text" value="${escapeAttr(s.heading)}" onchange="DRAFT.reading.sections[${i}].heading=this.value" /></div>
+              <div><label class="lbl">Section Audio MP3 URL</label>
+                <div class="inline-flex">
+                  <input type="url" value="${escapeAttr(s.audioUrl || '')}" onchange="DRAFT.reading.sections[${i}].audioUrl=this.value" />
+                  <label class="btn btn-outline btn-sm" style="margin:0;">☁️<input type="file" accept="audio/*" style="display:none;" onchange="uploadToField(event,'DRAFT.reading.sections[${i}]','audioUrl')" /></label>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:6px;">
+              <label class="lbl">Pictures displayed in this section (shown in Stage 2 & Stage 3 split-screen):</label>
+              <div class="inline-flex" style="flex-wrap:wrap;">
+                ${picIds.map(pid => `<label style="font-size:12.5px;"><input type="checkbox" ${(s.pictures || []).includes(pid) ? 'checked' : ''} onchange="toggleSectionPic(${i},'${pid}',this.checked)" /> ${escapeHtml(pid)}</label>`).join('')}
+              </div>
+            </div>
+            <label class="lbl" style="margin-top:6px;">Paragraphs (blank line between paragraphs)</label>
+            <textarea rows="4" onchange="DRAFT.reading.sections[${i}].paragraphs=this.value.split(/\\n\\s*\\n/).filter(Boolean)">${escapeHtml((s.paragraphs || []).join('\n\n'))}</textarea>
+          </div>`).join('')}`;
+    }
+
+    function toggleSectionPic(secIdx, pid, checked) {
+      const sec = DRAFT.reading.sections[secIdx];
+      if (!Array.isArray(sec.pictures)) sec.pictures = [];
+      if (checked && !sec.pictures.includes(pid)) sec.pictures.push(pid);
+      if (!checked) sec.pictures = sec.pictures.filter(p => p !== pid);
+    }
+
+    function renderVersionsEditor(targetId) {
+      const vers = DATA.contentVersions || [];
+      document.getElementById(targetId).innerHTML = vers.length ? `
+        <table><thead><tr><th>Version</th><th>Status</th><th>Date</th><th>Notes</th><th>Action</th></tr></thead><tbody>
+          ${vers.map(v => `<tr>
+            <td><strong>v${v.version}</strong></td>
+            <td><span class="pill ${v.status === 'published' ? 'ok' : 'info'}">${escapeHtml(v.status)}</span></td>
+            <td>${formatDate(v.publishedAt)}</td>
+            <td>${escapeHtml(v.notes || '')}</td>
+            <td><button type="button" class="btn btn-outline btn-sm" onclick="rollbackVersion(${v.version})">↩ Restore</button></td>
+          </tr>`).join('')}
+        </tbody></table>` : '<p style="color:var(--muted);">No saved versions in Google Sheets yet. Click "Validate, Diff & Publish" to create v1.</p>';
+    }
+
+    /* --- COMPREHENSIVE VALIDATION + DIFF BEFORE PUBLISH --- */
+    function validateDraft() {
+      const errs = [];
+      const readingPics = new Set();
+      ((DRAFT.reading && DRAFT.reading.sections) || []).forEach(sec => (sec.pictures || []).forEach(p => readingPics.add(p)));
+
+      (DRAFT.stages || []).forEach(st => {
+        (st.tasks || []).forEach(t => {
+          if (t.archived) return;
+          if (!t.title) errs.push(`Task ${t.id} has no title.`);
+          if (t.type !== 'info' && !t.instructionEn) errs.push(`Task ${t.id} is missing English instructions.`);
+          if (t.instructionVideoUrl && !/^https?:\/\//i.test(t.instructionVideoUrl)) errs.push(`Task ${t.id} has an invalid instructionVideoUrl.`);
+          const cfg = t.config || {};
+          if (t.type === 'video' && cfg.videoUrl && !/^https?:\/\//i.test(cfg.videoUrl)) errs.push(`Task ${t.id} has an invalid videoUrl.`);
+          if (t.type === 'hotspot') {
+            (cfg.items || []).forEach(it => { if (!it.shapes || !it.shapes.length) errs.push(`Hotspot "${it.word}" in ${t.id} has no shape drawn.`); });
+          }
+          if (t.type === 'recall_warmup') {
+            const correctSet = new Set((cfg.items || []).map(x => x.word));
+            (cfg.items || []).forEach(it => {
+              const overlap = (it.options || []).filter(o => o !== it.word && correctSet.has(o));
+              if (overlap.length) errs.push(`Recall item "${it.word}" in ${t.id} reuses another item's correct answer (${overlap.join(', ')}).`);
+            });
+          }
+          if (t.type === 'mcq' && !(cfg.questions || []).length) errs.push(`MCQ task ${t.id} has no questions.`);
+          if (t.type === 'gap_fill' && cfg.extraWord && !(cfg.wordBox || []).includes(cfg.extraWord)) {
+            errs.push(`Gap-fill ${t.id}: extraWord "${cfg.extraWord}" is not in wordBox.`);
+          }
+          if (t.type === 'reading_passage') {
+            (cfg.reflectionQuestions || []).forEach(q => { if (!q.sampleAnswer) errs.push(`Reflection "${q.id}" in ${t.id} is missing sampleAnswer.`); });
+          }
+          if (['text_audio','short_answer'].includes(t.type) && !t.sampleAnswer) {
+            errs.push(`Open task ${t.id} is missing sampleAnswer.`);
+          }
+          if (cfg.splitReading) {
+            const blob = JSON.stringify(t);
+            const matches = blob.match(/Picture\s+(\d+)/g) || [];
+            matches.forEach(m => {
+              const pid = 'pic' + m.replace(/\D+/g, '');
+              if (!readingPics.has(pid)) errs.push(`Task ${t.id} references "${m}" (${pid}) which is not attached to any reading section!`);
+            });
+          }
+        });
+      });
+      return errs;
+    }
+
+    function computeDraftDiff() {
+      const pub = DATA.publishedContent;
+      if (!pub) return ['<div class="diff-line diff-add">+ First publish (no previous published version on server).</div>'];
+      const diffs = [];
+      const pubMap = {};
+      (pub.stages || []).forEach(s => (s.tasks || []).forEach(t => { pubMap[t.id] = t; }));
+      const draftIds = new Set();
+
+      (DRAFT.stages || []).forEach(s => (s.tasks || []).forEach(t => {
+        draftIds.add(t.id);
+        const old = pubMap[t.id];
+        if (!old) diffs.push(`<div class="diff-line diff-add">+ Added task: ${escapeHtml(t.id)} (${escapeHtml(t.title)})</div>`);
+        else if (JSON.stringify(old) !== JSON.stringify(t)) {
+          diffs.push(`<div class="diff-line diff-chg">~ Modified task: ${escapeHtml(t.id)} (${escapeHtml(t.title)})${t.archived && !old.archived ? ' [ARCHIVED]' : ''}</div>`);
+        }
+      }));
+      Object.keys(pubMap).forEach(id => {
+        if (!draftIds.has(id)) diffs.push(`<div class="diff-line diff-del">- Removed task: ${escapeHtml(id)}</div>`);
+      });
+      if (JSON.stringify(pub.glossary) !== JSON.stringify(DRAFT.glossary)) diffs.push('<div class="diff-line diff-chg">~ Modified Glossary entries</div>');
+      if (JSON.stringify(pub.reading) !== JSON.stringify(DRAFT.reading)) diffs.push('<div class="diff-line diff-chg">~ Modified Reading passage</div>');
+      return diffs.length ? diffs : ['<div class="diff-line">No differences detected from the currently published version.</div>'];
+    }
+
+    function openPublishDiffModal() {
+      const errs = validateDraft();
+      const diffs = computeDraftDiff();
+      document.getElementById('publishModalBody').innerHTML = `
+        <h4>1. Validation Checks</h4>
+        ${errs.length
+          ? `<div style="background:var(--danger-soft); border:1px solid var(--danger); padding:10px; border-radius:8px; margin-bottom:12px;">
+              <strong>⚠️ ${errs.length} warning(s) found:</strong>
+              <ul style="margin:6px 0 0 18px; font-size:13px;">${errs.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
+            </div>`
+          : '<div style="background:var(--green-soft); color:var(--green); padding:10px; border-radius:8px; margin-bottom:12px;"><strong>✅ All validation checks passed!</strong></div>'}
+        <h4>2. Changes vs. Live Published Version</h4>
+        <div style="max-height:220px; overflow-y:auto; margin-bottom:12px;">${diffs.join('')}</div>
+        <label class="lbl">Release Notes</label>
+        <input type="text" id="pubNotesInput" value="Updated unit content" style="margin-bottom:12px;" />
+        <div class="inline-flex">
+          <button type="button" class="btn btn-primary" onclick="confirmPublishNow()">🚀 Confirm & Publish Live</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal('publishModal')">Cancel</button>
+        </div>`;
+      document.getElementById('publishModal').classList.add('open');
+    }
+
+    async function confirmPublishNow() {
+      const notes = document.getElementById('pubNotesInput').value.trim() || 'Published';
+      closeModal('publishModal');
+      const msg = document.getElementById('ceStatusMsg');
+      msg.textContent = 'Publishing...';
+      const res = await apiPost({ action: 'publishContent', content: DRAFT, notes });
+      msg.innerHTML = res.ok ? `<span style="color:var(--green);">🚀 Published v${res.version}! Students will load this version immediately.</span>` : `<span style="color:var(--danger);">❌ ${escapeHtml(res.error)}</span>`;
+      if (res.ok) loadDashboard();
+    }
+
+    async function saveContentDraft() {
+      const msg = document.getElementById('ceStatusMsg');
+      msg.textContent = 'Saving draft...';
+      const res = await apiPost({ action: 'saveContentDraft', content: DRAFT, notes: 'Draft saved from Admin' });
+      msg.innerHTML = res.ok ? `<span style="color:var(--green);">✅ Draft saved (v${res.version}).</span>` : `<span style="color:var(--danger);">❌ ${escapeHtml(res.error)}</span>`;
+      if (res.ok) loadDashboard();
+    }
+
+    async function rollbackVersion(ver) {
+      if (!confirm('Restore version v' + ver + ' as the live published version?')) return;
+      const res = await apiPost({ action: 'rollbackContent', version: ver });
+      if (res.ok) { DRAFT = null; await loadDashboard(); alert('Restored v' + ver + '!'); }
+      else alert('Error: ' + res.error);
+    }
+
+    function previewAsStudent() {
+      localStorage.setItem('fcw_preview_content', JSON.stringify(DRAFT));
+      window.open('./index.html?preview=1', '_blank');
+    }
+    function exportContentJson() { downloadFile(JSON.stringify(DRAFT, null, 2), 'content.json', 'application/json'); }
+    function importContentJson(e) {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { DRAFT = JSON.parse(r.result); renderContentEditor(); alert('Imported! Click "Validate, Diff & Publish" to push live.'); } catch (ex) { alert('Invalid JSON'); } };
+      r.readAsText(f);
+    }
+
+    /* =========================================================================
+     * 3. STUDENTS, DETAIL MODAL, UNLOCKS & EDIT
+     * ========================================================================= */
+    function renderStudents() {
+      const q = (document.getElementById('studentSearch').value || '').toLowerCase().trim();
+      const list = getFiltered(DATA.students).filter(s => !q || String(s.studentName).toLowerCase().includes(q) || String(s.studentId || '').toLowerCase().includes(q));
+      document.getElementById('studentsBody').innerHTML = list.map(s => `
+        <tr class="${isInactive3d(s.lastActive) && Number(s.progressPct) < 100 ? 'alert-row' : ''}">
+          <td><strong>${escapeHtml(s.studentName)}</strong>${s.studentId ? `<br/><small>#${escapeHtml(s.studentId)}</small>` : ''}</td>
+          <td>${escapeHtml(s.class)}</td>
+          <td><strong>${s.progressPct || 0}%</strong> (${s.stagesCompleted || 0}/7)</td>
+          <td>${formatScore(s.totalScore || 0)} / ${formatScore(s.maxScore || 0)}</td>
+          <td>${Number(s.stage6PeerBonus || 0) > 0 ? `<span class="pill ok">+${formatScore(s.stage6PeerBonus)} pt</span>` : '—'}</td>
+          <td>${s.attemptCount || 0}</td>
+          <td>${Math.round((Number(s.totalTimeSec || 0) / 60) * 10) / 10} min</td>
+          <td>${s.glossaryOpens || 0} / ${s.glossaryLookups || 0}</td>
+          <td>${formatDate(s.lastActive)}</td>
+          <td>
+            <div class="inline-flex">
+              <button type="button" class="btn btn-blue btn-sm" onclick="openStudentModal('${escapeAttr(s.studentKey)}')">Inspect</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openReminderModal('${escapeAttr(s.studentKey)}')">📩</button>
+            </div>
+          </td>
+        </tr>`).join('') || '<tr><td colspan="10">No students found.</td></tr>';
+    }
+
+    async function bulkUnlockClass(action) {
+      const cls = document.getElementById('globalClassFilter').value;
+      if (!cls) return alert('Select a specific class in the top bar first.');
+      const [itemType, itemId] = document.getElementById('bulkItemSelect').value.split('|');
+      if (!confirm(`${action.toUpperCase()} ${itemType} "${itemId}" for ALL students in ${cls}?`)) return;
+      const res = await apiPost({ action: 'unlockOrReset', scope: 'class', target: cls, itemType, itemId, unlockAction: action });
+      alert(res.ok ? 'Done ✓' : ('Error: ' + res.error));
+    }
+
+    function openStudentModal(sKey) {
+      const st = (DATA.students || []).find(s => s.studentKey === sKey);
+      if (!st) return;
+      document.getElementById('mStudentName').textContent = `${st.studentName} (${st.class})`;
+      document.getElementById('mStudentMeta').textContent = `ID: ${st.studentId || '—'} • Email: ${st.email || '—'} • Glossary: ${st.glossaryOpens || 0} opens / ${st.glossaryLookups || 0} words • Stage 6 Bonus: +${formatScore(st.stage6PeerBonus || 0)} pt`;
+
+      const subs = (DATA.submissions || []).filter(s => s.studentKey === sKey);
+      const fbMap = {};
+      (DATA.feedback || []).filter(f => f.studentKey === sKey).forEach(f => { fbMap[f.taskId] = f; });
+      const templates = (DATA.settings && DATA.settings.quickTemplates) || [];
+
+      document.getElementById('mStudentBody').innerHTML = `
+        <div class="card" style="background:#f8fafc;">
+          <strong>Edit Student Info</strong>
+          <div class="grid-3" style="margin-top:6px;">
+            <input type="text" id="ed_name" value="${escapeAttr(st.studentName)}" placeholder="Full Name" />
+            <input type="text" id="ed_class" value="${escapeAttr(st.class)}" placeholder="Class" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveStudentEdit('${escapeAttr(sKey)}')">Save Info</button>
+          </div>
+        </div>
+        ${subs.map(sub => {
+          const fb = fbMap[sub.taskId] || {};
+          const sc = fb.teacherScore !== undefined && fb.teacherScore !== '' ? fb.teacherScore : sub.bestScore;
+          const cmt = fb.comment || '';
+          const sample = getSampleAnswerForTask(sub.taskId);
+          const audioLink = sub.audioUrl ? `<div style="margin:6px 0;"><a href="${escapeAttr(sub.audioUrl)}" target="_blank" class="btn btn-blue btn-sm">🎧 Open Audio ↗</a></div>` : '';
+          return `<div class="card">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+              <strong>Task: ${escapeHtml(sub.taskId)}</strong>
+              <span>Attempts: ${sub.latestAttempt} • Status: <span class="pill info">${escapeHtml(fb.status || sub.status)}</span></span>
+            </div>
+            <div class="grid-2" style="margin:8px 0;">
+              <pre style="background:#f8fafc; padding:8px; border-radius:8px; white-space:pre-wrap; font-size:12.5px; margin:0;">${escapeHtml(sub.answerJson)}</pre>
+              ${sample ? `<div style="background:var(--yellow-soft); padding:8px; border-radius:8px; font-size:12.5px;"><strong>💡 Sample Answer:</strong><br/>${escapeHtml(sample).replace(/\n/g,'<br/>')}</div>` : ''}
+            </div>
+            ${audioLink}
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              ${templates.map(tpl => `<span class="quick-chip" onclick="document.getElementById('gc_${sub.taskId}').value='${escapeAttr(tpl)}'">${escapeHtml(tpl)}</span>`).join('')}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <input type="number" step="0.5" id="gs_${sub.taskId}" value="${sc}" style="width:75px;" /> / ${sub.maxScore || '—'}
+              <input type="text" id="gc_${sub.taskId}" value="${escapeAttr(cmt)}" placeholder="Feedback comment..." style="flex:1; min-width:180px;" />
+              <button type="button" class="btn btn-primary btn-sm" onclick="gradeSubmission('${escapeAttr(sKey)}','${escapeAttr(st.studentName)}','${escapeAttr(st.class)}','${escapeAttr(sub.taskId)}','${sub.maxScore || ''}')">Save Grade</button>
+              <button type="button" class="btn btn-orange btn-sm" onclick="unlockOneStudent('${escapeAttr(sKey)}','${escapeAttr(sub.taskId)}','unlock')">🔓 Unlock</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="unlockOneStudent('${escapeAttr(sKey)}','${escapeAttr(sub.taskId)}','reset')">♻ Reset</button>
+            </div>
+          </div>`;
+        }).join('') || '<p>No submissions yet.</p>'}`;
+      document.getElementById('studentModal').classList.add('open');
+    }
+
+    async function saveStudentEdit(sKey) {
+      const res = await apiPost({ action: 'updateStudent', studentKey: sKey, studentName: document.getElementById('ed_name').value, class: document.getElementById('ed_class').value });
+      if (res.ok) { await loadDashboard(); closeModal('studentModal'); }
+    }
+    async function gradeSubmission(sKey, name, cls, tid, maxScore, prefix = 'g') {
+      const res = await apiPost({
+        action: 'gradeTask', studentKey: sKey, studentName: name, class: cls, taskId: tid,
+        teacherScore: document.getElementById(`${prefix}s_${tid}`)?.value ?? '',
+        maxScore, status: 'Graded',
+        comment: document.getElementById(`${prefix}c_${tid}`)?.value ?? ''
+      });
+      if (res.ok) { alert('Grade saved ✓'); loadDashboard(); }
+    }
+    async function unlockOneStudent(sKey, tid, unlockAction) {
+      const res = await apiPost({ action: 'unlockOrReset', scope: 'student', target: sKey, itemType: 'task', itemId: tid, unlockAction });
+      alert(res.ok ? 'Updated ✓' : ('Error: ' + res.error));
+    }
+
+    /* =========================================================================
+     * 4. BATCH GRADING QUEUE (SIDE-BY-SIDE SAMPLE ANSWER + CANNED COMMENTS)
+     * ========================================================================= */
+    function renderSubmissionsQueue() {
+      const mode = document.getElementById('subStatusFilter').value;
+      const tFilter = document.getElementById('subTaskFilter').value;
+      const templates = (DATA.settings && DATA.settings.quickTemplates) || [];
+      const list = getFiltered(DATA.submissions).filter(s =>
+        (!tFilter || s.taskId === tFilter) &&
+        (mode === 'all' || ['Waiting for teacher','Needs teacher review','Submitted'].includes(s.status))
+      );
+
+      document.getElementById('submissionsQueue').innerHTML = list.map((s, idx) => {
+        const sample = getSampleAnswerForTask(s.taskId);
+        const uid = `q_${idx}`;
+        return `
+        <div class="card" style="background:#fafcfc;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)}) — <code>${escapeHtml(s.taskId)}</code></strong>
+            <span class="pill warn">${escapeHtml(s.status)} • ${formatDate(s.updatedAt)}</span>
+          </div>
+          <div class="grid-2" style="margin:8px 0;">
+            <div>
+              <pre style="background:#fff; border:1px solid #e2e8f0; padding:8px; border-radius:8px; white-space:pre-wrap; font-size:12.5px; margin:0;">${escapeHtml(s.answerJson)}</pre>
+              ${s.audioUrl ? `<div style="margin-top:6px;"><a href="${escapeAttr(s.audioUrl)}" target="_blank" class="btn btn-blue btn-sm">🎧 Listen Audio ↗</a></div>` : ''}
+            </div>
+            <div style="background:var(--yellow-soft); padding:8px; border-radius:8px; font-size:12.5px;">
+              <strong>💡 Sample Answer:</strong><br/>${sample ? escapeHtml(sample).replace(/\n/g,'<br/>') : '<span style="color:var(--muted);">(No sample answer set for this task)</span>'}
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;">
+            ${templates.map(tpl => `<span class="quick-chip" onclick="document.getElementById('${uid}_c').value='${escapeAttr(tpl)}'">${escapeHtml(tpl)}</span>`).join('')}
+          </div>
+          <div class="inline-flex" style="flex-wrap:wrap;">
+            <input type="number" step="0.5" id="${uid}_s" value="${s.bestScore}" placeholder="Score" style="width:80px;" /> / ${s.maxScore || '—'}
+            <input type="text" id="${uid}_c" placeholder="Quick feedback comment..." style="flex:1; min-width:200px;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="quickGradeQueue('${escapeAttr(s.studentKey)}','${escapeAttr(s.studentName)}','${escapeAttr(s.class)}','${escapeAttr(s.taskId)}','${s.maxScore || ''}','${uid}')">💾 Save Grade</button>
+          </div>
+        </div>`;
+      }).join('') || '<p style="color:var(--muted);">Queue is empty! 🎉</p>';
+    }
+
+    async function quickGradeQueue(sKey, name, cls, tid, maxScore, uid) {
+      const res = await apiPost({
+        action: 'gradeTask', studentKey: sKey, studentName: name, class: cls, taskId: tid,
+        teacherScore: document.getElementById(uid + '_s').value,
+        maxScore, status: 'Graded',
+        comment: document.getElementById(uid + '_c').value
+      });
+      if (res.ok) loadDashboard();
+    }
+
+    /* =========================================================================
+     * 5. PAIRS & STAGE 6 3-TIER GRADING
+     * ========================================================================= */
+    function renderPairsAndGroups() {
+      const pairs = getFiltered(DATA.pairs);
+      document.getElementById('pairsBody').innerHTML = pairs.map(p => {
+        const r = p.recordings || {};
+        const fbCount = Object.keys(p.feedback || {}).length;
+        return `<tr>
+          <td>${escapeHtml(p.class)}</td><td><strong>${escapeHtml(p.pairId)}</strong></td>
+          <td>${escapeHtml(p.studentAName || '—')}</td><td>${escapeHtml(p.studentBName || 'Waiting')}</td>
+          <td>${r.r1_q ? '✅' : '⏳'} / ${r.r1_a ? '✅' : '⏳'}</td>
+          <td>${r.r2_q ? '✅' : '⏳'} / ${r.r2_a ? '✅' : '⏳'}</td>
+          <td>${fbCount}/2</td><td><span class="pill info">${escapeHtml(p.status)}</span></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="8">No pairs yet.</td></tr>';
+
+      const groups = getFiltered(DATA.groups);
+      document.getElementById('groupsList').innerHTML = groups.map(g => `
+        <div class="card" style="background:#fafcfc;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>👥 ${escapeHtml(g.groupName)} (${escapeHtml(g.class)})</strong>
+              <div style="font-size:12.5px; color:var(--muted);">Members: ${escapeHtml(Array.isArray(g.members) ? g.members.join(', ') : g.members)}</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="pill ok">👩‍🏫 Official: ${g.teacherScore !== '' && g.teacherScore !== null ? formatScore(g.teacherScore) + '/20' : 'Not graded'}</span>
+              <span class="pill info">🤝 Peer Avg (Formative): ${g.peerAvgScore !== null && g.peerAvgScore !== undefined ? formatScore(g.peerAvgScore) + '/20 (' + g.peerCount + ')' : '—'}</span>
+              <span class="pill ${g.peerBonusEarned > 0 ? 'ok' : 'warn'}">🌟 Participation Bonus: ${g.peerBonusEarned > 0 ? '+' + formatScore(g.peerBonusEarned) + ' pt' : '0 pt'}</span>
+            </div>
+          </div>
+          <div style="margin:6px 0;">
+            ${g.finalLink ? `<a href="${escapeAttr(g.finalLink)}" target="_blank">🔗 Project Link ↗</a> ` : ''}
+            ${g.fileUrl ? `<a href="${escapeAttr(g.fileUrl)}" target="_blank">📎 File ↗</a>` : ''}
+          </div>
+          ${(g.peerFeedback || []).length ? `
+            <details style="margin:6px 0;">
+              <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--blue);">View ${g.peerFeedback.length} Peer Review(s) (Reviewer identities visible to teacher)</summary>
+              <div style="margin-top:6px;">
+                ${g.peerFeedback.map(pf => `<div class="item-box" style="font-size:12.5px;">
+                  <strong>From: ${escapeHtml(pf.fromGroup)} (${escapeHtml(pf.fromStudentName || '')})</strong> — Score: <strong>${formatScore(pf.totalScore)}/20</strong><br/>
+                  ⭐ ${escapeHtml(pf.star1)} | ⭐ ${escapeHtml(pf.star2)} | 🌠 Wish: ${escapeHtml(pf.wish)}
+                </div>`).join('')}
+              </div>
+            </details>` : ''}
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <input type="number" step="0.5" id="gp_sc_${g.projectId}" value="${g.teacherScore || ''}" placeholder="Official Score /20" style="width:130px;" />
+            <input type="text" id="gp_cm_${g.projectId}" value="${escapeAttr(g.teacherComment || '')}" placeholder="Official Teacher Rubric Feedback..." style="flex:1;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveGroupGrade('${escapeAttr(g.projectId)}')">Save Official Grade</button>
+          </div>
+        </div>`).join('') || '<p style="color:var(--muted);">No group projects submitted yet.</p>';
+    }
+
+    async function createPairCode() {
+      const cls = document.getElementById('newPairClass').value.trim().toUpperCase();
+      const pid = document.getElementById('newPairCode').value.trim().toUpperCase();
+      if (!cls || !pid) return alert('Enter class and pair code.');
+      await apiPost({ action: 'managePair', class: cls, pairId: pid, status: 'Open' });
+      loadDashboard();
+    }
+    async function saveGroupGrade(pid) {
+      const res = await apiPost({ action: 'gradeProject', projectId: pid, teacherScore: document.getElementById('gp_sc_' + pid).value, teacherComment: document.getElementById('gp_cm_' + pid).value });
+      if (res.ok) { alert('Official project grade saved ✓'); loadDashboard(); }
+    }
+
+    /* =========================================================================
+     * 6. SETTINGS & 7. BACKUP
+     * ========================================================================= */
+    function renderSettings() {
+      const s = DATA.settings || {};
+      const unlocked = s.unlockedStages || [];
+      document.getElementById('stageLocksBox').innerHTML = (DRAFT.stages || []).map(st => `
+        <label style="font-weight:600; font-size:13.5px;">
+          <input type="checkbox" class="sl-cb" value="${escapeAttr(st.id)}" ${unlocked.includes(st.id) ? 'checked' : ''} /> ${escapeHtml(st.shortLabel || st.title)}
+        </label>`).join('');
+
+      const codes = s.classCodes || [];
+      document.getElementById('classCodesBox').innerHTML = codes.map((c, i) => `
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+          <input type="checkbox" ${c.active !== false ? 'checked' : ''} onchange="DATA.settings.classCodes[${i}].active=this.checked" />
+          <strong>${escapeHtml(c.className || c.code)}</strong>
+          <button type="button" class="btn btn-outline btn-sm" onclick="DATA.settings.classCodes.splice(${i},1); renderSettings()">Remove</button>
+        </div>`).join('');
+
+      const defAtt = (s.attemptDefaults && s.attemptDefaults.defaultLimit !== undefined) ? s.attemptDefaults.defaultLimit : 3;
+      document.getElementById('setAttemptLimit').value = String(defAtt);
+      document.getElementById('setRevealAttempt').value = (s.revealDefaults && s.revealDefaults.showAnswerAfterAttempt) || 2;
+      document.getElementById('setGlossaryStage').value = s.showGlossaryFromStage !== undefined ? s.showGlossaryFromStage : 1;
+      document.getElementById('setUnlockMinPct').value = (s.unlockDefaults && s.unlockDefaults.minPct) || 70;
+      document.getElementById('setStage6Bonus').value = s.stage6PeerBonusPoints !== undefined ? s.stage6PeerBonusPoints : 1;
+      document.getElementById('setVoiceLang').value = (s.audioDefaults && s.audioDefaults.voiceLang) || 'en-GB';
+      document.getElementById('setQuickTemplates').value = (s.quickTemplates || []).join('\n');
+      document.getElementById('setReminderTemplates').value = (s.reminderTemplates || []).join('\n');
+    }
+
+    function addClassCode() {
+      const v = document.getElementById('newClassCode').value.trim().toUpperCase();
+      if (!v) return;
+      DATA.settings.classCodes.push({ code: v, className: v, active: true });
+      document.getElementById('newClassCode').value = '';
+      renderSettings();
+    }
+    async function saveStageLocks() {
+      const unlocked = Array.from(document.querySelectorAll('.sl-cb:checked')).map(c => c.value);
+      const res = await apiPost({ action: 'setStageLocks', unlocked });
+      alert(res.ok ? 'Stage locks updated ✓' : ('Error: ' + res.error));
+    }
+    async function saveAllSettings() {
+      const showGl = Number(document.getElementById('setGlossaryStage').value || 1);
+      const revAtt = Number(document.getElementById('setRevealAttempt').value || 2);
+      const bonus = Number(document.getElementById('setStage6Bonus').value || 1);
+      const defLim = Number(document.getElementById('setAttemptLimit').value);
+      // Sync into DRAFT defaults as well
+      if (DRAFT && DRAFT.defaults) {
+        DRAFT.defaults.attemptLimit = defLim;
+        DRAFT.defaults.showGlossaryFromStage = showGl;
+        DRAFT.defaults.revealPolicy = { mode: 'after_attempt', showAnswerAfterAttempt: revAtt };
+        DRAFT.defaults.stage6PeerBonusPoints = bonus;
+      }
+      const res = await apiPost({
+        action: 'updateSettings',
+        classCodes: DATA.settings.classCodes,
+        attemptDefaults: { defaultLimit: defLim },
+        revealDefaults: { mode: 'after_attempt', showAnswerAfterAttempt: revAtt },
+        showGlossaryFromStage: showGl,
+        stage6PeerBonusPoints: bonus,
+        unlockDefaults: { minPct: Number(document.getElementById('setUnlockMinPct').value || 70), allowIfAttemptsExhausted: true },
+        audioDefaults: { voiceLang: document.getElementById('setVoiceLang').value, voiceRate: 0.92 },
+        quickTemplates: document.getElementById('setQuickTemplates').value.split('\n').map(x => x.trim()).filter(Boolean),
+        reminderTemplates: document.getElementById('setReminderTemplates').value.split('\n').map(x => x.trim()).filter(Boolean),
+        newPasscode: document.getElementById('setNewPasscode').value.trim() || undefined
+      });
+      document.getElementById('settingsMsg').textContent = res.ok ? 'Saved ✓' : ('Error: ' + res.error);
+      document.getElementById('setNewPasscode').value = '';
+    }
+
+    function renderBackup() { renderVersionsEditor('backupVersionsList'); }
+    async function downloadFullBackup() {
+      const msg = document.getElementById('backupMsg');
+      msg.textContent = 'Generating backup...';
+      const res = await apiPost({ action: 'exportBackup' });
+      if (res.ok) {
+        downloadFile(JSON.stringify(res.backup, null, 2), 'fcw_backup_' + new Date().toISOString().slice(0, 10) + '.json', 'application/json');
+        msg.textContent = 'Downloaded ✓';
+      } else msg.textContent = 'Error: ' + res.error;
+    }
+
+    function exportCsv(type) {
+      const cls = document.getElementById('globalClassFilter').value;
+      window.open(`${API_URL}?action=exportCsv&token=${encodeURIComponent(TOKEN)}&classFilter=${encodeURIComponent(cls)}&type=${encodeURIComponent(type)}`, '_blank');
+    }
+    function downloadFile(content, name, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = name; a.click();
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function formatDate(iso) { if (!iso) return '—'; const d = new Date(iso); return isNaN(d.getTime()) ? String(iso) : d.toLocaleString(); }
+    function escapeHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function escapeAttr(s) { return escapeHtml(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  </script>
+</body>
+</html>

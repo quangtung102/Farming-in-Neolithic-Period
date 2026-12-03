@@ -1,0 +1,2591 @@
+{
+  "unitId": "history-neolithic-farming-v2",
+  "contentVersion": 1,
+  "title": "Farming changes the world",
+  "subtitle": "The first farmers of the Neolithic period (CEFR A1–A2)",
+  "defaults": {
+    "attemptLimit": 3,
+    "unlockMinPct": 70,
+    "voiceLang": "en-GB",
+    "voiceRate": 0.92,
+    "showGlossaryFromStage": 1,
+    "revealPolicy": {
+      "mode": "after_attempt",
+      "showAnswerAfterAttempt": 2
+    },
+    "stage6PeerBonusPoints": 1
+  },
+  "intro": {
+    "title": "Farming changes the world",
+    "subtitle": "The first farmers of the Neolithic period (the New Stone Age)",
+    "learn": [
+      "where and when the first farmers lived",
+      "how farming changed the land, food, tools and jobs",
+      "why farming was a turning point in history"
+    ],
+    "practise": [
+      "using the past simple to talk about the past",
+      "regular and irregular past verbs",
+      "comparing farming in the past and today"
+    ],
+    "viLearn": "Trong bài này, em sẽ học: những người nông dân đầu tiên sống ở đâu và khi nào; nông nghiệp đã thay đổi đất đai, thức ăn, công cụ và nghề nghiệp ra sao; vì sao nông nghiệp là bước ngoặt lịch sử.",
+    "viPractise": "Em sẽ luyện tập: thì quá khứ đơn (past simple), động từ có quy tắc và bất quy tắc, và so sánh nông nghiệp xưa và nay."
+  },
+  "pictures": {
+    "pic1": {
+      "file": "Images/pic1.jpg.jpg",
+      "label": "Picture 1",
+      "caption": "Life in a Neolithic farming village",
+      "source": "https://www.pastwomen.net/gb/mujeres-en/neolitico-pleno"
+    },
+    "pic2": {
+      "file": "Images/pic2.jpg.jpg",
+      "label": "Picture 2",
+      "caption": "Mesopotamia, the land between the Tigris and Euphrates rivers",
+      "source": "https://www.bbc.co.uk/history/ancient/cultures/mesopotamia_gallery_01.shtml"
+    },
+    "pic3": {
+      "file": "Images/pic3.jpg.png",
+      "label": "Picture 3",
+      "caption": "From Mesopotamia to Europe and Vietnam",
+      "source": "Google Maps"
+    },
+    "pic4": {
+      "file": "Images/pic4.jpg.jpg",
+      "label": "Picture 4",
+      "caption": "Rice terraces in Sapa, Vietnam",
+      "source": "thanhnien.vn"
+    },
+    "pic5": {
+      "file": "Images/pic5.jpg.png",
+      "label": "Picture 5",
+      "caption": "A buffalo pulls a plough in a rice field in Vietnam",
+      "source": "trangtraiviet.danviet.vn"
+    },
+    "pic6": {
+      "file": "Images/pic6.jpg.png",
+      "label": "Picture 6",
+      "caption": "Polished stone tools from the Neolithic period",
+      "source": "britannica.com/event/Neolithic"
+    },
+    "pic7": {
+      "file": "Images/pic7.jpg.png",
+      "label": "Picture 7",
+      "caption": "A Neolithic clay pot, made in about 3200 BCE. What did people keep in it?",
+      "source": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-neolithic-period/the-skarpsalling-pot/what-was-the-pottery-used-for/"
+    }
+  },
+  "glossary": [
+    {
+      "id": "g0",
+      "word": "farm (v)",
+      "base": "farm",
+      "meaning": "to grow plants and keep animals for food",
+      "vi": "làm nông, canh tác",
+      "audioUrl": "",
+      "isKey": false,
+      "highlight": "first",
+      "stage": 1
+    },
+    {
+      "id": "g1",
+      "word": "crop (n)",
+      "base": "crop",
+      "meaning": "a plant that farmers grow for food, e.g. rice, wheat",
+      "vi": "cây trồng",
+      "audioUrl": "",
+      "isKey": false,
+      "highlight": "first",
+      "stage": 1
+    },
+    {
+      "id": "g2",
+      "word": "dam (n)",
+      "base": "dam",
+      "meaning": "a wall across a river that stops and stores water",
+      "vi": "đập nước",
+      "audioUrl": "",
+      "isKey": true,
+      "highlight": "first",
+      "stage": 2
+    },
+    {
+      "id": "g3",
+      "word": "domesticate (v)",
+      "base": "domesticate",
+      "meaning": "to make a wild animal tame so it can live with people",
+      "vi": "thuần hoá",
+      "audioUrl": "",
+      "isKey": true,
+      "highlight": "first",
+      "stage": 1
+    },
+    {
+      "id": "g4",
+      "word": "fertile (adj)",
+      "base": "fertile",
+      "meaning": "good for growing plants",
+      "vi": "màu mỡ",
+      "audioUrl": "",
+      "isKey": true,
+      "highlight": "first",
+      "stage": 1
+    },
+    {
+      "id": "g5",
+      "word": "field (n)",
+      "base": "field",
+      "meaning": "an area of land where farmers grow crops",
+      "vi": "cánh đồng",
+      "audioUrl": "",
+      "isKey": false,
+      "highlight": "first",
+      "stage": 2
+    },
+    {
+      "id": "g6",
+      "word": "grain (n)",
+      "base": "grain",
+      "meaning": "the small, hard seeds of wheat, rice or barley",
+      "vi": "ngũ cốc, hạt",
+      "audioUrl": "",
+      "isKey": false,
+      "highlight": "first",
+      "stage": 1
+    },
+    {
+      "id": "g7",
+      "word": "plough (n, v)",
+      "base": "plough",
+      "meaning": "a farm tool that breaks up the soil before planting",
+      "vi": "cái cày; cày",
+      "audioUrl": "",
+      "isKey": true,
+      "highlight": "first",
+      "stage": 1
+    },
+    {
+      "id": "g8",
+      "word": "pottery (n)",
+      "base": "pottery",
+      "meaning": "pots and bowls made from clay",
+      "vi": "đồ gốm",
+      "audioUrl": "",
+      "isKey": true,
+      "highlight": "first",
+      "stage": 2
+    },
+    {
+      "id": "g9",
+      "word": "terrace (n)",
+      "base": "terrace",
+      "meaning": "a flat step of land on a hill",
+      "vi": "ruộng bậc thang",
+      "audioUrl": "",
+      "isKey": true,
+      "highlight": "first",
+      "stage": 2
+    },
+    {
+      "id": "g10",
+      "word": "textiles (n)",
+      "base": "textiles",
+      "meaning": "cloth, e.g. linen or wool",
+      "vi": "hàng dệt, vải",
+      "audioUrl": "",
+      "isKey": true,
+      "highlight": "first",
+      "stage": 2
+    },
+    {
+      "id": "g11",
+      "word": "trade (v)",
+      "base": "trade",
+      "meaning": "to give something and get something in return",
+      "vi": "trao đổi, buôn bán",
+      "audioUrl": "",
+      "isKey": false,
+      "highlight": "first",
+      "stage": 2
+    },
+    {
+      "id": "g12",
+      "word": "water channel (n)",
+      "base": "water channel",
+      "meaning": "a long, narrow way for water from a river to a field",
+      "vi": "mương dẫn nước",
+      "audioUrl": "",
+      "isKey": true,
+      "highlight": "first",
+      "stage": 2
+    },
+    {
+      "id": "g13",
+      "word": "BCE",
+      "base": "BCE",
+      "meaning": "Before the Common Era",
+      "vi": "trước Công nguyên",
+      "audioUrl": "",
+      "isKey": false,
+      "highlight": "first",
+      "stage": 2
+    }
+  ],
+  "reading": {
+    "intro": "For a very long time, people did not have farms. They hunted wild animals and gathered fruit, nuts and seeds from wild plants. They moved from place to place to find food. Then, about 11,000 years ago, something very important happened: people began to grow their own food. This was the start of the Neolithic period. How did farming change the way people lived? What did they eat, and what work did they do?",
+    "introAudioUrl": "",
+    "sections": [
+      {
+        "id": "secA",
+        "heading": "A. Where and when were the first farmers?",
+        "audioUrl": "",
+        "paragraphs": [
+          "The first farmers lived in Mesopotamia, a land between two big rivers, the Tigris and the Euphrates (Picture 2). Today, this area is part of Iraq and Syria. The land near the rivers was flat and fertile, and there was a lot of water, so it was a good place to grow crops.",
+          "The first farmers planted grain crops such as wheat and barley. They also grew peas, lentils and flax. They ate the peas and lentils, and they used flax to make cloth for their clothes.",
+          "At the same time, people began to domesticate animals. Before, they hunted wild sheep, goats, cows and pigs. Now they kept these animals on their farms, so they had meat and milk all year. However, farmers did not stop hunting completely. They still hunted wild animals, caught fish and collected fruit and nuts.",
+          "Farming spread very slowly from Mesopotamia to other places. It reached the south of Europe about 2,000 years later."
+        ],
+        "pictures": [
+          "pic2",
+          "pic3"
+        ],
+        "note": "BCE = Before the Common Era. We count BCE years backwards, so 9000 BCE is older than 3000 BCE."
+      },
+      {
+        "id": "secB",
+        "heading": "B. Changing the land",
+        "audioUrl": "",
+        "paragraphs": [
+          "Farmers changed the land around them. They cut down trees and cleared the land to make fields for their crops. Their animals ate the wild plants and grass. To bring water to the fields, farmers dug long water channels from the river. Some farmers built a dam across a river to keep and store water.",
+          "In places with hills, farmers made terraces. Terraces are flat steps of land on the side of a hill, so the rain does not wash the soil away. Farmers in Vietnam still grow rice on terraces today (Picture 4)."
+        ],
+        "pictures": [
+          "pic4"
+        ],
+        "note": ""
+      },
+      {
+        "id": "secC",
+        "heading": "C. Changing food",
+        "audioUrl": "",
+        "paragraphs": [
+          "Because people grew their own grain, they had more food. Farmers ground wheat and barley between two stones to make flour, and then they made bread and porridge. Their animals gave them meat and milk. Food was now easier to find, so families did not need to move any more. They built houses and lived together in villages (like the village in Picture 1)."
+        ],
+        "pictures": [],
+        "note": ""
+      },
+      {
+        "id": "secD",
+        "heading": "D. New tools and technology",
+        "audioUrl": "",
+        "paragraphs": [
+          "Farming led to new inventions. Later, farmers invented the plough, a tool that breaks up the soil so seeds can grow. Strong animals, such as cows, pulled the plough, so farmers could prepare a big field quickly. Some farmers in Vietnam still use buffaloes to plough their rice fields (Picture 5).",
+          "Stone tools also got better. People polished their stone axes and blades, so they were smooth and sharp and cut better (Picture 6).",
+          "People also learned to make pottery. They shaped wet clay into pots and bowls, and then they baked them in a fire to make them hard. They used the pots to store grain, water and milk (Picture 7).",
+          "Farmers also made textiles. They made linen from flax, and they used wool from sheep and goats to make warm clothes."
+        ],
+        "pictures": [
+          "pic5",
+          "pic6",
+          "pic7"
+        ],
+        "note": ""
+      },
+      {
+        "id": "secE",
+        "heading": "E. New jobs",
+        "audioUrl": "",
+        "paragraphs": [
+          "In a farming village, there were many different jobs. Some people looked after the animals, and others worked in the fields. Some people became very good at making pots, so pottery became their special job.",
+          "Sometimes a village grew more food than it needed. People traded the extra food with other villages for things they did not have, such as tools, special stones or animals. In this way, trading became another new job."
+        ],
+        "pictures": [],
+        "note": ""
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "stage0",
+      "order": 0,
+      "title": "Stage 0 — Warm-up: Picture 1 (A Neolithic village)",
+      "shortLabel": "0. Warm-up",
+      "subtitle": "Explore a Neolithic village and find 12 familiar everyday items",
+      "iCan": "I can identify 12 everyday things in a Neolithic village and describe what people are doing.",
+      "iCanVi": "Em có thể nhận diện 12 sự vật quen thuộc trong một ngôi làng thời Đồ Đá Mới và mô tả công việc của người dân.",
+      "selfEvalPrompt": "How confident do you feel naming the 12 village items?",
+      "color": "#d96b27",
+      "stickyPictureId": "pic1",
+      "unlockRule": {
+        "type": "always",
+        "minPct": 0,
+        "allowIfAttemptsExhausted": true
+      },
+      "tasks": [
+        {
+          "id": "s0_look_listen",
+          "type": "info",
+          "title": "Look and listen",
+          "purpose": "In this task, you look at Picture 1 and listen to the context of the village.",
+          "instructionEn": "Look at Picture 1 and press \"Listen\" to hear the short introduction.",
+          "instructionVi": "Nhìn Hình 1 và bấm nút \"Listen\" để nghe phần giới thiệu ngắn.",
+          "suggestedTimeMin": 2,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "immediate",
+          "feedbackRationale": "Warm-up listening context task.",
+          "revealPolicy": {
+            "mode": "immediate",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "none",
+          "scoringWeight": 0,
+          "requiredForUnlock": false,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "Look at Picture 1. It shows a village a very long time ago. A group of families lived here. They had no cars, no shops and no electricity.",
+            "textVi": "Nhìn Hình 1. Bức tranh cho thấy một ngôi làng từ rất lâu trước đây. Một nhóm các gia đình đã sống ở đây. Họ không có ô tô, không có cửa hàng và không có điện.",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Activate schema about prehistoric village life.",
+            "studentAchieves": "Understands the historical context of Picture 1.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Combines sticky visual context with audio narration and collapsible transcript.",
+            "feedbackTypeReason": "None required; receptive warm-up."
+          },
+          "config": {
+            "pictureId": "pic1",
+            "audioUrl": "",
+            "bridgeSentence": "This village is very old, but some things in the picture look familiar to you. Can you find them?",
+            "bridgeSentenceVi": "Ngôi làng này rất xưa, nhưng một số thứ trong tranh trông rất quen thuộc với em. Em có tìm thấy chúng không?",
+            "vocabList": []
+          }
+        },
+        {
+          "id": "s0_vocab_preview",
+          "type": "info",
+          "title": "Vocabulary preview (12 village words)",
+          "purpose": "In this task, you review the 12 words before searching for them in Picture 1.",
+          "instructionEn": "Read and listen to all 12 words. Click the button below to see the Vietnamese meanings.",
+          "instructionVi": "Đọc và bấm loa để nghe 12 từ vựng trước khi tìm chúng trong Hình 1. Bấm nút bên dưới để xem nghĩa tiếng Việt.",
+          "suggestedTimeMin": 3,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "immediate",
+          "feedbackRationale": "Vocabulary preview prior to finding items on the image.",
+          "revealPolicy": {
+            "mode": "immediate",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "none",
+          "scoringWeight": 0,
+          "requiredForUnlock": false,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Pre-teach 12 concrete nouns for A1–A2 learners.",
+            "studentAchieves": "Recognises spelling, pronunciation and meaning of 12 village nouns.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "On-demand pronunciation audio and dedicated Vietnamese meaning toggle.",
+            "feedbackTypeReason": "Self-paced input before interactive search."
+          },
+          "config": {
+            "leadSentence": "Here is a set of items to find in Picture 1.",
+            "leadSentenceVi": "Dưới đây là bộ các sự vật cần tìm trong Hình 1.",
+            "showViToggleButton": true,
+            "vocabList": [
+              {
+                "word": "a house",
+                "vi": "ngôi nhà",
+                "audioUrl": ""
+              },
+              {
+                "word": "sheep",
+                "vi": "con cừu",
+                "audioUrl": ""
+              },
+              {
+                "word": "a goat",
+                "vi": "con dê",
+                "audioUrl": ""
+              },
+              {
+                "word": "a cow",
+                "vi": "con bò",
+                "audioUrl": ""
+              },
+              {
+                "word": "wheat",
+                "vi": "lúa mì",
+                "audioUrl": ""
+              },
+              {
+                "word": "a fire",
+                "vi": "đống lửa",
+                "audioUrl": ""
+              },
+              {
+                "word": "baskets",
+                "vi": "những cái giỏ",
+                "audioUrl": ""
+              },
+              {
+                "word": "pots",
+                "vi": "những cái nồi/bình gốm",
+                "audioUrl": ""
+              },
+              {
+                "word": "a dog",
+                "vi": "con chó",
+                "audioUrl": ""
+              },
+              {
+                "word": "wood",
+                "vi": "gỗ / củi",
+                "audioUrl": ""
+              },
+              {
+                "word": "grain",
+                "vi": "ngũ cốc / hạt",
+                "audioUrl": ""
+              },
+              {
+                "word": "children",
+                "vi": "trẻ em",
+                "audioUrl": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "s0_hotspot",
+          "type": "hotspot",
+          "title": "Find the items",
+          "purpose": "Match the 12 words to the objects in the picture.",
+          "instructionEn": "Drag each word from the bank and drop it onto the right object in Picture 1 (or tap a word, then tap the picture). A tick and a sound will appear when you are correct.",
+          "instructionVi": "Kéo từng từ thả vào đúng sự vật trong Hình 1 (hoặc chạm chọn từ rồi chạm vào vị trí trên hình). Dấu tích và âm thanh sẽ xuất hiện khi em chọn đúng.",
+          "suggestedTimeMin": 5,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "immediate",
+          "feedbackRationale": "Immediate feedback: low-stakes vocabulary recognition with audio and gentle hint after 2 wrong tries.",
+          "revealPolicy": {
+            "mode": "immediate",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "auto",
+          "scoringWeight": 12,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Connect spoken/written vocabulary to visual referents.",
+            "studentAchieves": "Matches all 12 Neolithic village items accurately via drag-and-drop or tap.",
+            "samrLevel": "Modification",
+            "whyDigital": "Pointer-event drag-and-drop onto image zones with instant audio and adaptive hint after 2 wrong tries.",
+            "feedbackTypeReason": "Immediate: reinforces word-image-sound mapping without punitive locking."
+          },
+          "config": {
+            "pictureId": "pic1",
+            "interactionMode": "drag_drop",
+            "hintAfterWrongStreak": 2,
+            "penaltyMode": "hint",
+            "items": [
+              {
+                "word": "a house",
+                "vi": "ngôi nhà",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 41,
+                    "y": 33,
+                    "w": 12,
+                    "h": 14
+                  }
+                ]
+              },
+              {
+                "word": "sheep",
+                "vi": "con cừu",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 3,
+                    "y": 50,
+                    "w": 10,
+                    "h": 12
+                  },
+                  {
+                    "type": "rect",
+                    "x": 12,
+                    "y": 54,
+                    "w": 8,
+                    "h": 10
+                  }
+                ]
+              },
+              {
+                "word": "a goat",
+                "vi": "con dê",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 9,
+                    "y": 42,
+                    "w": 10,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "a cow",
+                "vi": "con bò",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 64,
+                    "y": 22,
+                    "w": 12,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "wheat",
+                "vi": "lúa mì",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 10,
+                    "y": 6,
+                    "w": 12,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "a fire",
+                "vi": "đống lửa",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 25,
+                    "y": 70,
+                    "w": 10,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "baskets",
+                "vi": "những cái giỏ",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 19,
+                    "y": 82,
+                    "w": 10,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "pots",
+                "vi": "những cái nồi gốm",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 36,
+                    "y": 63,
+                    "w": 10,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "a dog",
+                "vi": "con chó",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 2,
+                    "y": 59,
+                    "w": 10,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "wood",
+                "vi": "gỗ / củi",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 76,
+                    "y": 50,
+                    "w": 12,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "grain",
+                "vi": "ngũ cốc / hạt",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 55,
+                    "y": 85,
+                    "w": 12,
+                    "h": 12
+                  }
+                ]
+              },
+              {
+                "word": "children",
+                "vi": "trẻ em",
+                "audioUrl": "",
+                "shapes": [
+                  {
+                    "type": "rect",
+                    "x": 73,
+                    "y": 70,
+                    "w": 12,
+                    "h": 12
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s0_talk",
+          "type": "text_audio",
+          "title": "Describe the village",
+          "purpose": "Describe the village using at least 3 words you found in Task 1.",
+          "instructionEn": "Answer the two questions below in 2–3 sentences. You must use at least 3 items you found in Task 1. You can type your answer AND/OR record your voice. (Example: I think this woman is cutting wheat.)",
+          "instructionVi": "Trả lời 2 câu hỏi bên dưới trong 2–3 câu. Em phải dùng ít nhất 3 từ vừa tìm thấy ở Bài 1. Em có thể gõ câu trả lời VÀ/HOẶC ghi âm giọng nói. (Ví dụ: I think this woman is cutting wheat.)",
+          "suggestedTimeMin": 6,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_task",
+          "feedbackRationale": "Open productive task: auto-checks target word usage, shows sample answer after submit, and sends to teacher.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 3,
+          "gradingMode": "manual",
+          "scoringWeight": 10,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "I think the people are cutting wheat, making pots, and cooking near a fire. This village is very old because there are simple houses, sheep, and goats, and there are no cars or modern machines.",
+          "sampleAnswerVi": "Ví dụ: Tôi nghĩ mọi người đang cắt lúa mì, làm nồi gốm và nấu ăn gần đống lửa. Ngôi làng này rất xưa vì có những ngôi nhà đơn sơ, cừu, dê và không có ô tô hay máy móc hiện đại.",
+          "designRationale": {
+            "learningPurpose": "Move learners from recognition to productive use of warm-up vocabulary.",
+            "studentAchieves": "Produces 2–3 sentences incorporating at least 3 target nouns.",
+            "samrLevel": "Modification",
+            "whyDigital": "Live target-word counter, browser voice recording with waveform/replay, and model comparison.",
+            "feedbackTypeReason": "Teacher review for meaning + automated vocabulary inclusion check + sample answer."
+          },
+          "config": {
+            "questions": [
+              "1. What jobs are the people doing?",
+              "2. Is this village very old or modern? How do you know?"
+            ],
+            "requiredWords": [
+              "a house",
+              "sheep",
+              "a goat",
+              "a cow",
+              "wheat",
+              "a fire",
+              "baskets",
+              "pots",
+              "a dog",
+              "wood",
+              "grain",
+              "children"
+            ],
+            "minRequiredWords": 3,
+            "allowAudio": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage1",
+      "order": 1,
+      "title": "Stage 1 — Farming words",
+      "shortLabel": "1. Words",
+      "subtitle": "Recall Stage 0 words, watch the teacher video, then practise 6 key farming words",
+      "iCan": "I can understand and use 6 key farming words (farm, crop, grain, domesticate, fertile, plough).",
+      "iCanVi": "Em có thể hiểu và sử dụng 6 từ vựng nông nghiệp cốt lõi.",
+      "selfEvalPrompt": "How well do you know the 6 farming words now?",
+      "color": "#6b46c1",
+      "unlockRule": {
+        "type": "prev_stage",
+        "minPct": 50,
+        "allowIfAttemptsExhausted": true
+      },
+      "tasks": [
+        {
+          "id": "s1_recall",
+          "type": "recall_warmup",
+          "title": "Do you remember? (30-second recall)",
+          "purpose": "Recycle 4 words from Stage 0 to strengthen your memory.",
+          "instructionEn": "Choose the right English word for each Vietnamese meaning.",
+          "instructionVi": "Chọn từ tiếng Anh đúng cho mỗi nghĩa tiếng Việt (ôn tập nhanh từ Stage 0).",
+          "suggestedTimeMin": 1,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_attempts",
+          "feedbackRationale": "Attempt 1 checks right/wrong; from attempt 2 reveals correct answers.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 2
+          },
+          "attemptLimit": 3,
+          "gradingMode": "auto",
+          "scoringWeight": 4,
+          "requiredForUnlock": false,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Spaced retrieval of Stage 0 nouns without process-of-elimination shortcuts.",
+            "studentAchieves": "Recalls 4 previously met vocabulary items from independent distractor sets.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Self-checking retrieval warm-up with unique distractors per item.",
+            "feedbackTypeReason": "Retry before reveal strengthens memory retrieval."
+          },
+          "config": {
+            "count": 4,
+            "items": [
+              {
+                "word": "wheat",
+                "vi": "lúa mì",
+                "options": [
+                  "wheat",
+                  "wood",
+                  "a fire",
+                  "baskets"
+                ]
+              },
+              {
+                "word": "grain",
+                "vi": "ngũ cốc / hạt",
+                "options": [
+                  "a house",
+                  "grain",
+                  "a cow",
+                  "children"
+                ]
+              },
+              {
+                "word": "pots",
+                "vi": "những cái nồi gốm",
+                "options": [
+                  "a dog",
+                  "a goat",
+                  "pots",
+                  "wood"
+                ]
+              },
+              {
+                "word": "sheep",
+                "vi": "con cừu",
+                "options": [
+                  "children",
+                  "baskets",
+                  "a fire",
+                  "sheep"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1_video",
+          "type": "video",
+          "title": "Present — Watch the teacher video",
+          "purpose": "Learn the 6 key farming words from your teacher.",
+          "instructionEn": "Watch the teacher video introducing the 6 farming words, then tick the box below.",
+          "instructionVi": "Xem video giáo viên giảng 6 từ vựng nông nghiệp, sau đó đánh dấu vào ô xác nhận bên dưới.",
+          "suggestedTimeMin": 4,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "immediate",
+          "feedbackRationale": "Teach-first input before practice.",
+          "revealPolicy": {
+            "mode": "immediate",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "none",
+          "scoringWeight": 0,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Explicitly teach form, pronunciation and meaning of 6 academic farming words.",
+            "studentAchieves": "Gains initial comprehension of 6 target terms before practice.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Allows home learners to pause and replay teacher explanations.",
+            "feedbackTypeReason": "Self-confirmation checkpoint."
+          },
+          "config": {
+            "videoUrl": "",
+            "requireConfirm": true,
+            "confirmLabel": "I watched the video"
+          }
+        },
+        {
+          "id": "s1_glossary",
+          "type": "glossary_explore",
+          "title": "Explore — Glossary & Flashcards (Archived)",
+          "purpose": "Replaced by the sticky Glossary panel at the top of every stage.",
+          "instructionEn": "Open the Glossary button at the top of the page.",
+          "instructionVi": "Mở nút Glossary ở đầu trang.",
+          "suggestedTimeMin": 4,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "immediate",
+          "feedbackRationale": "Archived task kept for backward compatibility.",
+          "revealPolicy": {
+            "mode": "immediate",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "none",
+          "scoringWeight": 0,
+          "requiredForUnlock": false,
+          "archived": true,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Archived — moved to persistent sticky Glossary drawer with flashcards.",
+            "studentAchieves": "Accesses glossary from any stage without redundant tasks.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Always-available multimodal glossary and personal word bank.",
+            "feedbackTypeReason": "Archived."
+          },
+          "config": {
+            "showFlashcards": true
+          }
+        },
+        {
+          "id": "s1_match",
+          "type": "matching",
+          "title": "Practise — Match the words to the meanings",
+          "purpose": "Check your understanding of the 6 farming words.",
+          "instructionEn": "Use the Glossary at the top to help you. Drag or tap each word to match its meaning.",
+          "instructionVi": "Dùng Bảng từ vựng ở đầu trang để hỗ trợ. Kéo hoặc chạm từng từ để nối với nghĩa đúng.",
+          "suggestedTimeMin": 5,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_attempts",
+          "feedbackRationale": "Attempt 1 reports right/wrong and invites retry; from attempt 2 shows concise answer key.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 2
+          },
+          "attemptLimit": 3,
+          "gradingMode": "auto",
+          "scoringWeight": 6,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Verify form-meaning mastery of 6 core unit words.",
+            "studentAchieves": "Matches all 6 farming words to A1–A2 definitions (>=70% unlocks Stage 2).",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Drag/tap interaction with retry-first reveal policy and concise answer key.",
+            "feedbackTypeReason": "After attempt 2: encourages self-correction before showing answers."
+          },
+          "config": {
+            "words": [
+              {
+                "id": "1",
+                "word": "farm (v)"
+              },
+              {
+                "id": "2",
+                "word": "crop (n)"
+              },
+              {
+                "id": "3",
+                "word": "grain (n)"
+              },
+              {
+                "id": "4",
+                "word": "domesticate (v)"
+              },
+              {
+                "id": "5",
+                "word": "fertile (adj)"
+              },
+              {
+                "id": "6",
+                "word": "plough (n)"
+              }
+            ],
+            "meanings": [
+              {
+                "letter": "a",
+                "text": "a plant that farmers grow for food, e.g. rice, wheat"
+              },
+              {
+                "letter": "b",
+                "text": "to grow plants and keep animals for food"
+              },
+              {
+                "letter": "c",
+                "text": "to make a wild animal tame so it can live with people"
+              },
+              {
+                "letter": "d",
+                "text": "good for growing plants"
+              },
+              {
+                "letter": "e",
+                "text": "a farm tool that breaks up the soil before planting"
+              },
+              {
+                "letter": "f",
+                "text": "the small, hard seeds of wheat, rice or barley"
+              }
+            ],
+            "answerKey": {
+              "1": "b",
+              "2": "a",
+              "3": "f",
+              "4": "c",
+              "5": "d",
+              "6": "e"
+            },
+            "explanations": {
+              "1": "farm (v) → b",
+              "2": "crop (n) → a",
+              "3": "grain (n) → f",
+              "4": "domesticate (v) → c",
+              "5": "fertile (adj) → d",
+              "6": "plough (n) → e"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage2",
+      "order": 2,
+      "title": "Stage 2 — Reading: Farming Changes the World",
+      "shortLabel": "2. Reading",
+      "subtitle": "Read, Listen, and Reflect",
+      "iCan": "I can read and listen to the text about the first farmers and answer 4 reflection questions.",
+      "iCanVi": "Em có thể đọc và nghe bài khóa về những người nông dân đầu tiên và trả lời 4 câu hỏi suy ngẫm.",
+      "selfEvalPrompt": "How much of the reading text did you understand?",
+      "color": "#2b6cb0",
+      "unlockRule": {
+        "type": "prev_stage",
+        "minPct": 70,
+        "allowIfAttemptsExhausted": true
+      },
+      "tasks": [
+        {
+          "id": "s2_reading",
+          "type": "reading_passage",
+          "title": "Read, Listen, and Reflect",
+          "purpose": "Learn about the first farmers and complete 4 reflection questions.",
+          "instructionEn": "Read the text and answer the 4 reflection questions. Press the \"Listen to text\" button to hear the text. If there are any words that you don't understand, use the Glossary list on the panel above.",
+          "instructionVi": "Đọc bài khóa và trả lời 4 câu hỏi suy ngẫm. Bấm nút \"Listen to text\" để nghe đọc. Nếu có từ chưa hiểu, hãy dùng Bảng từ vựng ở thanh trên.",
+          "suggestedTimeMin": 12,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_task",
+          "feedbackRationale": "Shows suggested answers after submission so learners can self-compare; teacher reviews open reflections.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "manual",
+          "scoringWeight": 4,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Build global comprehension of Neolithic farming through multimodal reading.",
+            "studentAchieves": "Reads/listens to Parts A–E, submits reflections and compares with suggested answers.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Chunked TTS/MP3 playback with Pause/Resume, first-occurrence highlighting, and suggested answer comparison.",
+            "feedbackTypeReason": "Suggested answers after submit + teacher review."
+          },
+          "config": {
+            "useUnitReading": true,
+            "reflectionQuestions": [
+              {
+                "id": "s2_open1",
+                "question": "How did farming change the way people lived?",
+                "vi": "Nông nghiệp đã thay đổi cách sống của con người như thế nào?",
+                "sampleAnswer": "People did not need to move from place to place any more. They built houses and lived together in villages.",
+                "sampleAnswerVi": "Con người không còn phải di chuyển từ nơi này sang nơi khác nữa. Họ xây nhà và sống cùng nhau trong các ngôi làng.",
+                "required": true
+              },
+              {
+                "id": "s2_open2",
+                "question": "What did the first farmers eat, and what work did they do?",
+                "vi": "Những người nông dân đầu tiên đã ăn gì và làm những công việc gì?",
+                "sampleAnswer": "They ate bread, porridge, peas, lentils, meat, milk, fish, fruit and nuts. They worked in the fields, looked after animals, made pots and clothes, and traded extra food.",
+                "sampleAnswerVi": "Họ ăn bánh mì, cháo, đậu, thịt, sữa, cá, trái cây và hạt. Họ làm đồng, chăn nuôi, làm gốm, dệt vải và trao đổi lương thực dư thừa.",
+                "required": true
+              },
+              {
+                "id": "s2_map_task",
+                "question": "Look at the map in Picture 3. Is Vietnam near or far from Mesopotamia, where the first farms started?",
+                "vi": "Nhìn bản đồ Hình 3. Việt Nam ở gần hay xa vùng Lưỡng Hà, nơi các nông trại đầu tiên bắt đầu?",
+                "sampleAnswer": "Vietnam is very far from Mesopotamia (to the east, in Southeast Asia).",
+                "sampleAnswerVi": "Việt Nam ở rất xa vùng Lưỡng Hà (nằm về phía đông, thuộc khu vực Đông Nam Á).",
+                "required": true
+              },
+              {
+                "id": "s2_pot_task",
+                "question": "Look at Picture 7 (a Neolithic clay pot, made in about 3200 BCE). What did people keep in it?",
+                "vi": "Nhìn Hình 7 (chiếc nồi đất sét khoảng năm 3200 TCN). Người xưa đựng gì bên trong nó?",
+                "sampleAnswer": "People kept grain, water and milk in clay pots.",
+                "sampleAnswerVi": "Người xưa đựng ngũ cốc, nước và sữa trong các nồi đất sét.",
+                "required": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage3",
+      "order": 3,
+      "title": "Stage 3 — Check your understanding",
+      "shortLabel": "3. Check",
+      "subtitle": "",
+      "iCan": "I can find key facts, complete a timeline, organise changes, and explain why farming was a turning point.",
+      "iCanVi": "Em có thể tìm thông tin chi tiết, hoàn thành dòng thời gian, phân loại thay đổi và giải thích vì sao nông nghiệp là bước ngoặt.",
+      "selfEvalPrompt": "How confident do you feel finding facts in the reading text?",
+      "color": "#2e7d5b",
+      "unlockRule": {
+        "type": "prev_stage",
+        "minPct": 0,
+        "allowIfAttemptsExhausted": true
+      },
+      "tasks": [
+        {
+          "id": "s3_factfile",
+          "type": "fact_file",
+          "title": "Fact file about the first farmers",
+          "purpose": "Scan Part A for key facts about the first farmers.",
+          "instructionEn": "The table below is a fact file about the first farmers. Some information is missing. Use the information in Part A of the text to complete the table. Pay attention to the maximum number of words for each gap.",
+          "instructionVi": "Bảng dưới đây là hồ sơ thông tin về những người nông dân đầu tiên. Hãy dùng thông tin ở Phần A để điền vào chỗ trống. Chú ý số từ tối đa cho mỗi ô.",
+          "suggestedTimeMin": 7,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_attempts",
+          "feedbackRationale": "Attempt 1 reports right/wrong so learners reread Part A; from attempt 2 reveals answers and highlights full evidence sentences.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 2
+          },
+          "attemptLimit": 3,
+          "gradingMode": "auto",
+          "scoringWeight": 6,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Develop scanning for factual details under word limits.",
+            "studentAchieves": "Extracts 6 factual points from Part A within word limits.",
+            "samrLevel": "Modification",
+            "whyDigital": "Split-screen text with full-sentence evidence highlighting and typo-tolerant scoring.",
+            "feedbackTypeReason": "Retry-first reveal encourages rereading Part A."
+          },
+          "config": {
+            "splitReading": true,
+            "rows": [
+              {
+                "id": "where",
+                "question": "Where did the first farmers live? / Where is that place today?",
+                "prefix": "Mesopotamia (today:",
+                "suffix": ")",
+                "maxWords": 4,
+                "accepted": [
+                  "iraq and syria",
+                  "iraq, syria",
+                  "syria and iraq"
+                ],
+                "keywords": [
+                  "iraq",
+                  "syria"
+                ],
+                "minMatches": 2,
+                "modelAnswer": "Iraq and Syria",
+                "evidenceSentence": "Today, this area is part of Iraq and Syria."
+              },
+              {
+                "id": "when",
+                "question": "When did people begin to grow their own food?",
+                "prefix": "about",
+                "suffix": "years ago",
+                "maxWords": 3,
+                "accepted": [
+                  "11,000",
+                  "11000",
+                  "eleven thousand"
+                ],
+                "keywords": [
+                  "11000",
+                  "11,000",
+                  "eleven thousand"
+                ],
+                "minMatches": 1,
+                "modelAnswer": "11,000",
+                "evidenceSentence": "Then, about 11,000 years ago, something very important happened: people began to grow their own food."
+              },
+              {
+                "id": "why",
+                "question": "Why was Mesopotamia a good place to grow crops?",
+                "prefix": "",
+                "suffix": "",
+                "maxWords": 12,
+                "accepted": [
+                  "flat and fertile land with a lot of water"
+                ],
+                "keywords": [
+                  "flat",
+                  "fertile",
+                  "water",
+                  "river"
+                ],
+                "minMatches": 2,
+                "modelAnswer": "The land was flat and fertile, with a lot of water.",
+                "evidenceSentence": "The land near the rivers was flat and fertile, and there was a lot of water, so it was a good place to grow crops."
+              },
+              {
+                "id": "crops",
+                "question": "What crops did the first farmers grow?",
+                "prefix": "wheat,",
+                "suffix": "",
+                "maxWords": 6,
+                "accepted": [
+                  "barley, peas, lentils and flax"
+                ],
+                "keywords": [
+                  "barley",
+                  "peas",
+                  "lentils",
+                  "flax"
+                ],
+                "minMatches": 2,
+                "modelAnswer": "barley, peas, lentils and flax",
+                "evidenceSentence": "The first farmers planted grain crops such as wheat and barley. They also grew peas, lentils and flax."
+              },
+              {
+                "id": "animals",
+                "question": "What animals did they keep on their farms?",
+                "prefix": "",
+                "suffix": "",
+                "maxWords": 5,
+                "accepted": [
+                  "sheep, goats, cows and pigs"
+                ],
+                "keywords": [
+                  "sheep",
+                  "goats",
+                  "cows",
+                  "pigs"
+                ],
+                "minMatches": 2,
+                "modelAnswer": "sheep, goats, cows and pigs",
+                "evidenceSentence": "Before, they hunted wild sheep, goats, cows and pigs. Now they kept these animals on their farms, so they had meat and milk all year."
+              },
+              {
+                "id": "collected",
+                "question": "What food did they still hunt, catch or collect?",
+                "prefix": "",
+                "suffix": "",
+                "maxWords": 7,
+                "accepted": [
+                  "wild animals, fish, fruit and nuts"
+                ],
+                "keywords": [
+                  "wild",
+                  "animals",
+                  "fish",
+                  "fruit",
+                  "nuts"
+                ],
+                "minMatches": 2,
+                "modelAnswer": "wild animals, fish, fruit and nuts",
+                "evidenceSentence": "They still hunted wild animals, caught fish and collected fruit and nuts."
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3_timeline",
+          "type": "timeline",
+          "title": "Timeline of farming",
+          "purpose": "Put key historical events onto a timeline.",
+          "instructionEn": "The timeline below shows important times in the text and what happened. Use the information in the text to complete the timeline. Pay attention to the maximum number of words for each gap.",
+          "instructionVi": "Dòng thời gian dưới đây thể hiện các mốc quan trọng trong bài đọc. Hãy điền sự kiện tương ứng với mỗi mốc thời gian và chú ý số từ tối đa.",
+          "suggestedTimeMin": 5,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_attempts",
+          "feedbackRationale": "Attempt 1 reports right/wrong; from attempt 2 reveals model answers and highlights evidence.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 2
+          },
+          "attemptLimit": 3,
+          "gradingMode": "auto",
+          "scoringWeight": 4,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Build chronological comprehension across the passage and pictures.",
+            "studentAchieves": "Links 4 historical time markers to accurate events.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Live word counters, visible Picture 7 in reading pane, and full-sentence evidence highlighting.",
+            "feedbackTypeReason": "Retry-first reveal promotes self-checking against the text."
+          },
+          "config": {
+            "splitReading": true,
+            "items": [
+              {
+                "id": "t1",
+                "time": "about 11,000 years ago",
+                "question": "Where did farming start?",
+                "maxWords": 8,
+                "accepted": [
+                  "farming started in mesopotamia",
+                  "in mesopotamia",
+                  "mesopotamia"
+                ],
+                "keywords": [
+                  "mesopotamia"
+                ],
+                "modelAnswer": "Farming started in Mesopotamia.",
+                "evidenceSentence": "The first farmers lived in Mesopotamia, a land between two big rivers, the Tigris and the Euphrates (Picture 2)."
+              },
+              {
+                "id": "t2",
+                "time": "about 2,000 years later",
+                "question": "Where did farming reach?",
+                "maxWords": 8,
+                "accepted": [
+                  "farming reached the south of europe",
+                  "the south of europe",
+                  "south of europe"
+                ],
+                "keywords": [
+                  "europe",
+                  "south"
+                ],
+                "modelAnswer": "Farming reached the south of Europe.",
+                "evidenceSentence": "It reached the south of Europe about 2,000 years later."
+              },
+              {
+                "id": "t3",
+                "time": "about 3200 BCE",
+                "question": "What did people make? (See Picture 7)",
+                "maxWords": 8,
+                "accepted": [
+                  "pots and bowls",
+                  "clay pots",
+                  "a clay pot",
+                  "pottery",
+                  "a neolithic clay pot"
+                ],
+                "keywords": [
+                  "pots",
+                  "pot",
+                  "bowls",
+                  "bowl",
+                  "clay",
+                  "pottery"
+                ],
+                "modelAnswer": "pots and bowls",
+                "evidenceSentence": "They shaped wet clay into pots and bowls, and then they baked them in a fire to make them hard."
+              },
+              {
+                "id": "t4",
+                "time": "today",
+                "question": "What do some farmers in Vietnam still use?",
+                "maxWords": 8,
+                "accepted": [
+                  "terraces and buffaloes",
+                  "rice terraces and buffaloes"
+                ],
+                "keywords": [
+                  "terraces",
+                  "buffaloes",
+                  "buffalo",
+                  "plough"
+                ],
+                "modelAnswer": "terraces and buffaloes",
+                "evidenceSentence": "Farmers in Vietnam still grow rice on terraces today (Picture 4)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3_mindmap",
+          "type": "mind_map",
+          "title": "Mind map — How farming changed life",
+          "purpose": "Categorise changes from Parts B–E into four areas.",
+          "instructionEn": "Farming changed people's lives in several ways, such as the land, food, tools and technology, and jobs. Complete the mind map to show how farming changed people's lives. Use information from Parts B–E. Write 3 ideas in each box (max. 5 words each).",
+          "instructionVi": "Hoàn thành sơ đồ tư duy từ Phần B–E. Viết 3 ý vào mỗi ô (tối đa 5 từ mỗi ý). Bài này không chấm điểm số, em sẽ xem đáp án mẫu để tự đối chiếu sau khi nộp.",
+          "suggestedTimeMin": 8,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_task",
+          "feedbackRationale": "Unscored synthesis task: records completion and displays consistent Model answers.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "none",
+          "scoringWeight": 0,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Synthesise details from Parts B–E into structured categories.",
+            "studentAchieves": "Summarises concise ideas (<=5 words each) across 4 categories without punitive auto-scoring.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Structured visual organiser with live 5-word counters and consistent model answers.",
+            "feedbackTypeReason": "Unscored completion + model comparison."
+          },
+          "config": {
+            "splitReading": true,
+            "ideasPerBox": 3,
+            "maxWordsPerIdea": 5,
+            "boxes": [
+              {
+                "id": "land",
+                "title": "🌳 The land",
+                "bg": "#e6f4ec",
+                "example": "cut down trees",
+                "keywords": [
+                  "cut",
+                  "trees",
+                  "cleared",
+                  "fields",
+                  "channels",
+                  "water",
+                  "dam",
+                  "dams",
+                  "terraces",
+                  "hills"
+                ],
+                "modelAnswers": [
+                  "cut down trees / cleared land",
+                  "dug water channels / built dams",
+                  "made terraces on hills"
+                ]
+              },
+              {
+                "id": "food",
+                "title": "🍞 Food",
+                "bg": "#fff1e6",
+                "example": "made bread",
+                "keywords": [
+                  "grain",
+                  "flour",
+                  "bread",
+                  "porridge",
+                  "meat",
+                  "milk",
+                  "more food",
+                  "wheat",
+                  "barley"
+                ],
+                "modelAnswers": [
+                  "grew grain / had more food",
+                  "made flour, bread and porridge",
+                  "got meat and milk"
+                ]
+              },
+              {
+                "id": "tools",
+                "title": "🛠️ Tools and technology",
+                "bg": "#e8f2fc",
+                "example": "invented the plough",
+                "keywords": [
+                  "plough",
+                  "polished",
+                  "stone",
+                  "axes",
+                  "blades",
+                  "pottery",
+                  "pots",
+                  "textiles",
+                  "linen",
+                  "wool",
+                  "cloth"
+                ],
+                "modelAnswers": [
+                  "invented the plough",
+                  "polished stone axes and blades",
+                  "made pottery / made textiles"
+                ]
+              },
+              {
+                "id": "jobs",
+                "title": "🧑‍🌾 Jobs",
+                "bg": "#f2ebfe",
+                "example": "made pots",
+                "keywords": [
+                  "animals",
+                  "fields",
+                  "pots",
+                  "pottery",
+                  "trade",
+                  "traded",
+                  "trading"
+                ],
+                "modelAnswers": [
+                  "looked after animals",
+                  "worked in the fields",
+                  "made pots / traded extra food"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3_historian",
+          "type": "short_answer",
+          "title": "Be a good historian — Turning point",
+          "purpose": "Explain why farming was a turning point in history.",
+          "instructionEn": "Good historians look for turning points: times when life changed completely. Complete the table and the sentence below to show why farming was a turning point in human history.",
+          "instructionVi": "Hoàn thành bảng so sánh Trước và Sau khi có nông nghiệp, sau đó hoàn thành câu giải thích vì sao nông nghiệp là một bước ngoặt lịch sử.",
+          "suggestedTimeMin": 6,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_attempts",
+          "feedbackRationale": "Attempt 1 reports completion/score; from attempt 2 shows model answers + sample sentence and unlocks Class Idea Board.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 2
+          },
+          "attemptLimit": 3,
+          "gradingMode": "manual",
+          "scoringWeight": 4,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "Farming was a turning point because people stopped moving, lived in villages and grew their own food.",
+          "sampleAnswerVi": "Nông nghiệp là một bước ngoặt vì con người ngừng di chuyển, sống thành làng và tự trồng lương thực.",
+          "designRationale": {
+            "learningPurpose": "Develop historical cause-and-effect reasoning.",
+            "studentAchieves": "Contrasts pre- and post-farming life and writes a turning-point summary.",
+            "samrLevel": "Modification",
+            "whyDigital": "Connects individual historical writing to a shared Class Idea Board.",
+            "feedbackTypeReason": "Sample answer comparison + teacher review."
+          },
+          "config": {
+            "splitReading": true,
+            "tableRows": [
+              {
+                "id": "r0",
+                "before": "moved from place to place.",
+                "after": "lived together in villages."
+              },
+              {
+                "id": "after1",
+                "before": "hunted wild animals.",
+                "afterEditable": true,
+                "maxWords": 6,
+                "keywords": [
+                  "kept",
+                  "domesticated",
+                  "animals",
+                  "farms",
+                  "sheep",
+                  "cows"
+                ],
+                "modelAnswer": "kept animals on their farms"
+              },
+              {
+                "id": "after2",
+                "before": "gathered wild seeds.",
+                "afterEditable": true,
+                "maxWords": 6,
+                "keywords": [
+                  "grew",
+                  "planted",
+                  "crops",
+                  "grain",
+                  "flour",
+                  "bread"
+                ],
+                "modelAnswer": "grew crops / made flour and bread"
+              },
+              {
+                "id": "before3",
+                "beforeEditable": true,
+                "after": "made pots and cloth.",
+                "maxWords": 6,
+                "keywords": [
+                  "did not",
+                  "no",
+                  "simple",
+                  "wild",
+                  "skins"
+                ],
+                "modelAnswer": "did not have pottery or cloth"
+              }
+            ],
+            "finalPrompt": "Farming was a turning point because people...",
+            "finalMaxWords": 15,
+            "finalKeywords": [
+              "stopped",
+              "moving",
+              "villages",
+              "grew",
+              "own",
+              "food",
+              "settled",
+              "houses"
+            ],
+            "finalModelAnswer": "stopped moving, lived in villages and grew their own food."
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage4",
+      "order": 4,
+      "title": "Stage 4 — Language focus: the past simple",
+      "shortLabel": "4. Past Simple",
+      "subtitle": "Post-reading grammar noticing with instant feedback",
+      "iCan": "I can recognise past simple verbs, sort regular and irregular verbs, and apply past simple rules.",
+      "iCanVi": "Em có thể nhận diện động từ quá khứ đơn, phân loại có quy tắc/bất quy tắc và áp dụng đúng quy tắc ngữ pháp.",
+      "selfEvalPrompt": "How confident do you feel using the past simple tense?",
+      "color": "#6b46c1",
+      "unlockRule": {
+        "type": "prev_stage",
+        "minPct": 60,
+        "allowIfAttemptsExhausted": true
+      },
+      "tasks": [
+        {
+          "id": "s4_find_verbs",
+          "type": "click_words",
+          "title": "Find the verbs",
+          "purpose": "Find the 13 past simple verbs in Part D (New tools and technology).",
+          "instructionEn": "Read Part D below and click on each past simple verb you find (13 verbs in total). An example has been done for you (invented).",
+          "instructionVi": "Đọc Phần D dưới đây và bấm vào từng động từ thì quá khứ đơn (tổng cộng 13 động từ). Một ví dụ đã được làm mẫu (invented).",
+          "suggestedTimeMin": 5,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "immediate",
+          "feedbackRationale": "Instant feedback showing base form for each clicked past simple verb.",
+          "revealPolicy": {
+            "mode": "immediate",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "auto",
+          "scoringWeight": 13,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Focused post-reading grammar noticing in a manageable 13-verb passage (Part D).",
+            "studentAchieves": "Identifies 13 past simple verbs (regular and irregular) and sees their base forms immediately.",
+            "samrLevel": "Modification",
+            "whyDigital": "Interactive word-level clickable passage with instant lemma feedback.",
+            "feedbackTypeReason": "Immediate: turns every click into a micro-learning moment."
+          },
+          "config": {
+            "useFullReading": false,
+            "sectionId": "secD",
+            "passage": "Farming led to new inventions. Later, farmers invented the plough, a tool that breaks up the soil so seeds can grow. Strong animals, such as cows, pulled the plough, so farmers could prepare a big field quickly. Some farmers in Vietnam still use buffaloes to plough their rice fields.\n\nStone tools also got better. People polished their stone axes and blades, so they were smooth and sharp and cut better.\n\nPeople also learned to make pottery. They shaped wet clay into pots and bowls, and then they baked them in a fire to make them hard. They used the pots to store grain, water and milk.\n\nFarmers also made textiles. They made linen from flax, and they used wool from sheep and goats to make warm clothes.",
+            "exampleWord": "invented",
+            "targetVerbs": [
+              {
+                "past": "led",
+                "base": "lead"
+              },
+              {
+                "past": "invented",
+                "base": "invent"
+              },
+              {
+                "past": "pulled",
+                "base": "pull"
+              },
+              {
+                "past": "could",
+                "base": "can"
+              },
+              {
+                "past": "got",
+                "base": "get"
+              },
+              {
+                "past": "polished",
+                "base": "polish"
+              },
+              {
+                "past": "were",
+                "base": "be"
+              },
+              {
+                "past": "cut",
+                "base": "cut"
+              },
+              {
+                "past": "learned",
+                "base": "learn"
+              },
+              {
+                "past": "shaped",
+                "base": "shape"
+              },
+              {
+                "past": "baked",
+                "base": "bake"
+              },
+              {
+                "past": "used",
+                "base": "use"
+              },
+              {
+                "past": "made",
+                "base": "make"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s4_sort_verbs",
+          "type": "classify_verbs",
+          "title": "Regular or irregular?",
+          "purpose": "Sort past simple verbs into groups, then type their base forms.",
+          "instructionEn": "For each verb in the list below, click Reg or Irr to sort it into the correct box. Then, type its base (present) form. Use the Remember box if you need help.",
+          "instructionVi": "Với mỗi động từ trong danh sách bên dưới, bấm Reg hoặc Irr (hoặc kéo thả) để phân vào nhóm đúng, sau đó gõ dạng nguyên mẫu. Xem khung Remember nếu cần hỗ trợ.",
+          "suggestedTimeMin": 6,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_attempts",
+          "feedbackRationale": "Attempt 1 reports right/wrong per item; from attempt 2 reveals the concise group and base form.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 2
+          },
+          "attemptLimit": 3,
+          "gradingMode": "auto",
+          "scoringWeight": 12,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Recycle the exact past simple verbs noticed in Part D to distinguish regular -ed vs irregular forms.",
+            "studentAchieves": "Correctly classifies 12 verbs from Part D and writes their base forms.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Interactive sort + drag/tap with sticky Remember reference box.",
+            "feedbackTypeReason": "Retry-first reveal encourages learners to check spelling before seeing the key."
+          },
+          "config": {
+            "rememberBox": [
+              "Regular verbs: add -ed or -d: invent → invented, shape → shaped, polish → polished, use → used",
+              "Irregular verbs: learn them! lead → led, get → got, make → made, be → were, cut → cut, can → could",
+              "Negative: did not + base verb: They did not stop hunting.",
+              "Question: What did they eat?"
+            ],
+            "verbs": [
+              {
+                "past": "invented",
+                "base": "invent",
+                "group": "regular"
+              },
+              {
+                "past": "pulled",
+                "base": "pull",
+                "group": "regular"
+              },
+              {
+                "past": "polished",
+                "base": "polish",
+                "group": "regular"
+              },
+              {
+                "past": "learned",
+                "base": "learn",
+                "group": "regular"
+              },
+              {
+                "past": "shaped",
+                "base": "shape",
+                "group": "regular"
+              },
+              {
+                "past": "used",
+                "base": "use",
+                "group": "regular"
+              },
+              {
+                "past": "led",
+                "base": "lead",
+                "group": "irregular"
+              },
+              {
+                "past": "got",
+                "base": "get",
+                "group": "irregular"
+              },
+              {
+                "past": "were",
+                "base": "be",
+                "group": "irregular"
+              },
+              {
+                "past": "cut",
+                "base": "cut",
+                "group": "irregular"
+              },
+              {
+                "past": "made",
+                "base": "make",
+                "group": "irregular"
+              },
+              {
+                "past": "could",
+                "base": "can",
+                "group": "irregular"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s4_mcq",
+          "type": "mcq",
+          "title": "Check the past simple rules",
+          "purpose": "Check when and how to use the past simple.",
+          "instructionEn": "Choose the correct answer (A, B, C or D) for each question. Your progress saves automatically as you answer.",
+          "instructionVi": "Chọn đáp án đúng nhất (A, B, C hoặc D) cho mỗi câu hỏi. Bài làm tự động lưu sau mỗi lựa chọn.",
+          "suggestedTimeMin": 4,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "immediate",
+          "feedbackRationale": "Autosave per selection with immediate feedback and explanation; completed when all 5 are correct.",
+          "revealPolicy": {
+            "mode": "immediate",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "auto",
+          "scoringWeight": 5,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Consolidate past simple meaning, time markers, negatives and questions.",
+            "studentAchieves": "Applies past simple grammar rules accurately across 5 items with instant explanations.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Autosaved instant mastery check without redundant Submit/Score chrome.",
+            "feedbackTypeReason": "Immediate: clarifies grammar rules before controlled practice."
+          },
+          "config": {
+            "autosave": true,
+            "hideSubmitAndScore": true,
+            "questions": [
+              {
+                "id": "q1",
+                "question": "The text is mainly in the past simple because...",
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "the actions happened and finished in the past."
+                  },
+                  {
+                    "letter": "B",
+                    "text": "the actions started in the past and are still happening now."
+                  },
+                  {
+                    "letter": "C",
+                    "text": "the actions happen again and again, like habits."
+                  },
+                  {
+                    "letter": "D",
+                    "text": "the actions will happen in the future."
+                  }
+                ],
+                "answer": "A",
+                "explanation": "We use the past simple for actions that happened and finished in the past."
+              },
+              {
+                "id": "q2",
+                "question": "\"Today, this area is part of Iraq and Syria.\" The writer uses is, not was, because...",
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "it happened a long time ago."
+                  },
+                  {
+                    "letter": "B",
+                    "text": "it is true now."
+                  },
+                  {
+                    "letter": "C",
+                    "text": "it finished in the past."
+                  },
+                  {
+                    "letter": "D",
+                    "text": "we do not know when it happened."
+                  }
+                ],
+                "answer": "B",
+                "explanation": "We use the present simple ('is') for facts that are still true today."
+              },
+              {
+                "id": "q3",
+                "question": "Which words tell us when in the past?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "every day"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "now"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "about 11,000 years ago"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "next year"
+                  }
+                ],
+                "answer": "C",
+                "explanation": "'Ago' is a time expression used with the past simple."
+              },
+              {
+                "id": "q4",
+                "question": "\"Farmers did not ________ hunting.\"",
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "stopped"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "stops"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "stopping"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "stop"
+                  }
+                ],
+                "answer": "D",
+                "explanation": "After 'did not', we always use the base form of the verb ('stop')."
+              },
+              {
+                "id": "q5",
+                "question": "Which question is correct?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "text": "What did farmers grew?"
+                  },
+                  {
+                    "letter": "B",
+                    "text": "What did farmers grow?"
+                  },
+                  {
+                    "letter": "C",
+                    "text": "What farmers did grow?"
+                  },
+                  {
+                    "letter": "D",
+                    "text": "What grew farmers did?"
+                  }
+                ],
+                "answer": "B",
+                "explanation": "Past simple questions use: Question word + did + subject + base verb."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage5",
+      "order": 5,
+      "title": "Stage 5 — Practice",
+      "shortLabel": "5. Practice",
+      "subtitle": "Controlled writing + Asynchronous pair interview",
+      "iCan": "I can write about a Stone Age farm using the past simple and interview a partner asynchronously.",
+      "iCanVi": "Em có thể viết về một nông trại thời Đồ Đá bằng thì quá khứ đơn và phỏng vấn cùng bạn qua ghi âm.",
+      "selfEvalPrompt": "How confident do you feel asking and answering questions in the past simple?",
+      "color": "#d96b27",
+      "unlockRule": {
+        "type": "prev_stage",
+        "minPct": 70,
+        "allowIfAttemptsExhausted": true
+      },
+      "tasks": [
+        {
+          "id": "s5_gapfill",
+          "type": "gap_fill",
+          "title": "Starting a Stone Age farm",
+          "purpose": "Combine past simple verbs with farming vocabulary in context.",
+          "instructionEn": "Type the past simple form of the verb in parentheses into the first box. Choose the correct farming word from the box above to fill in the remaining gaps. One word will not be used. Type that extra word into the final box at the bottom of the page.",
+          "instructionVi": "Gõ dạng quá khứ đơn của động từ trong ngoặc vào ô đầu tiên. Chọn đúng từ vựng nông nghiệp trong khung phía trên để điền vào các ô còn lại. Có 1 từ không được dùng — gõ từ thừa đó vào ô cuối cùng bên dưới.",
+          "suggestedTimeMin": 8,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_attempts",
+          "feedbackRationale": "Attempt 1 reports right/wrong so learners self-edit; from attempt 2 shows concise answer key.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 2
+          },
+          "attemptLimit": 3,
+          "gradingMode": "auto",
+          "scoringWeight": 21,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Integrate past simple accuracy with unit farming vocabulary.",
+            "studentAchieves": "Completes a 9-sentence historical narrative and identifies the distractor.",
+            "samrLevel": "Augmentation",
+            "whyDigital": "Automated grading with retry-first reveal and concise key.",
+            "feedbackTypeReason": "After attempt 2: encourages learners to self-correct verb/vocab errors."
+          },
+          "config": {
+            "wordBox": [
+              "water",
+              "fertile",
+              "trees",
+              "plough",
+              "wheat",
+              "barley",
+              "water channels",
+              "dam",
+              "grains",
+              "wool",
+              "linen",
+              "reeds"
+            ],
+            "extraWord": "reeds",
+            "sentences": [
+              {
+                "num": 1,
+                "beforeVerb": "First, the farmers",
+                "verbBase": "choose",
+                "verbPast": "chose",
+                "between": "a good place near fresh",
+                "hasSecondWord": false,
+                "after": ".",
+                "wordAnswers": [
+                  "water"
+                ]
+              },
+              {
+                "num": 2,
+                "beforeVerb": "The soil",
+                "verbBase": "be",
+                "verbPast": "was",
+                "between": "",
+                "hasSecondWord": false,
+                "after": ", so the crops grew well.",
+                "wordAnswers": [
+                  "fertile"
+                ]
+              },
+              {
+                "num": 3,
+                "beforeVerb": "They",
+                "verbBase": "cut",
+                "verbPast": "cut",
+                "between": "down the",
+                "hasSecondWord": false,
+                "after": ".",
+                "wordAnswers": [
+                  "trees"
+                ]
+              },
+              {
+                "num": 4,
+                "beforeVerb": "Later, they",
+                "verbBase": "use",
+                "verbPast": "used",
+                "between": "a",
+                "hasSecondWord": false,
+                "after": "to prepare the land.",
+                "wordAnswers": [
+                  "plough"
+                ]
+              },
+              {
+                "num": 5,
+                "beforeVerb": "They",
+                "verbBase": "plant",
+                "verbPast": "planted",
+                "between": "crops such as",
+                "hasSecondWord": true,
+                "between2": "and",
+                "after": ".",
+                "wordAnswers": [
+                  "wheat",
+                  "barley"
+                ]
+              },
+              {
+                "num": 6,
+                "beforeVerb": "They",
+                "verbBase": "dig",
+                "verbPast": "dug",
+                "between": "",
+                "hasSecondWord": false,
+                "after": "to bring water to the crops.",
+                "wordAnswers": [
+                  "water channels"
+                ]
+              },
+              {
+                "num": 7,
+                "beforeVerb": "They",
+                "verbBase": "build",
+                "verbPast": "built",
+                "between": "a",
+                "hasSecondWord": false,
+                "after": "across the river to store water.",
+                "wordAnswers": [
+                  "dam"
+                ]
+              },
+              {
+                "num": 8,
+                "beforeVerb": "They",
+                "verbBase": "grind",
+                "verbPast": "ground",
+                "between": "",
+                "hasSecondWord": false,
+                "after": "to make flour for bread.",
+                "wordAnswers": [
+                  "grains"
+                ]
+              },
+              {
+                "num": 9,
+                "beforeVerb": "They",
+                "verbBase": "make",
+                "verbPast": "made",
+                "between": "clothes from",
+                "hasSecondWord": true,
+                "between2": "and",
+                "after": ".",
+                "wordAnswers": [
+                  "wool",
+                  "linen"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s5_speaking",
+          "type": "pair_work",
+          "title": "Interview a Neolithic farmer (Asynchronous pair work)",
+          "purpose": "Practice asking and answering past simple questions with a partner.",
+          "instructionEn": "Follow the 4 steps below to complete your pair interview:",
+          "instructionSteps": [
+            {
+              "lead": "Join your pair:",
+              "text": "Enter your shared Pair code below and click Join / Load Pair."
+            },
+            {
+              "lead": "Prepare:",
+              "text": "Write your answers to the interview questions (maximum 10 words per answer)."
+            },
+            {
+              "lead": "Record:",
+              "text": "Record your interview turns. Remember to swap roles (A–B) so you both get a turn."
+            },
+            {
+              "lead": "Review:",
+              "text": "Listen to your partner's recording and provide peer feedback."
+            }
+          ],
+          "instructionVi": "Thực hiện theo 4 bước: (1) Nhập chung Mã cặp để kết nối, (2) Chuẩn bị câu trả lời (tối đa 10 từ), (3) Ghi âm 2 lượt đổi vai A–B, (4) Nghe bài của bạn và gửi nhận xét.",
+          "suggestedTimeMin": 15,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_task",
+          "feedbackRationale": "Peer feedback + teacher review of recorded turns.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "manual",
+          "scoringWeight": 10,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Digital",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Enable authentic spoken interaction for students studying alone at home.",
+            "studentAchieves": "Records 2 interview rounds (Q&A) and gives structured peer feedback.",
+            "samrLevel": "Redefinition",
+            "whyDigital": "Asynchronous voice studio allows pair speaking without being online simultaneously.",
+            "feedbackTypeReason": "Peer 3-criteria star rating + teacher review."
+          },
+          "config": {
+            "maxWords": 10,
+            "prompts": [
+              {
+                "id": "q1",
+                "cue": "Where / you / live?",
+                "q": "Where did you live?",
+                "example": "I lived in Mesopotamia, near the river."
+              },
+              {
+                "id": "q2",
+                "cue": "What crops / you / grow?",
+                "q": "What crops did you grow?",
+                "example": ""
+              },
+              {
+                "id": "q3",
+                "cue": "What animals / you / keep?",
+                "q": "What animals did you keep?",
+                "example": ""
+              },
+              {
+                "id": "q4",
+                "cue": "What / you / eat?",
+                "q": "What did you eat?",
+                "example": ""
+              },
+              {
+                "id": "q5",
+                "cue": "How / you / make your clothes?",
+                "q": "How did you make your clothes?",
+                "example": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage6",
+      "order": 6,
+      "title": "Stage 6 — Project: Farming in the Past and Today",
+      "shortLabel": "6. Project",
+      "subtitle": "Create a digital group project and present it at the meet-up.",
+      "iCan": "I can compare Neolithic farming with two types of modern Vietnamese farms and give constructive peer feedback.",
+      "iCanVi": "Em có thể so sánh nông nghiệp thời Đồ Đá Mới với hai mô hình nông trại Việt Nam hiện nay và nhận xét sản phẩm của nhóm bạn.",
+      "selfEvalPrompt": "How ready is your group to present your project at the meet-up?",
+      "color": "#2b6cb0",
+      "unlockRule": {
+        "type": "prev_stage",
+        "minPct": 60,
+        "allowIfAttemptsExhausted": true
+      },
+      "tasks": [
+        {
+          "id": "s6_project",
+          "type": "project",
+          "title": "Group Project Planner, Submission & Peer Feedback",
+          "purpose": "Compare Neolithic farming with two types of modern Vietnamese farms.",
+          "instructionEn": "Read the guide and Assessment Rubric BEFORE you start, use the sample tables to plan your presentation, submit your group's link or file, and give peer feedback at the meet-up.",
+          "instructionVi": "Đọc hướng dẫn và Tiêu chí chấm điểm (Rubric) trước khi làm, dùng bảng mẫu để lập kế hoạch, nộp đường link hoặc tệp sản phẩm của nhóm và nhận xét cho các nhóm khác tại buổi gặp mặt.",
+          "suggestedTimeMin": 45,
+          "timer": {
+            "enabled": false,
+            "minutes": null,
+            "autoSubmit": false
+          },
+          "instructionVideoUrl": "",
+          "feedbackPolicy": "after_task",
+          "feedbackRationale": "3-tier assessment: Teacher rubric (official) + anonymous peer average (formative) + +1 participation bonus for giving peer feedback.",
+          "revealPolicy": {
+            "mode": "after_attempt",
+            "showAnswerAfterAttempt": 1
+          },
+          "attemptLimit": 0,
+          "gradingMode": "manual",
+          "scoringWeight": 20,
+          "requiredForUnlock": true,
+          "archived": false,
+          "deliveryMode": "Hybrid",
+          "transcript": {
+            "textEn": "",
+            "textVi": "",
+            "collapsedByDefault": true
+          },
+          "sampleAnswer": "",
+          "designRationale": {
+            "learningPurpose": "Transfer unit vocabulary and past/present contrast to a real-world Vietnamese context.",
+            "studentAchieves": "Creates and presents a video/infographic comparing past and modern farming.",
+            "samrLevel": "Redefinition",
+            "whyDigital": "Template planner, multimedia submission, rubric transparency and anonymous formative peer feedback.",
+            "feedbackTypeReason": "3-tier rubric + 2 Stars & 1 Wish peer feedback (+1 participation bonus)."
+          },
+          "config": {
+            "tablesReadOnly": true,
+            "peerBonusPoints": 1,
+            "steps": [
+              "Choose two farms in Vietnam: one with simple tools and one with modern technology.",
+              "Collect information using the Comparison Chart template below (location, crops, animals, tools, water, jobs).",
+              "Sort your ideas into 'Same' and 'Different' using the Sorting Table template.",
+              "Make a short video (2–3 minutes) or a 1-page infographic, then submit your link or file below."
+            ],
+            "requirements": "Video: 2–3 minutes with clear voice and captions OR Infographic: 1 page (Canva/PDF/image) with pictures and captions.",
+            "deadline": "2026-12-20",
+            "peerFeedbackInstruction": "During the meet-up, click Load Class Groups to view your classmates' projects. Provide peer feedback using the \"2 Stars & 1 Wish\" format, assign a rubric score, and view the feedback you receive.",
+            "chartRows": [
+              {
+                "id": "where",
+                "label": "Where?",
+                "neoDefault": "Mesopotamia (Iraq & Syria)",
+                "simpleSample": "e.g. Sapa (Lao Cai)",
+                "modernSample": "e.g. An Giang / Da Lat"
+              },
+              {
+                "id": "crops",
+                "label": "Crops",
+                "neoDefault": "wheat, barley, peas, lentils, flax",
+                "simpleSample": "e.g. terraced rice, corn",
+                "modernSample": "e.g. rice, greenhouse vegetables"
+              },
+              {
+                "id": "animals",
+                "label": "Animals",
+                "neoDefault": "sheep, goats, cows, pigs",
+                "simpleSample": "e.g. buffaloes, chickens",
+                "modernSample": "e.g. dairy cows / automated farms"
+              },
+              {
+                "id": "tools",
+                "label": "Tools / technology",
+                "neoDefault": "plough, polished stone tools, pottery",
+                "simpleSample": "e.g. wooden plough, sickle",
+                "modernSample": "e.g. tractors, drones, sensors"
+              },
+              {
+                "id": "water",
+                "label": "Water",
+                "neoDefault": "rivers, water channels, dams, terraces",
+                "simpleSample": "e.g. rain, mountain streams",
+                "modernSample": "e.g. electric pumps, drip irrigation"
+              },
+              {
+                "id": "jobs",
+                "label": "Jobs",
+                "neoDefault": "farmers, herders, potters, traders",
+                "simpleSample": "e.g. family farmers",
+                "modernSample": "e.g. technicians, machine operators"
+              }
+            ],
+            "sortTemplate": {
+              "same": "Both Neolithic farmers and Vietnamese farmers today grow grain crops, keep animals, and use water from rivers or terraces.",
+              "diff": "In the past, farmers used stone tools and animals to plough, but today modern farms use tractors, drones, and electric pumps."
+            },
+            "usefulLanguage": [
+              "Neolithic farmers used stone tools. They did not have machines.",
+              "Farmers in An Giang use modern machines to harvest rice.",
+              "In the past, farmers dug water channels, but today many farms use electric pumps.",
+              "Both Neolithic farmers and Vietnamese farmers today grow grain crops."
+            ],
+            "checklist": [
+              "We compared crops, animals, tools, water and jobs.",
+              "We used the past simple for the past and the present simple for today.",
+              "We used at least 6 farming words from the Glossary.",
+              "We added clear pictures with captions."
+            ],
+            "rubric": [
+              {
+                "id": "c_content",
+                "criterion": "Content & comparison (crops, animals, tools, water, jobs)",
+                "maxPoints": 5,
+                "levels": [
+                  {
+                    "points": 5,
+                    "desc": "All 5 topics accurately compared across Neolithic, simple-tools and modern farms."
+                  },
+                  {
+                    "points": 3,
+                    "desc": "3–4 topics compared with mostly accurate details."
+                  },
+                  {
+                    "points": 1,
+                    "desc": "Fewer than 3 topics or missing comparison."
+                  }
+                ]
+              },
+              {
+                "id": "c_lang",
+                "criterion": "Language (past simple vs present simple, 6+ farming words)",
+                "maxPoints": 5,
+                "levels": [
+                  {
+                    "points": 5,
+                    "desc": "Accurate past simple for past and present simple for today; 6+ farming words used well."
+                  },
+                  {
+                    "points": 3,
+                    "desc": "Minor tense errors; 4–5 farming words used."
+                  },
+                  {
+                    "points": 1,
+                    "desc": "Frequent tense confusion; fewer than 4 farming words."
+                  }
+                ]
+              },
+              {
+                "id": "c_visual",
+                "criterion": "Organisation & visuals (pictures with captions)",
+                "maxPoints": 5,
+                "levels": [
+                  {
+                    "points": 5,
+                    "desc": "Clear structure, engaging visuals, every picture has a caption."
+                  },
+                  {
+                    "points": 3,
+                    "desc": "Readable layout; some captions missing."
+                  },
+                  {
+                    "points": 1,
+                    "desc": "Disorganised or no pictures/captions."
+                  }
+                ]
+              },
+              {
+                "id": "c_team",
+                "criterion": "Teamwork & presentation",
+                "maxPoints": 5,
+                "levels": [
+                  {
+                    "points": 5,
+                    "desc": "All members participate clearly and support each other at the meet-up."
+                  },
+                  {
+                    "points": 3,
+                    "desc": "Most members contribute."
+                  },
+                  {
+                    "points": 1,
+                    "desc": "Only one member did most of the work."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
