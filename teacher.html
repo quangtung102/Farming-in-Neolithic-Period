@@ -1869,6 +1869,12 @@
       markClassCodesDirty();
     }
 
+    async function saveStageLocks() {
+      const unlocked = Array.from(document.querySelectorAll('.sl-cb:checked')).map(c => c.value);
+      const res = await apiPost({ action: 'setStageLocks', unlocked });
+      alert(res.ok ? 'Stage locks updated ✓' : ('Error: ' + res.error));
+    }
+
     async function saveAllSettings(msgElId = 'settingsMsg') {
       const msgEl = document.getElementById(msgElId) || document.getElementById('settingsMsg');
       if (msgEl) msgEl.textContent = 'Đang lưu...';
@@ -1903,6 +1909,31 @@
         msgEl.innerHTML = `<span style="color:var(--danger);">❌ Lỗi: ${escapeHtml(res.error || 'Không lưu được')}</span>`;
       }
     }
+
+    function renderBackup() { renderVersionsEditor('backupVersionsList'); }
+    async function downloadFullBackup() {
+      const msg = document.getElementById('backupMsg');
+      msg.textContent = 'Generating backup...';
+      const res = await apiPost({ action: 'exportBackup' });
+      if (res.ok) {
+        downloadFile(JSON.stringify(res.backup, null, 2), 'fcw_backup_' + new Date().toISOString().slice(0, 10) + '.json', 'application/json');
+        msg.textContent = 'Downloaded ✓';
+      } else msg.textContent = 'Error: ' + res.error;
+    }
+
+    function exportCsv(type) {
+      const cls = document.getElementById('globalClassFilter').value;
+      window.open(`${API_URL}?action=exportCsv&token=${encodeURIComponent(TOKEN)}&classFilter=${encodeURIComponent(cls)}&type=${encodeURIComponent(type)}`, '_blank');
+    }
+    function downloadFile(content, name, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = name; a.click();
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function formatDate(iso) { if (!iso) return '—'; const d = new Date(iso); return isNaN(d.getTime()) ? String(iso) : d.toLocaleString(); }
+    function escapeHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function escapeAttr(s) { return escapeHtml(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   </script>
 </body>
 </html>
