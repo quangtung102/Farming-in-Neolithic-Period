@@ -613,11 +613,69 @@
      * ========================================================================= */
     function isInactive3d(iso) { return iso && (Date.now() - new Date(iso).getTime()) > 3 * 86400000; }
 
+    function computeStudentProgress(s) {
+      const stages = (DRAFT && Array.isArray(DRAFT.stages))
+        ? DRAFT.stages.filter(st => !st.archived)
+        : [];
+      const total = stages.length || 7;
+      const defaultMinPct = Number((DRAFT && DRAFT.defaults && DRAFT.defaults.unlockMinPct) ?? 70);
+      const defaultLimit = Number((DRAFT && DRAFT.defaults && DRAFT.defaults.attemptLimit) ?? 3);
+
+      const subMap = {};
+      (DATA.submissions || []).forEach(sub => {
+        if (sub.studentKey === s.studentKey) subMap[sub.taskId] = sub;
+      });
+
+      if (!stages.length) {
+        const done = Math.min(total, Math.max(0, Number(s.stagesCompleted) || 0));
+        return { done, total, pct: Math.round((done / total) * 100) };
+      }
+
+      let done = 0;
+      stages.forEach(st => {
+        const reqTasks = (st.tasks || []).filter(t => !t.archived && t.requiredForUnlock !== false && t.type !== 'info' && t.type !== 'glossary_explore');
+        if (!reqTasks.length) return;
+
+        const rule = st.unlockRule || {};
+        const minPct = Number(rule.minPct !== undefined ? rule.minPct : defaultMinPct);
+        let allAttempted = true;
+        let allExhaustedOrPassed = true;
+        let bestSum = 0, maxSum = 0;
+
+        reqTasks.forEach(t => {
+          const sub = subMap[t.id];
+          const used = sub ? Number(sub.latestAttempt || 0) : 0;
+          if (!sub || used === 0) { allAttempted = false; allExhaustedOrPassed = false; return; }
+
+          const isPendingManual = t.gradingMode === 'manual' && ['Waiting for teacher', 'Submitted'].includes(sub.status);
+          const maxSc = Number(sub.maxScore || 0);
+          const bestSc = sub.bestScore !== '' && sub.bestScore !== null && sub.bestScore !== undefined ? Number(sub.bestScore) : null;
+
+          if (t.gradingMode !== 'none' && !isPendingManual && maxSc > 0 && bestSc !== null && !isNaN(bestSc)) {
+            bestSum += bestSc;
+            maxSum += maxSc;
+            const taskPct = (bestSc / maxSc) * 100;
+            const limit = (t.attemptLimit !== undefined && t.attemptLimit !== null && t.attemptLimit !== '') ? Number(t.attemptLimit) : defaultLimit;
+            if (taskPct < minPct && !(rule.allowIfAttemptsExhausted !== false && limit > 0 && used >= limit)) {
+              allExhaustedOrPassed = false;
+            }
+          }
+        });
+
+        const pct = maxSum > 0 ? Math.round((bestSum / maxSum) * 100) : (allAttempted ? 100 : 0);
+        if (allAttempted && (maxSum === 0 || pct >= minPct || allExhaustedOrPassed)) done++;
+      });
+
+      return { done, total, pct: Math.round((done / total) * 100) };
+    }
+    
     function renderDashboard() {
       const students = getFiltered(DATA.students);
       const subs = getFiltered(DATA.submissions);
       const attempts = getFiltered(DATA.attempts);
-      const avgProg = students.length ? Math.round(students.reduce((a, s) => a + Number(s.progressPct || 0), 0) / students.length) : 0;
+      const avgProg = students.length
+        ? Math.round(students.reduce((a, s) => a + computeStudentProgress(s).pct, 0) / students.length)
+        : 0;
       const pending = subs.filter(s => ['Waiting for teacher','Needs teacher review','Submitted'].includes(s.status)).length;
       const inactive = students.filter(s => isInactive3d(s.lastActive) && Number(s.progressPct || 0) < 100);
 
@@ -629,7 +687,7 @@
 
       const stuckHtml = inactive.map(s => `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
-          <span><strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)})</strong> — ${s.progressPct}%</span>
+          <span><strong>${escapeHtml(s.studentName)} (${escapeHtml(s.class)})</strong> — ${computeStudentProgress(s).pct}%</span>
           <button type="button" class="btn btn-outline btn-sm" onclick="openReminderModal('${escapeAttr(s.studentKey)}')">📩 Remind</button>
         </div>`);
       subs.forEach(s => {
@@ -670,10 +728,14 @@
     function openReminderModal(sKey) {
       const st = (DATA.students || []).find(s => s.studentKey === sKey);
       if (!st) return;
+      const prog = computeStudentProgress(st);
       const tpls = (DATA.settings && DATA.settings.reminderTemplates) || [
         'Hi {name}, please continue your History unit "Farming Changes the World" — you are currently at {progress}%!'
       ];
-      const rendered = tpls.map(t => t.replace(/\{name\}/g, st.studentName).replace(/\{progress\}/g, st.progressPct || 0).replace(/\{stage\}/g, st.stagesCompleted || 0));
+      const rendered = tpls.map(t => t
+        .replace(/\{name\}/g, st.studentName)
+        .replace(/\{progress\}/g, prog.pct)
+        .replace(/\{stage\}/g, prog.done));
       document.getElementById('reminderModalBody').innerHTML = `
         <p style="margin-top:0;">Student: <strong>${escapeHtml(st.studentName)} (${escapeHtml(st.class)})</strong> ${st.email ? `• ${escapeHtml(st.email)}` : ''}</p>
         ${rendered.map((msg, i) => `
@@ -1602,13 +1664,15 @@
      * 3. STUDENTS, DETAIL MODAL, UNLOCKS & EDIT
      * ========================================================================= */
     function renderStudents() {
-      const q = (document.getElementById('studentSearch').value || '').toLowerCase().trim();
+     const q = (document.getElementById('studentSearch').value || '').toLowerCase().trim();
       const list = getFiltered(DATA.students).filter(s => !q || String(s.studentName).toLowerCase().includes(q) || String(s.studentId || '').toLowerCase().includes(q));
-      document.getElementById('studentsBody').innerHTML = list.map(s => `
-        <tr class="${isInactive3d(s.lastActive) && Number(s.progressPct) < 100 ? 'alert-row' : ''}">
+      document.getElementById('studentsBody').innerHTML = list.map(s => {
+        const prog = computeStudentProgress(s);
+        return `
+       <tr class="${isInactive3d(s.lastActive) && prog.pct < 100 ? 'alert-row' : ''}">
           <td><strong>${escapeHtml(s.studentName)}</strong>${s.studentId ? `<br/><small>#${escapeHtml(s.studentId)}</small>` : ''}</td>
           <td>${escapeHtml(s.class)}</td>
-          <td><strong>${s.progressPct || 0}%</strong> (${s.stagesCompleted || 0}/7)</td>
+          <td><strong>${prog.pct}%</strong> (${prog.done}/${prog.total})</td>
           <td>${formatScore(s.totalScore || 0)} / ${formatScore(s.maxScore || 0)}</td>
           <td>${Number(s.stage6PeerBonus || 0) > 0 ? `<span class="pill ok">+${formatScore(s.stage6PeerBonus)} pt</span>` : '—'}</td>
           <td>${s.attemptCount || 0}</td>
@@ -1621,7 +1685,8 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="openReminderModal('${escapeAttr(s.studentKey)}')">📩</button>
             </div>
           </td>
-        </tr>`).join('') || '<tr><td colspan="10">No students found.</td></tr>';
+        </tr>`;
+      }).join('') || '<tr><td colspan="10">No students found.</td></tr>';
     }
 
     async function bulkUnlockClass(action) {
