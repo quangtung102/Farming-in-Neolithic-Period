@@ -200,21 +200,39 @@
     .figure-cap { padding: 8px 12px; font-size: 12.5px; background: #fff; border-top: 1px solid var(--border); }
     .figure-src { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; word-break: break-all; }
 
-    .hotspot-stage { position: relative; display: block; width: 100%; user-select: none; touch-action: manipulation; }
+    .hotspot-wrap-center { text-align: center; }
+    .hotspot-stage { position: relative; display: inline-block; max-width: 100%; user-select: none; touch-action: none; }
     .hotspot-stage img { width: 100%; height: auto; display: block; pointer-events: none; }
     .hotspot-stage.drop-active { outline: 3px dashed var(--orange); outline-offset: -3px; }
+    .hotspot-pin {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(217, 107, 39, 0.92); color: #fff;
+      font-weight: 800; font-size: 12.5px; border: 2px solid #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.38); pointer-events: none;
+      transition: transform 0.15s ease, background 0.15s ease; z-index: 3;
+    }
+    .hotspot-pin.pin-hover {
+      transform: translate(-50%, -50%) scale(1.38);
+      background: var(--blue);
+      box-shadow: 0 0 0 5px rgba(43, 108, 176, 0.35);
+      z-index: 5;
+    }
+    .hotspot-pin.pin-hint {
+      background: #f59e0b;
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45);
+      animation: pulseHint 1.1s infinite;
+      z-index: 4;
+    }
     .hotspot-tick {
       position: absolute; transform: translate(-50%, -50%);
       padding: 2px 7px; border-radius: 999px; background: var(--green); color: #fff;
       font-weight: 800; font-size: 12px; border: 2px solid #fff;
       display: inline-flex; align-items: center; gap: 3px; box-shadow: 0 2px 6px rgba(0,0,0,0.35);
-      pointer-events: none; white-space: nowrap;
+      pointer-events: none; white-space: nowrap; z-index: 4;
     }
-    .hotspot-hint-ring {
-      position: absolute; border: 3px dashed #f59e0b; background: rgba(245, 158, 11, 0.22);
-      border-radius: 12px; pointer-events: none; animation: pulseHint 1.2s infinite;
-    }
-    @keyframes pulseHint { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 0.45; } }
+    @keyframes pulseHint { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.95; } 50% { transform: translate(-50%, -50%) scale(1.22); opacity: 0.65; } }
 
     .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
     .vocab-card {
