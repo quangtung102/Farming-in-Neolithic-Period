@@ -331,10 +331,12 @@
           <div class="card">
             <h3 style="margin-top:0;">🏫 Class Codes</h3>
             <div id="classCodesBox"></div>
-            <div style="display:flex; gap:8px; margin-top:8px; max-width:340px;">
-              <input type="text" id="newClassCode" placeholder="e.g. 11A4" />
+            <div style="display:flex; gap:8px; margin-top:8px; max-width:460px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="newClassCode" placeholder="e.g. 11A4" style="flex:1; min-width:140px;" />
               <button type="button" class="btn btn-blue btn-sm" onclick="addClassCode()">+ Add</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveAllSettings('classCodesMsg')">💾 Save Class Codes</button>
             </div>
+            <div id="classCodesMsg" style="margin-top:6px; font-size:13px; color:var(--muted);"></div>
           </div>
           <div class="card">
             <h3 style="margin-top:0;">⚙️ Defaults, Glossary, Reveal Policy & Passcode</h3>
@@ -1817,21 +1819,28 @@
     /* =========================================================================
      * 6. SETTINGS & 7. BACKUP
      * ========================================================================= */
+    function markClassCodesDirty() {
+      const el = document.getElementById('classCodesMsg');
+      if (el) el.innerHTML = '<span style="color:var(--orange); font-weight:700;">⚠️ Có thay đổi chưa lưu — hãy bấm "Save Class Codes" để đồng bộ lên web chính.</span>';
+    }
+
     function renderSettings() {
-      const s = DATA.settings || {};
+      if (!DATA.settings) DATA.settings = {};
+      if (!Array.isArray(DATA.settings.classCodes)) DATA.settings.classCodes = [];
+      const s = DATA.settings;
       const unlocked = s.unlockedStages || [];
       document.getElementById('stageLocksBox').innerHTML = (DRAFT.stages || []).map(st => `
         <label style="font-weight:600; font-size:13.5px;">
           <input type="checkbox" class="sl-cb" value="${escapeAttr(st.id)}" ${unlocked.includes(st.id) ? 'checked' : ''} /> ${escapeHtml(st.shortLabel || st.title)}
         </label>`).join('');
 
-      const codes = s.classCodes || [];
+      const codes = s.classCodes;
       document.getElementById('classCodesBox').innerHTML = codes.map((c, i) => `
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
-          <input type="checkbox" ${c.active !== false ? 'checked' : ''} onchange="DATA.settings.classCodes[${i}].active=this.checked" />
+          <input type="checkbox" ${c.active !== false ? 'checked' : ''} onchange="DATA.settings.classCodes[${i}].active=this.checked; markClassCodesDirty()" />
           <strong>${escapeHtml(c.className || c.code)}</strong>
-          <button type="button" class="btn btn-outline btn-sm" onclick="DATA.settings.classCodes.splice(${i},1); renderSettings()">Remove</button>
-        </div>`).join('');
+          <button type="button" class="btn btn-outline btn-sm" onclick="DATA.settings.classCodes.splice(${i},1); renderSettings(); markClassCodesDirty()">Remove</button>
+        </div>`).join('') || '<p style="font-size:13px; color:var(--muted);">Chưa có mã lớp nào.</p>';
 
       const defAtt = (s.attemptDefaults && s.attemptDefaults.defaultLimit !== undefined) ? s.attemptDefaults.defaultLimit : 3;
       document.getElementById('setAttemptLimit').value = String(defAtt);
@@ -1845,23 +1854,25 @@
     }
 
     function addClassCode() {
+      if (!DATA.settings) DATA.settings = {};
+      if (!Array.isArray(DATA.settings.classCodes)) DATA.settings.classCodes = [];
       const v = document.getElementById('newClassCode').value.trim().toUpperCase();
       if (!v) return;
+      const exists = DATA.settings.classCodes.some(c => String(c.className || c.code).toUpperCase() === v);
+      if (exists) { alert('Lớp ' + v + ' đã có trong danh sách.'); return; }
       DATA.settings.classCodes.push({ code: v, className: v, active: true });
       document.getElementById('newClassCode').value = '';
       renderSettings();
+      markClassCodesDirty();
     }
-    async function saveStageLocks() {
-      const unlocked = Array.from(document.querySelectorAll('.sl-cb:checked')).map(c => c.value);
-      const res = await apiPost({ action: 'setStageLocks', unlocked });
-      alert(res.ok ? 'Stage locks updated ✓' : ('Error: ' + res.error));
-    }
-    async function saveAllSettings() {
+
+    async function saveAllSettings(msgElId = 'settingsMsg') {
+      const msgEl = document.getElementById(msgElId) || document.getElementById('settingsMsg');
+      if (msgEl) msgEl.textContent = 'Đang lưu...';
       const showGl = Number(document.getElementById('setGlossaryStage').value || 1);
       const revAtt = Number(document.getElementById('setRevealAttempt').value || 2);
       const bonus = Number(document.getElementById('setStage6Bonus').value || 1);
       const defLim = Number(document.getElementById('setAttemptLimit').value);
-      // Sync into DRAFT defaults as well
       if (DRAFT && DRAFT.defaults) {
         DRAFT.defaults.attemptLimit = defLim;
         DRAFT.defaults.showGlossaryFromStage = showGl;
@@ -1870,7 +1881,7 @@
       }
       const res = await apiPost({
         action: 'updateSettings',
-        classCodes: DATA.settings.classCodes,
+        classCodes: (DATA.settings && DATA.settings.classCodes) || [],
         attemptDefaults: { defaultLimit: defLim },
         revealDefaults: { mode: 'after_attempt', showAnswerAfterAttempt: revAtt },
         showGlossaryFromStage: showGl,
@@ -1881,34 +1892,14 @@
         reminderTemplates: document.getElementById('setReminderTemplates').value.split('\n').map(x => x.trim()).filter(Boolean),
         newPasscode: document.getElementById('setNewPasscode').value.trim() || undefined
       });
-      document.getElementById('settingsMsg').textContent = res.ok ? 'Saved ✓' : ('Error: ' + res.error);
-      document.getElementById('setNewPasscode').value = '';
-    }
-
-    function renderBackup() { renderVersionsEditor('backupVersionsList'); }
-    async function downloadFullBackup() {
-      const msg = document.getElementById('backupMsg');
-      msg.textContent = 'Generating backup...';
-      const res = await apiPost({ action: 'exportBackup' });
       if (res.ok) {
-        downloadFile(JSON.stringify(res.backup, null, 2), 'fcw_backup_' + new Date().toISOString().slice(0, 10) + '.json', 'application/json');
-        msg.textContent = 'Downloaded ✓';
-      } else msg.textContent = 'Error: ' + res.error;
+        if (msgEl) msgEl.innerHTML = '<span style="color:var(--green); font-weight:700;">✅ Đã lưu & đồng bộ lên Google Sheets!</span>';
+        document.getElementById('setNewPasscode').value = '';
+        populateClassFilter();
+      } else if (msgEl) {
+        msgEl.innerHTML = `<span style="color:var(--danger);">❌ Lỗi: ${escapeHtml(res.error || 'Không lưu được')}</span>`;
+      }
     }
-
-    function exportCsv(type) {
-      const cls = document.getElementById('globalClassFilter').value;
-      window.open(`${API_URL}?action=exportCsv&token=${encodeURIComponent(TOKEN)}&classFilter=${encodeURIComponent(cls)}&type=${encodeURIComponent(type)}`, '_blank');
-    }
-    function downloadFile(content, name, mime) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
-      a.download = name; a.click();
-    }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function formatDate(iso) { if (!iso) return '—'; const d = new Date(iso); return isNaN(d.getTime()) ? String(iso) : d.toLocaleString(); }
-    function escapeHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-    function escapeAttr(s) { return escapeHtml(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   </script>
 </body>
 </html>
