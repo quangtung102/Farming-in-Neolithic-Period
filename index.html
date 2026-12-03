@@ -1735,6 +1735,8 @@
     /* =========================================================================
      * STAGE 0: STICKY PICTURE 1 + LOOK & LISTEN + VOCAB PREVIEW + DRAG-DROP HOTSPOT + TALK
      * ========================================================================= */
+    let hotspotBankOrder = {};
+
     function renderPicture(picId) {
       const p = (CONTENT.pictures || {})[picId];
       if (!p) return '';
@@ -1747,8 +1749,6 @@
           </figcaption>
         </figure>`;
     }
-
-    let hotspotBankOrder = {};
 
     function getItemCenter(item) {
       const sh = (item && item.shapes && item.shapes[0]) || { x: 50, y: 50, w: 6, h: 6 };
@@ -1805,6 +1805,51 @@
         </div>`;
     }
 
+    function renderInfoTask(task) {
+      const cfg = task.config || {};
+      const tr = task.transcript || {};
+      const spokenText = tr.textEn || cfg.textEn || '';
+      const showPicInside = cfg.pictureId && !(STATE.currentStage === 'stage0' && cfg.pictureId === 'pic1');
+
+      return `
+        ${showPicInside ? renderPicture(cfg.pictureId) : ''}
+        ${spokenText ? `
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="btn btn-secondary btn-sm" aria-label="Listen to introduction" onclick="AudioManager.play('${escapeAttr(cfg.audioUrl || '')}', ${JSON.stringify(spokenText).replace(/"/g,'&quot;')}, this)">🔊 Listen</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="AudioManager.stop()">⏹️ Stop</button>
+          </div>
+          <details class="accordion" ${tr.collapsedByDefault === false ? 'open' : ''}>
+            <summary>📄 Show transcript</summary>
+            <p style="margin:8px 0 4px;">${escapeHtml(spokenText)}</p>
+            ${(tr.textVi || cfg.textVi) ? `<div class="vi-hint" style="display:block;">${escapeHtml(tr.textVi || cfg.textVi)}</div>` : ''}
+          </details>` : ''}
+        ${cfg.bridgeSentence ? `
+          <div class="card soft-orange" style="padding:12px; margin-top:12px; margin-bottom:0;">
+            <strong>👉 ${escapeHtml(cfg.bridgeSentence)}</strong>
+            ${cfg.bridgeSentenceVi ? `<div class="vi-hint">${escapeHtml(cfg.bridgeSentenceVi)}</div>` : ''}
+          </div>` : ''}
+        ${cfg.leadSentence ? `
+          <p style="margin:0 0 8px;"><strong>${escapeHtml(cfg.leadSentence)}</strong></p>
+          ${cfg.leadSentenceVi ? `<div class="vi-hint">${escapeHtml(cfg.leadSentenceVi)}</div>` : ''}` : ''}
+        ${cfg.showViToggleButton ? `
+          <div style="margin:8px 0;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="S0_SHOW_VI=!S0_SHOW_VI; renderCurrentStage()">
+              🇻🇳 ${S0_SHOW_VI ? 'Hide Vietnamese Meanings' : 'Show Vietnamese Meanings'}
+            </button>
+          </div>` : ''}
+        ${Array.isArray(cfg.vocabList) && cfg.vocabList.length ? `
+          <div class="vocab-grid">
+            ${cfg.vocabList.map(v => `
+              <div class="vocab-card">
+                <div>
+                  <div>${escapeHtml(v.word)}</div>
+                  ${(S0_SHOW_VI || document.body.classList.contains('show-vi')) && v.vi ? `<div style="font-size:12.5px; color:var(--green); font-weight:600;">${escapeHtml(v.vi)}</div>` : ''}
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; min-height:34px;" aria-label="Listen to ${escapeAttr(v.word)}" onclick="AudioManager.play('${escapeAttr(v.audioUrl || '')}','${escapeAttr(v.word)}', this)">🔊</button>
+              </div>`).join('')}
+          </div>` : ''}`;
+    }
+
     function renderHotspotTask(stage, task) {
       const cfg = task.config || {};
       const saved = STATE.answers[task.id] || { found: [], wrongCount: 0 };
@@ -1840,7 +1885,7 @@
 
     function findHoveredPin(stageEl, clientX, clientY) {
       let closestPin = null;
-      let minDist = 34; // bán kính bắt dính 34px quanh tâm số
+      let minDist = 34;
       stageEl.querySelectorAll('.hotspot-pin').forEach(pin => {
         const r = pin.getBoundingClientRect();
         const px = r.left + r.width / 2;
@@ -1898,8 +1943,7 @@
             const targetPin = findHoveredPin(stageEl, ev.clientX, ev.clientY);
             clearPinHover();
             if (ghost) { ghost.remove(); ghost = null; }
-  
-            // Chỉ chấm khi thực sự kéo thả (moved === true), bỏ hoàn toàn tap/click
+
             if (moved) {
               const rect = stageEl.getBoundingClientRect();
               if (ev.clientX >= rect.left && ev.clientX <= rect.right && ev.clientY >= rect.top && ev.clientY <= rect.bottom) {
@@ -1988,7 +2032,7 @@
         }
       }
     }
-    
+
     function avgCoord(pts, idx) {
       if (!Array.isArray(pts) || !pts.length) return 50;
       return pts.reduce((a, p) => a + Number(p[idx] || 0), 0) / pts.length;
