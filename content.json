@@ -1,6 +1,6 @@
 {
   "unitId": "history-neolithic-farming-v2",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "title": "Farming changes the world",
   "subtitle": "The first farmers of the Neolithic period (CEFR A1–A2)",
   "defaults": {
@@ -481,8 +481,8 @@
           "type": "hotspot",
           "title": "Find the items",
           "purpose": "Match the 12 words to the objects in the picture.",
-          "instructionEn": "Drag each word from the bank and drop it onto the right object in Picture 1 (or tap a word, then tap the picture). A tick and a sound will appear when you are correct.",
-          "instructionVi": "Kéo từng từ thả vào đúng sự vật trong Hình 1 (hoặc chạm chọn từ rồi chạm vào vị trí trên hình). Dấu tích và âm thanh sẽ xuất hiện khi em chọn đúng.",
+          "instructionEn": "Look at the numbers (1–12) on Picture 1. Drag each word from the bank and drop it onto the matching number. A tick and a sound will appear when you are correct.",
+          "instructionVi": "Nhìn các số (1–12) trên Hình 1. Kéo từng từ và thả vào đúng số tương ứng trên tranh. Dấu tích và âm thanh sẽ xuất hiện khi em thả đúng.",
           "suggestedTimeMin": 5,
           "timer": {
             "enabled": false,
@@ -517,7 +517,8 @@
           },
           "config": {
             "pictureId": "pic1",
-            "interactionMode": "drag_drop",
+            "interactionMode": "drag_only",
+            "showNumbers": true,
             "hintAfterWrongStreak": 2,
             "penaltyMode": "hint",
             "items": [
