@@ -1321,9 +1321,12 @@
         <div class="grid-3" style="margin-bottom:10px;">
           <div><label class="lbl">Interaction Mode</label>
             <select onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}].config.interactionMode=this.value">
-              <option value="drag_drop" ${(cfg.interactionMode || 'drag_drop') === 'drag_drop' ? 'selected' : ''}>Drag & Drop (+ Tap fallback)</option>
-              <option value="click" ${cfg.interactionMode === 'click' ? 'selected' : ''}>Click directly</option>
+              <option value="drag_only" ${(cfg.interactionMode || 'drag_only') === 'drag_only' ? 'selected' : ''}>Drag & Drop only (numbered pins)</option>
+              <option value="drag_drop" ${cfg.interactionMode === 'drag_drop' ? 'selected' : ''}>Drag & Drop</option>
             </select>
+            <label style="font-size:12px; display:block; margin-top:4px;">
+              <input type="checkbox" ${cfg.showNumbers !== false ? 'checked' : ''} onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}].config.showNumbers=this.checked" /> Show numbers (1–12) on picture
+            </label>
           </div>
           <div><label class="lbl">Show Hint After Wrong Tries</label><input type="number" min="1" value="${cfg.hintAfterWrongStreak ?? 2}" onchange="DRAFT.stages[${SELECTED_STAGE_IDX}].tasks[${SELECTED_TASK_IDX}].config.hintAfterWrongStreak=Number(this.value)" /></div>
           <div><label class="lbl">Draw Tool</label>
