@@ -1748,41 +1748,56 @@
         </figure>`;
     }
 
+    let hotspotBankOrder = {};
+
+    function getItemCenter(item) {
+      const sh = (item && item.shapes && item.shapes[0]) || { x: 50, y: 50, w: 6, h: 6 };
+      const cx = sh.type === 'poly' ? avgCoord(sh.points, 0) : (sh.x + (sh.w || 0) / 2);
+      const cy = sh.type === 'poly' ? avgCoord(sh.points, 1) : (sh.y + (sh.h || 0) / 2);
+      return { cx, cy };
+    }
+
+    function getShuffledHotspotItems(taskId, items) {
+      if (!hotspotBankOrder[taskId] || hotspotBankOrder[taskId].length !== items.length) {
+        const arr = items.map(it => it.word);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        hotspotBankOrder[taskId] = arr;
+      }
+      return hotspotBankOrder[taskId].map(w => items.find(it => it.word === w)).filter(Boolean);
+    }
+
     function renderStickyStage0Picture(stage) {
       const pic = (CONTENT.pictures || {})[stage.stickyPictureId] || {};
       const hsTask = getActiveTasks(stage).find(t => t.type === 'hotspot');
-      const items = (hsTask && hsTask.config && hsTask.config.items) || [];
+      const cfg = (hsTask && hsTask.config) || {};
+      const items = cfg.items || [];
+      const showNumbers = cfg.showNumbers !== false;
       const saved = (hsTask && STATE.answers[hsTask.id]) || { found: [] };
       const found = Array.isArray(saved.found) ? saved.found : [];
-
-      let hintBoxHtml = '';
-      if (hotspotHintWord) {
-        const hItem = items.find(it => it.word === hotspotHintWord);
-        const sh = hItem && hItem.shapes && hItem.shapes[0];
-        if (sh) {
-          const hx = sh.type === 'poly' ? Math.max(0, avgCoord(sh.points, 0) - 8) : Math.max(0, sh.x - 3);
-          const hy = sh.type === 'poly' ? Math.max(0, avgCoord(sh.points, 1) - 8) : Math.max(0, sh.y - 3);
-          const hw = sh.type === 'poly' ? 16 : (sh.w + 6);
-          const hh = sh.type === 'poly' ? 16 : (sh.h + 6);
-          hintBoxHtml = `<div class="hotspot-hint-ring" style="left:${hx}%; top:${hy}%; width:${hw}%; height:${hh}%;"></div>`;
-        }
-      }
 
       return `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <strong>🖼️ ${escapeHtml(pic.label || 'Picture 1')}</strong>
           <span class="chip" id="s0_sticky_counter">${found.length}/${items.length} found</span>
         </div>
-        <div class="hotspot-stage" id="hs_stage_s0_hotspot" onclick="handleHotspotStageTap(event, '${stage.id}', 's0_hotspot')">
-          <img src="${escapeAttr(pic.file || '')}" alt="${escapeAttr(pic.caption || '')}" />
-          ${hintBoxHtml}
-          ${items.map(it => {
-            if (!found.includes(it.word)) return '';
-            const sh = (it.shapes && it.shapes[0]) || { x: 50, y: 50, w: 6, h: 6 };
-            const cx = sh.type === 'poly' ? avgCoord(sh.points, 0) : (sh.x + (sh.w || 0) / 2);
-            const cy = sh.type === 'poly' ? avgCoord(sh.points, 1) : (sh.y + (sh.h || 0) / 2);
-            return `<span class="hotspot-tick" style="left:${cx}%; top:${cy}%;">✓ ${escapeHtml(it.word)}</span>`;
-          }).join('')}
+        <div class="hotspot-wrap-center">
+          <div class="hotspot-stage" id="hs_stage_${hsTask ? hsTask.id : 's0_hotspot'}">
+            <img src="${escapeAttr(pic.file || '')}" alt="${escapeAttr(pic.caption || '')}" />
+            ${items.map((it, idx) => {
+              const { cx, cy } = getItemCenter(it);
+              if (found.includes(it.word)) {
+                return `<span class="hotspot-tick" style="left:${cx}%; top:${cy}%;">✓ ${escapeHtml(it.word)}</span>`;
+              }
+              if (showNumbers) {
+                const isHint = hotspotHintWord === it.word;
+                return `<span class="hotspot-pin ${isHint ? 'pin-hint' : ''}" data-pin-num="${idx + 1}" data-pin-word="${escapeAttr(it.word)}" style="left:${cx}%; top:${cy}%;">${idx + 1}</span>`;
+              }
+              return '';
+            }).join('')}
+          </div>
         </div>
         <div style="font-size:12px; color:var(--muted); margin-top:6px;">
           ${escapeHtml(pic.caption || '')}
@@ -1790,68 +1805,24 @@
         </div>`;
     }
 
-    function renderInfoTask(task) {
-      const cfg = task.config || {};
-      const tr = task.transcript || {};
-      const spokenText = tr.textEn || cfg.textEn || '';
-      const showPicInside = cfg.pictureId && !(STATE.currentStage === 'stage0' && cfg.pictureId === 'pic1');
-
-      return `
-        ${showPicInside ? renderPicture(cfg.pictureId) : ''}
-        ${spokenText ? `
-          <div class="btn-row" style="margin-top:0;">
-            <button type="button" class="btn btn-secondary btn-sm" aria-label="Listen to introduction" onclick="AudioManager.play('${escapeAttr(cfg.audioUrl || '')}', ${JSON.stringify(spokenText).replace(/"/g,'&quot;')}, this)">🔊 Listen</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="AudioManager.stop()">⏹️ Stop</button>
-          </div>
-          <details class="accordion" ${tr.collapsedByDefault === false ? 'open' : ''}>
-            <summary>📄 Show transcript</summary>
-            <p style="margin:8px 0 4px;">${escapeHtml(spokenText)}</p>
-            ${(tr.textVi || cfg.textVi) ? `<div class="vi-hint" style="display:block;">${escapeHtml(tr.textVi || cfg.textVi)}</div>` : ''}
-          </details>` : ''}
-        ${cfg.bridgeSentence ? `
-          <div class="card soft-orange" style="padding:12px; margin-top:12px; margin-bottom:0;">
-            <strong>👉 ${escapeHtml(cfg.bridgeSentence)}</strong>
-            ${cfg.bridgeSentenceVi ? `<div class="vi-hint">${escapeHtml(cfg.bridgeSentenceVi)}</div>` : ''}
-          </div>` : ''}
-        ${cfg.leadSentence ? `
-          <p style="margin:0 0 8px;"><strong>${escapeHtml(cfg.leadSentence)}</strong></p>
-          ${cfg.leadSentenceVi ? `<div class="vi-hint">${escapeHtml(cfg.leadSentenceVi)}</div>` : ''}` : ''}
-        ${cfg.showViToggleButton ? `
-          <div style="margin:8px 0;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="S0_SHOW_VI=!S0_SHOW_VI; renderCurrentStage()">
-              🇻🇳 ${S0_SHOW_VI ? 'Hide Vietnamese Meanings' : 'Show Vietnamese Meanings'}
-            </button>
-          </div>` : ''}
-        ${Array.isArray(cfg.vocabList) && cfg.vocabList.length ? `
-          <div class="vocab-grid">
-            ${cfg.vocabList.map(v => `
-              <div class="vocab-card">
-                <div>
-                  <div>${escapeHtml(v.word)}</div>
-                  ${(S0_SHOW_VI || document.body.classList.contains('show-vi')) && v.vi ? `<div style="font-size:12.5px; color:var(--green); font-weight:600;">${escapeHtml(v.vi)}</div>` : ''}
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; min-height:34px;" aria-label="Listen to ${escapeAttr(v.word)}" onclick="AudioManager.play('${escapeAttr(v.audioUrl || '')}','${escapeAttr(v.word)}', this)">🔊</button>
-              </div>`).join('')}
-          </div>` : ''}`;
-    }
-
     function renderHotspotTask(stage, task) {
       const cfg = task.config || {};
       const saved = STATE.answers[task.id] || { found: [], wrongCount: 0 };
       const found = Array.isArray(saved.found) ? saved.found : [];
       const items = cfg.items || [];
+      const shuffledItems = getShuffledHotspotItems(task.id, items);
       const isComplete = found.length >= items.length;
+      const showNumbers = cfg.showNumbers !== false;
 
       return `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <span class="chip" style="background:var(--green-soft); color:var(--green); font-size:14px;">Progress: <strong>${found.length}/${items.length} found</strong></span>
-          ${selectedHotspotWord ? `<span class="meta-pill" style="background:var(--orange-soft); color:var(--orange);">Selected: <strong>${escapeHtml(selectedHotspotWord)}</strong> — now tap the object in Picture 1!</span>` : '<span style="font-size:12.5px; color:var(--muted);">Tip: Drag a word onto Picture 1, or tap a word then tap Picture 1.</span>'}
+          <span style="font-size:12.5px; color:var(--muted);">✋ Drag and drop each word onto ${showNumbers ? 'the matching number (1–' + items.length + ') on Picture 1' : 'the right object in Picture 1'}.</span>
         </div>
         <div class="drag-bank" id="hs_bank_${task.id}">
-          ${items.map(it => {
+          ${shuffledItems.map(it => {
             const isF = found.includes(it.word);
-            const isSel = selectedHotspotWord === it.word;
-            return `<div class="drag-chip ${isF ? 'found' : ''} ${isSel ? 'selected' : ''}" data-word="${escapeAttr(it.word)}" onclick="selectHotspotWord('${task.id}','${escapeAttr(it.word)}')">
+            return `<div class="drag-chip ${isF ? 'found' : ''}" data-word="${escapeAttr(it.word)}" ${isF ? `onclick="playFoundHotspotWord('${task.id}','${escapeAttr(it.word)}')" title="Click to listen"` : ''}>
               <span>${isF ? '✓' : '✋'} ${escapeHtml(it.word)}</span>
             </div>`;
           }).join('')}
@@ -1861,16 +1832,23 @@
         </div>`;
     }
 
-    function selectHotspotWord(taskId, word) {
+    function playFoundHotspotWord(taskId, word) {
       const task = findTask(taskId);
-      const saved = STATE.answers[taskId] || { found: [] };
-      if ((saved.found || []).includes(word)) {
-        const it = (task.config.items || []).find(x => x.word === word);
-        AudioManager.play((it && it.audioUrl) || '', word);
-        return;
-      }
-      selectedHotspotWord = selectedHotspotWord === word ? null : word;
-      renderCurrentStage();
+      const it = ((task && task.config && task.config.items) || []).find(x => x.word === word);
+      AudioManager.play((it && it.audioUrl) || '', word);
+    }
+
+    function findHoveredPin(stageEl, clientX, clientY) {
+      let closestPin = null;
+      let minDist = 34; // bán kính bắt dính 34px quanh tâm số
+      stageEl.querySelectorAll('.hotspot-pin').forEach(pin => {
+        const r = pin.getBoundingClientRect();
+        const px = r.left + r.width / 2;
+        const py = r.top + r.height / 2;
+        const d = Math.hypot(clientX - px, clientY - py);
+        if (d < minDist) { minDist = d; closestPin = pin; }
+      });
+      return closestPin;
     }
 
     function initHotspotPointerDrag(stageId, taskId) {
@@ -1881,13 +1859,19 @@
       bank.querySelectorAll('.drag-chip:not(.found)').forEach(chip => {
         chip.addEventListener('pointerdown', e => {
           if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+          e.preventDefault();
           const word = chip.dataset.word;
           let moved = false;
           const startX = e.clientX, startY = e.clientY;
           let ghost = null;
+          let activePin = null;
+
+          const clearPinHover = () => {
+            if (activePin) { activePin.classList.remove('pin-hover'); activePin = null; }
+          };
 
           const onMove = ev => {
-            if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 8) return;
+            if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 6) return;
             if (!moved) {
               moved = true;
               ghost = document.createElement('div');
@@ -1898,48 +1882,40 @@
             }
             ghost.style.left = ev.clientX + 'px';
             ghost.style.top = ev.clientY + 'px';
+
+            const hovered = findHoveredPin(stageEl, ev.clientX, ev.clientY);
+            if (hovered !== activePin) {
+              clearPinHover();
+              if (hovered) { hovered.classList.add('pin-hover'); activePin = hovered; }
+            }
           };
 
           const onUp = ev => {
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
             stageEl.classList.remove('drop-active');
+            const targetPin = findHoveredPin(stageEl, ev.clientX, ev.clientY);
+            clearPinHover();
             if (ghost) { ghost.remove(); ghost = null; }
+  
+            // Chỉ chấm khi thực sự kéo thả (moved === true), bỏ hoàn toàn tap/click
             if (moved) {
               const rect = stageEl.getBoundingClientRect();
               if (ev.clientX >= rect.left && ev.clientX <= rect.right && ev.clientY >= rect.top && ev.clientY <= rect.bottom) {
                 const xPct = ((ev.clientX - rect.left) / rect.width) * 100;
                 const yPct = ((ev.clientY - rect.top) / rect.height) * 100;
-                evaluateHotspotPlacement(stageId, taskId, word, xPct, yPct, chip);
+                const droppedPinWord = targetPin ? targetPin.dataset.pinWord : null;
+                evaluateHotspotPlacement(stageId, taskId, word, xPct, yPct, chip, droppedPinWord);
               }
             }
           };
 
           window.addEventListener('pointermove', onMove);
           window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
         });
       });
-    }
-
-    function handleHotspotStageTap(e, stageId, taskId) {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-      const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-
-      if (selectedHotspotWord) {
-        const w = selectedHotspotWord;
-        selectedHotspotWord = null;
-        evaluateHotspotPlacement(stageId, taskId, w, xPct, yPct, null);
-        return;
-      }
-      // Also allow direct click on an object if student didn't select a chip first
-      const task = findTask(taskId);
-      if (!task) return;
-      const items = (task.config && task.config.items) || [];
-      const hit = items.find(it => isPointInItemShapes(xPct, yPct, it.shapes || []));
-      if (hit) {
-        evaluateHotspotPlacement(stageId, taskId, hit.word, xPct, yPct, null);
-      }
     }
 
     function isPointInItemShapes(xPct, yPct, shapes) {
@@ -1947,25 +1923,28 @@
         if (sh.type === 'poly' && Array.isArray(sh.points)) {
           if (pointInPoly(xPct, yPct, sh.points)) return true;
         } else {
-          // Generous +2% padding for mobile touch accuracy
           if (xPct >= (sh.x - 2) && xPct <= (sh.x + sh.w + 2) && yPct >= (sh.y - 2) && yPct <= (sh.y + sh.h + 2)) return true;
         }
       }
       return false;
     }
 
-    function evaluateHotspotPlacement(stageId, taskId, word, xPct, yPct, chipEl) {
+    function evaluateHotspotPlacement(stageId, taskId, word, xPct, yPct, chipEl, droppedPinWord = null) {
       const task = findTask(taskId);
       if (!task) return;
       const cfg = task.config || {};
       const items = cfg.items || [];
-      const item = items.find(it => it.word === word);
+      const itemIdx = items.findIndex(it => it.word === word);
+      const item = items[itemIdx];
       if (!item) return;
 
       const saved = STATE.answers[taskId] || { found: [], wrongCount: 0 };
       if (!Array.isArray(saved.found)) saved.found = [];
 
-      if (isPointInItemShapes(xPct, yPct, item.shapes || [])) {
+      const matchedByPin = droppedPinWord && droppedPinWord === word;
+      const matchedByShape = !droppedPinWord && isPointInItemShapes(xPct, yPct, item.shapes || []);
+
+      if (matchedByPin || matchedByShape) {
         hotspotWrongStreak[taskId] = 0;
         hotspotHintWord = null;
         AudioManager.playDing();
@@ -2001,15 +1980,15 @@
           const fb2 = document.getElementById('fb_' + taskId);
           if (fb2) {
             fb2.className = 'fb-box info show';
-            fb2.innerHTML = `💡 <strong>Hint:</strong> Look inside the glowing yellow box on Picture 1 for <strong>"${escapeHtml(word)}"</strong>!`;
+            fb2.innerHTML = `💡 <strong>Hint:</strong> Look at the glowing yellow number <strong>#${itemIdx + 1}</strong> on Picture 1 for <strong>"${escapeHtml(word)}"</strong>!`;
           }
         } else if (fb) {
           fb.className = 'fb-box warn show';
-          fb.innerHTML = `Not quite! Look closely at Picture 1 and try placing <strong>"${escapeHtml(word)}"</strong> again.`;
+          fb.innerHTML = `Not quite! Try dragging <strong>"${escapeHtml(word)}"</strong> to another number on Picture 1.`;
         }
       }
     }
-
+    
     function avgCoord(pts, idx) {
       if (!Array.isArray(pts) || !pts.length) return 50;
       return pts.reduce((a, p) => a + Number(p[idx] || 0), 0) / pts.length;
