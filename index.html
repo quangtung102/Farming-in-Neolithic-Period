@@ -798,41 +798,48 @@
       let cached = null;
       try { cached = JSON.parse(localStorage.getItem('fcw_cached_content') || 'null'); } catch (e) {}
 
-      // 1. Always prefer live published content from Apps Script when online
+      let serverContent = null;
       if (navigator.onLine && API_URL) {
         try {
-          const res = await fetch(API_URL + '?action=getContent');
+          const res = await fetch(API_URL + '?action=getContent&_t=' + Date.now());
           const data = await res.json();
           if (data.ok && data.content && Array.isArray(data.content.stages)) {
             data.content.contentVersion = Number(data.version || data.content.contentVersion || 1);
-            CONTENT = data.content;
-            localStorage.setItem('fcw_cached_content', JSON.stringify(CONTENT));
-            return;
+            serverContent = data.content;
           }
         } catch (e) {}
       }
-      // 2. Compare local content.json vs cached contentVersion
+
       let localJson = null;
       try {
-        const res = await fetch(CONTENT_URL);
+        const res = await fetch(CONTENT_URL + '?_t=' + Date.now());
         localJson = await res.json();
       } catch (e) {}
 
-      if (cached && localJson) {
-        CONTENT = Number(cached.contentVersion || 0) >= Number(localJson.contentVersion || 0) ? cached : localJson;
+      const serverVer = serverContent ? Number(serverContent.contentVersion || 0) : -1;
+      const localVer = localJson ? Number(localJson.contentVersion || 0) : -1;
+
+      // Ưu tiên bản có contentVersion cao hơn; nếu bằng nhau thì ưu tiên bản Publish trên server
+      if (serverContent && serverVer >= localVer) {
+        CONTENT = serverContent;
+        localStorage.setItem('fcw_cached_content', JSON.stringify(CONTENT));
         return;
       }
-      if (localJson && Array.isArray(localJson.stages)) { CONTENT = localJson; return; }
+      if (localJson && Array.isArray(localJson.stages)) {
+        CONTENT = localJson;
+        localStorage.setItem('fcw_cached_content', JSON.stringify(CONTENT));
+        return;
+      }
       if (cached && Array.isArray(cached.stages)) { CONTENT = cached; return; }
 
       document.getElementById('identityScreen').innerHTML =
         '<div class="fb-box err show">Could not load unit content. Ensure <code>content.json</code> is present or publish content in <code>teacher.html</code>.</div>';
-    }
+    }  
 
     async function fetchPingSettings() {
       if (!navigator.onLine || !API_URL) return;
       try {
-        const res = await fetch(API_URL + '?action=ping');
+        const res = await fetch(API_URL + '?action=ping&_t=' + Date.now());
         const data = await res.json();
         if (data.ok) {
           if (Array.isArray(data.unlockedStages)) SERVER_SETTINGS.unlockedStages = data.unlockedStages;
@@ -841,13 +848,35 @@
           if (data.showGlossaryFromStage !== undefined) SERVER_SETTINGS.showGlossaryFromStage = Number(data.showGlossaryFromStage);
           if (data.stage6PeerBonusPoints !== undefined) SERVER_SETTINGS.stage6PeerBonusPoints = Number(data.stage6PeerBonusPoints);
           if (Array.isArray(data.classCodes) && data.classCodes.length) {
-            const sel = document.getElementById('idClassSelect');
-            sel.innerHTML = '<option value="">-- Choose class --</option>' +
-              data.classCodes.map(c => `<option value="${escapeAttr(c.className || c.code)}">${escapeHtml(c.className || c.code)}</option>`).join('') +
-              '<option value="__OTHER__">Other (type class)</option>';
+            const activeCodes = data.classCodes
+              .map(c => (typeof c === 'string' ? { code: c, className: c, active: true } : c))
+              .filter(c => c && c.active !== false && (c.className || c.code));
+            if (activeCodes.length) {
+              const sel = document.getElementById('idClassSelect');
+              const cur = sel.value;
+              sel.innerHTML = '<option value="">-- Choose class --</option>' +
+                activeCodes.map(c => {
+                  const val = c.className || c.code;
+                  return `<option value="${escapeAttr(val)}">${escapeHtml(val)}</option>`;
+                }).join('') +
+                '<option value="__OTHER__">Other (type class)</option>';
+              if (cur) sel.value = cur;
+            }
           }
         }
       } catch (e) {}
+    }
+
+    function changeStudent() {
+      if (!confirm('Switch to a different student? Your current progress is saved.')) return;
+      localStorage.removeItem('fcw_active_student');
+      STUDENT = null;
+      AudioManager.stop();
+      clearAllTimers();
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('topbarControls').style.display = 'none';
+      document.getElementById('identityScreen').style.display = 'block';
+      fetchPingSettings(); // Tải lại danh sách lớp mới nhất khi đổi học sinh
     }
 
     function toggleCustomClass() {
