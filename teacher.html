@@ -525,7 +525,8 @@
       const cur = sel.value;
       const set = new Set();
       (DATA.students || []).forEach(s => { if (s.class) set.add(String(s.class).toUpperCase()); });
-      ((DATA.settings && DATA.settings.classCodes) || []).forEach(c => { if (c.className) set.add(String(c.className).toUpperCase()); });
+      (DATA.pairs || []).forEach(p => { if (p.class) set.add(String(p.class).toUpperCase()); });
+      (DATA.groups || []).forEach(g => { if (g.class) set.add(String(g.class).toUpperCase()); });
       sel.innerHTML = '<option value="">All Classes</option>' + [...set].sort().map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
       sel.value = cur;
     }
