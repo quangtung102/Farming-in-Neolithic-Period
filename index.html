@@ -423,15 +423,8 @@
             <input type="text" id="idName" required placeholder="e.g. Nguyen Minh Anh" autocomplete="name" />
           </div>
           <div>
-            <label class="field-label" for="idClassSelect">Class *</label>
-            <select id="idClassSelect" required onchange="toggleCustomClass()">
-              <option value="">-- Choose class --</option>
-              <option value="11A1">11A1</option>
-              <option value="11A2">11A2</option>
-              <option value="11A3">11A3</option>
-              <option value="__OTHER__">Other (type class)</option>
-            </select>
-            <input type="text" id="idClassCustom" placeholder="Type class, e.g. 10A4" style="display:none; margin-top:6px;" />
+            <label class="field-label" for="idClassInput">Class *</label>
+            <input type="text" id="idClassInput" required placeholder="e.g. 11A1" />
           </div>
           <div>
             <label class="field-label" for="idNumber">Student number (optional)</label>
@@ -865,22 +858,6 @@
           if (data.revealDefaults) SERVER_SETTINGS.revealDefaults = data.revealDefaults;
           if (data.showGlossaryFromStage !== undefined) SERVER_SETTINGS.showGlossaryFromStage = Number(data.showGlossaryFromStage);
           if (data.stage6PeerBonusPoints !== undefined) SERVER_SETTINGS.stage6PeerBonusPoints = Number(data.stage6PeerBonusPoints);
-          if (Array.isArray(data.classCodes) && data.classCodes.length) {
-            const activeCodes = data.classCodes
-              .map(c => (typeof c === 'string' ? { code: c, className: c, active: true } : c))
-              .filter(c => c && c.active !== false && (c.className || c.code));
-            if (activeCodes.length) {
-              const sel = document.getElementById('idClassSelect');
-              const cur = sel.value;
-              sel.innerHTML = '<option value="">-- Choose class --</option>' +
-                activeCodes.map(c => {
-                  const val = c.className || c.code;
-                  return `<option value="${escapeAttr(val)}">${escapeHtml(val)}</option>`;
-                }).join('') +
-                '<option value="__OTHER__">Other (type class)</option>';
-              if (cur) sel.value = cur;
-            }
-          }
         }
       } catch (e) {}
     }
@@ -897,11 +874,12 @@
       fetchPingSettings(); // Tải lại danh sách lớp mới nhất khi đổi học sinh
     }
 
-    function toggleCustomClass() {
-      const sel = document.getElementById('idClassSelect');
-      const custom = document.getElementById('idClassCustom');
-      custom.style.display = sel.value === '__OTHER__' ? 'block' : 'none';
-      custom.required = sel.value === '__OTHER__';
+    function normaliseClass(s) {
+      return String(s || '')
+        .trim()
+        .replace(/^(lớp|lop|class)\s*/i, '')
+        .replace(/\s+/g, '')
+        .toUpperCase();
     }
 
     function normaliseName(s) {
@@ -914,8 +892,7 @@
     function handleIdentitySubmit(e) {
       e.preventDefault();
       const name = normaliseName(document.getElementById('idName').value);
-      const selClass = document.getElementById('idClassSelect').value;
-      const cls = String(selClass === '__OTHER__' ? document.getElementById('idClassCustom').value : selClass).trim().toUpperCase();
+      const cls = normaliseClass(document.getElementById('idClassInput').value);
       const studentId = document.getElementById('idNumber').value.trim();
       const email = document.getElementById('idEmail').value.trim();
       if (!name || !cls) { alert('Please enter your Full name and Class.'); return; }
